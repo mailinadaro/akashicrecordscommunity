@@ -21,6 +21,19 @@ const inFlightRequests = new Map<string, Promise<BrevoOptinActionResult>>();
 interface BrevoApiErrorBody {
   code?: string;
   message?: string;
+  metadata?: {
+    duplicate_identifiers?: string[];
+  };
+}
+
+interface BrevoUpsertAttributes {
+  FIRSTNAME: string;
+  NOMBRE_COMPLETO: string;
+  WHATSAPP?: string;
+  FECHA_REGISTRO: string;
+  ORIGEN_REGISTRO: string;
+  EVENTO: string;
+  WHATSAPP_VIP: boolean;
 }
 
 function getRegistrationDateIso(): string {
@@ -56,6 +69,46 @@ function extractFieldErrors(
   return fieldErrors;
 }
 
+async function parseBrevoErrorBody(
+  response: Response
+): Promise<BrevoApiErrorBody | null> {
+  try {
+    const rawText = await response.text();
+    if (!rawText) return null;
+    return JSON.parse(rawText) as BrevoApiErrorBody;
+  } catch {
+    return null;
+  }
+}
+
+async function sendBrevoContactRequest(
+  email: string,
+  attributes: BrevoUpsertAttributes,
+  apiKey: string,
+  signal: AbortSignal
+): Promise<Response> {
+  // Do not send emailBlacklisted, smsBlacklisted, or OPT_IN so existing
+  // communication consent preferences in Brevo remain untouched.
+  const payload = {
+    email,
+    attributes,
+    listIds: [BREVO_EVENT_LIST_ID],
+    updateEnabled: true,
+  };
+
+  return fetch(BREVO_CONTACTS_ENDPOINT, {
+    method: "POST",
+    headers: {
+      "api-key": apiKey,
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify(payload),
+    cache: "no-store",
+    signal,
+  });
+}
+
 async function upsertBrevoContact(
   data: BrevoOptinParsed,
   apiKey: string
@@ -64,57 +117,100 @@ async function upsertBrevoContact(
   const timeoutId = setTimeout(() => controller.abort(), BREVO_TIMEOUT_MS);
 
   try {
-    // Do not send emailBlacklisted, smsBlacklisted, or OPT_IN so existing
-    // communication consent preferences in Brevo remain untouched.
-    const payload = {
-      email: data.email,
-      attributes: {
-        FIRSTNAME: data.fullName,
-        NOMBRE_COMPLETO: data.fullName,
-        WHATSAPP: `${data.countryCode}${data.whatsapp}`,
-        FECHA_REGISTRO: getRegistrationDateIso(),
-        ORIGEN_REGISTRO: data.origenRegistro,
-        EVENTO: data.evento,
-        WHATSAPP_VIP: false,
-      },
-      listIds: [BREVO_EVENT_LIST_ID],
-      updateEnabled: true,
+    const baseAttributes: BrevoUpsertAttributes = {
+      FIRSTNAME: data.fullName,
+      NOMBRE_COMPLETO: data.fullName,
+      WHATSAPP: data.whatsappE164,
+      FECHA_REGISTRO: getRegistrationDateIso(),
+      ORIGEN_REGISTRO: data.origenRegistro,
+      EVENTO: data.evento,
+      WHATSAPP_VIP: false,
     };
 
-    const response = await fetch(BREVO_CONTACTS_ENDPOINT, {
-      method: "POST",
-      headers: {
-        "api-key": apiKey,
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify(payload),
-      cache: "no-store",
-      signal: controller.signal,
-    });
+    const response = await sendBrevoContactRequest(
+      data.email,
+      baseAttributes,
+      apiKey,
+      controller.signal
+    );
 
     if (response.status === 201 || response.status === 204 || response.ok) {
       return { success: true };
     }
 
-    let errorBody: BrevoApiErrorBody | null = null;
-    try {
-      const rawText = await response.text();
-      if (rawText) {
-        errorBody = JSON.parse(rawText) as BrevoApiErrorBody;
-      }
-    } catch {
-      errorBody = null;
-    }
+    const errorBody = await parseBrevoErrorBody(response);
 
     if (response.status === 400) {
-      const isEmailError =
-        errorBody?.message?.toLowerCase().includes("email") ?? false;
+      const normalizedMessage = errorBody?.message?.toLowerCase() ?? "";
+      const duplicateIds = errorBody?.metadata?.duplicate_identifiers ?? [];
+      const isDuplicateWhatsapp =
+        errorBody?.code === "duplicate_parameter" &&
+        (duplicateIds.includes("WHATSAPP") ||
+          normalizedMessage.includes("whatsapp"));
+
+      // If this WhatsApp already belongs to another email contact in Brevo,
+      // still register the new email in List 79 so the lead receives access.
+      if (isDuplicateWhatsapp) {
+        console.warn(
+          "[Brevo] Duplicate WHATSAPP identifier detected; retrying upsert without WHATSAPP"
+        );
+        const attributesWithoutWhatsapp: BrevoUpsertAttributes = {
+          FIRSTNAME: baseAttributes.FIRSTNAME,
+          NOMBRE_COMPLETO: baseAttributes.NOMBRE_COMPLETO,
+          FECHA_REGISTRO: baseAttributes.FECHA_REGISTRO,
+          ORIGEN_REGISTRO: baseAttributes.ORIGEN_REGISTRO,
+          EVENTO: baseAttributes.EVENTO,
+          WHATSAPP_VIP: baseAttributes.WHATSAPP_VIP,
+        };
+        const retryResponse = await sendBrevoContactRequest(
+          data.email,
+          attributesWithoutWhatsapp,
+          apiKey,
+          controller.signal
+        );
+        if (
+          retryResponse.status === 201 ||
+          retryResponse.status === 204 ||
+          retryResponse.ok
+        ) {
+          return { success: true };
+        }
+      }
+
+      const isWhatsappError =
+        normalizedMessage.includes("whatsapp") ||
+        normalizedMessage.includes("phone") ||
+        normalizedMessage.includes("sms");
+      const isEmailError = normalizedMessage.includes("email");
+
+      console.error(
+        `[Brevo] Contact upsert rejected with HTTP 400 (${errorBody?.code ?? "unknown"})`
+      );
+
+      if (isWhatsappError) {
+        const whatsappMsg =
+          "El número de WhatsApp no es válido para el país seleccionado. Verifica el código de país y tu número (o escríbelo completo con +código).";
+        return {
+          success: false,
+          message: whatsappMsg,
+          fieldErrors: { whatsapp: whatsappMsg },
+        };
+      }
+
+      if (isEmailError) {
+        const emailMsg =
+          "Por favor verifica que tu correo electrónico sea válido.";
+        return {
+          success: false,
+          message: emailMsg,
+          fieldErrors: { email: emailMsg },
+        };
+      }
+
       return {
         success: false,
-        message: isEmailError
-          ? "Por favor verifica que tu correo electrónico sea válido."
-          : "No se pudo validar tu registro. Revisa los datos e intenta nuevamente.",
+        message:
+          "No se pudo validar tu registro. Revisa los datos e intenta nuevamente.",
       };
     }
 

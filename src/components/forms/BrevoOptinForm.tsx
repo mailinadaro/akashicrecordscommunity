@@ -10,6 +10,7 @@ import {
   COUNTRY_OPTIONS,
   DEFAULT_EVENTO,
   DEFAULT_ORIGEN_REGISTRO,
+  OTHER_COUNTRY_CODE,
   type BrevoOptinField,
   type BrevoOptinInput,
   type BrevoOptinParsed,
@@ -34,6 +35,7 @@ export default function BrevoOptinForm({
     register,
     handleSubmit,
     setError,
+    watch,
     formState: { errors, isSubmitting },
   } = useForm<BrevoOptinInput, unknown, BrevoOptinParsed>({
     resolver: zodResolver(brevoOptinSchema),
@@ -47,6 +49,12 @@ export default function BrevoOptinForm({
       honeypot: "",
     },
   });
+
+  const selectedCountryCode = watch("countryCode");
+  const whatsappPlaceholder =
+    selectedCountryCode === OTHER_COUNTRY_CODE
+      ? "Ej: +39 320 123 4567"
+      : "Tu número móvil (sin código)";
 
   const validationError =
     errors.fullName?.message ||
@@ -64,7 +72,11 @@ export default function BrevoOptinForm({
 
     try {
       const result = await registerContactInBrevo({
-        ...data,
+        fullName: data.fullName,
+        email: data.email,
+        countryCode: data.countryCode,
+        whatsapp: data.whatsapp,
+        honeypot: data.honeypot,
         origenRegistro,
         evento,
       });
@@ -210,11 +222,14 @@ export default function BrevoOptinForm({
                   <input
                     id="WHATSAPP"
                     type="tel"
-                    autoComplete="tel"
+                    inputMode="tel"
+                    autoComplete="tel-national"
                     data-required="true"
                     aria-invalid={Boolean(errors.whatsapp)}
-                    placeholder="10 dígitos de tu móvil"
-                    className="input w-full h-11 sm:h-12 bg-plum-950/80 border border-gold-400/45 text-white placeholder:text-gold-200/75 text-xs sm:text-sm rounded-xl px-3.5 py-2 sm:py-3 transition-all duration-200 focus:outline-none focus:border-gold-300 focus:ring-2 focus:ring-gold-400/50 shadow-inner"
+                    placeholder={whatsappPlaceholder}
+                    className={`input w-full h-11 sm:h-12 bg-plum-950/80 border ${
+                      errors.whatsapp ? "border-red-400/80" : "border-gold-400/45"
+                    } text-white placeholder:text-gold-200/75 text-xs sm:text-sm rounded-xl px-3.5 py-2 sm:py-3 transition-all duration-200 focus:outline-none focus:border-gold-300 focus:ring-2 focus:ring-gold-400/50 shadow-inner`}
                     {...register("whatsapp")}
                   />
                 </div>
