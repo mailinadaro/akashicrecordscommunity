@@ -103,7 +103,7 @@ export const siteConfig: SiteConfig = {
       process.env.NEXT_PUBLIC_SITE_URL ||
       "https://akashicrecordscommunity.vercel.app"
     ).replace(/\/$/, ""),
-    ogImage: "/og/entre-dos-ciclos.jpg",
+    ogImage: "/og/entre-dos-ciclos2.jpg",
     keywords: [
       "Iniciación Akáshica",
       "Registros Akáshicos",

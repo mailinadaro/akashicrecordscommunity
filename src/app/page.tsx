@@ -9,7 +9,7 @@ export const metadata: Metadata = buildPageMetadata({
     "Espacio de formación, lectura e iniciación en Registros Akáshicos. Conoce nuestras propuestas, encuentros en vivo y comunidad en Akashic Records Community.",
   path: "/",
   image: {
-    url: "/og/entre-dos-ciclos.jpg",
+    url: "/og/entre-dos-ciclos2.jpg",
     width: 1200,
     height: 630,
     alt: "Akashic Records Community — Registros Akáshicos y Experiencias en Vivo",

@@ -11,7 +11,7 @@ export const metadata: Metadata = buildPageMetadata({
     "Encuentro online gratuito el 12 de diciembre (10:00 a 12:00 hs México). Meditación guiada de integración del 2026, panorama astrológico 2027 y canalización en vivo con Tamara Ciriza.",
   path: "/entre-dos-ciclos",
   image: {
-    url: "/og/entre-dos-ciclos.jpg",
+    url: "/og/entre-dos-ciclos2.jpg",
     width: 1200,
     height: 630,
     alt: "Entre Dos Ciclos: Integrar el 2026 y abrirnos con claridad al 2027 — Akashic Records Community",
