@@ -1,0 +1,84 @@
+{
+  "setId": "dia-01",
+  "title": "Día 1 — Sábado 5 de Diciembre: Detrás de Escena y el Espacio Sagrado",
+  "event": {
+    "name": "Entre Dos Ciclos",
+    "date": "12 de diciembre",
+    "schedule": "10:00 h México / 13:00 h Argentina"
+  },
+  "brand": {
+    "handle": "@akashicrecordscommunity",
+    "tag": "ENTRE DOS CICLOS · 12 DIC"
+  },
+  "theme": {
+    "linen": "#FBF9F5",
+    "sand": "#EDE3D2",
+    "sandDeep": "#E3D4BE",
+    "ink": "#3B1F2B",
+    "inkBody": "#4C3734",
+    "inkMuted": "#7A625B",
+    "terracotta": "#9E533B",
+    "terracottaDark": "#7D3E2B",
+    "terracottaLine": "rgba(158, 83, 59, 0.52)",
+    "cream": "#FBF7F0",
+    "creamSoft": "rgba(251, 247, 240, 0.88)"
+  },
+  "stories": [
+    {
+      "id": "01-0900-espacio-sagrado",
+      "index": 1,
+      "time": "09:00 h",
+      "label": "Placa Fotográfica",
+      "template": "photo-overlay",
+      "variant": "light",
+      "image": "workspace/stories/assets/dia-01-s1-vela.jpg",
+      "imagePosition": "center 42%",
+      "imageFilter": "saturate(0.98) contrast(1.02) sepia(0.06)",
+      "kicker": "DETRÁS DE ESCENA · 12 DE DICIEMBRE",
+      "headline": "Preparando el contenedor para el 12 de diciembre.",
+      "subline": "Entre lo que cierra y lo que nace, abrimos una pausa.",
+      "align": "bottom"
+    },
+    {
+      "id": "02-0905-trabajo-invisible",
+      "index": 2,
+      "time": "09:05 h",
+      "label": "Placa Editorial Minimalista",
+      "template": "editorial-minimal",
+      "kicker": "EL ESPACIO SAGRADO",
+      "headline": "El trabajo invisible antes de cada encuentro",
+      "paragraphs": [
+        "No se trata solo de prender Zoom. Desde semanas antes abrimos el campo para sintonizar con lo que la comunidad está atravesando.",
+        "Y hay un pedido que se repite con fuerza:"
+      ],
+      "emphasis": "claridad para soltar lo que ya cumplió su ciclo."
+    },
+    {
+      "id": "03-1400-mapa-energetico",
+      "index": 3,
+      "time": "14:00 h",
+      "label": "Placa de Detalle",
+      "template": "photo-detail",
+      "image": "workspace/stories/assets/dia-01-s3-cuaderno.jpg",
+      "imagePosition": "center 35%",
+      "imageFilter": "saturate(0.98) contrast(1.03) sepia(0.04)",
+      "kicker": "ENTRE DOS CICLOS",
+      "headline": "Apuntes del mapa energético que vamos a recorrer juntas.",
+      "meta": "12 de diciembre · 10:00 h México / 13:00 h Argentina."
+    },
+    {
+      "id": "04-1800-cta-ciclos",
+      "index": 4,
+      "time": "18:00 h",
+      "label": "Placa CTA",
+      "template": "cta-graphic",
+      "kicker": "CUENTA REGRESIVA · 12 DE DICIEMBRE",
+      "headline": "Queda exactamente una semana.",
+      "question": "¿Ya reservaste tu lugar en la sala de Zoom?",
+      "buttonText": "LINK EN MI BIO",
+      "dmPrefix": "O responde esta historia con la palabra",
+      "dmKeyword": "CICLOS",
+      "dmSuffix": "y te envío el acceso."
+    }
+  ]
+}

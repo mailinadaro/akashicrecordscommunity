@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cómo Funciona la Lista de Espera · Alma Adentro 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      /* Tokens extraídos de akashicrecordscommunity.com/alma-adentro */
+      --lavender-base: #ccc0d8;
+      --lavender-light: #d7cde2;
+      --lavender-deep: #c1b3d0;
+      --ink-espresso: #493015;
+      --ink-body: #322a36;
+      --ink-muted: #4b3e4f;
+      --bronze-ink: #6a451e;
+      --gold-brand: #c5986a;
+      --plum-cta: #5e4875;
+      --plum-cta-hover: #4b3760;
+      --surface-soft: rgba(255, 255, 255, 0.52);
+      --hairline: rgba(73, 48, 21, 0.2);
+      --hairline-soft: rgba(73, 48, 21, 0.14);
+      --radius-panel: 12px;
+      --radius-button: 8px;
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--lavender-base);
+      color: var(--ink-body);
+      font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Franja editorial abierta sobre el lavanda nativo de la página */
+    .aa-mid {
+      position: relative;
+      width: 100%;
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(44px, 6vw, 76px) clamp(18px, 4vw, 40px);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(250, 247, 243, 0.42) 0%, rgba(250, 247, 243, 0) 48%),
+        radial-gradient(circle at 88% 85%, rgba(115, 93, 139, 0.18) 0%, rgba(115, 93, 139, 0) 50%),
+        linear-gradient(180deg, var(--lavender-light) 0%, var(--lavender-base) 54%, var(--lavender-deep) 100%);
+    }
+
+    .aa-mid-inner {
+      width: 100%;
+      max-width: 1040px;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(28px, 3.6vw, 40px);
+      animation: aaMidReveal 620ms var(--ease-editorial) both;
+    }
+
+    /* Encabezado apilado verticalmente (sin split-header ni eyebrow redundante) */
+    .aa-mid-header {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+      max-width: 68ch;
+    }
+
+    .aa-mid-title {
+      font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      font-size: clamp(2.15rem, 3.8vw, 3.1rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--ink-espresso);
+    }
+
+    .aa-mid-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--bronze-ink);
+      display: inline-block;
+      line-height: 1.16;
+      padding-bottom: 3px;
+    }
+
+    .aa-mid-lead {
+      font-size: clamp(0.94rem, 1.05vw, 1rem);
+      line-height: 1.65;
+      color: var(--ink-body);
+      max-width: 56ch;
+    }
+
+    /* Línea de proceso editorial en 3 pasos (arquitectura abierta, sin tarjetas repetitivas) */
+    .aa-steps {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .aa-step {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: clamp(22px, 2.8vw, 30px) clamp(20px, 2.4vw, 28px);
+    }
+
+    .aa-step:first-child {
+      padding-left: 0;
+    }
+
+    .aa-step:last-child {
+      padding-right: 0;
+    }
+
+    .aa-step + .aa-step {
+      border-left: 1px solid var(--hairline-soft);
+    }
+
+    .aa-step-num {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.65rem, 2.2vw, 2rem);
+      font-weight: 600;
+      line-height: 1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--bronze-ink);
+      margin-bottom: 2px;
+    }
+
+    .aa-step-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.38rem, 1.7vw, 1.56rem);
+      font-weight: 600;
+      line-height: 1.18;
+      color: var(--ink-espresso);
+    }
+
+    .aa-step-desc {
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: var(--ink-body);
+    }
+
+    /* Banda inferior de acción: CTA único alineado con el resto de la landing */
+    .aa-mid-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 28px;
+      padding: 18px 24px;
+      border-radius: var(--radius-panel);
+      background: var(--surface-soft);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+    }
+
+    .aa-mid-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .aa-mid-meta strong {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.22rem, 1.6vw, 1.38rem);
+      font-weight: 600;
+      line-height: 1.2;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--ink-espresso);
+    }
+
+    .aa-mid-meta span {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    .aa-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 14px 30px;
+      border-radius: var(--radius-button);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background-color: var(--plum-cta);
+      color: #ffffff;
+      font-family: "Montserrat", sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(94, 72, 117, 0.26);
+      transition:
+        background-color 220ms var(--ease-editorial),
+        transform 220ms var(--ease-editorial),
+        box-shadow 220ms var(--ease-editorial);
+    }
+
+    .aa-cta:hover {
+      background-color: var(--plum-cta-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(75, 55, 96, 0.34);
+    }
+
+    .aa-cta:active {
+      transform: translateY(0) scale(0.985);
+    }
+
+    .aa-cta:focus-visible {
+      outline: 2px solid var(--ink-espresso);
+      outline-offset: 4px;
+    }
+
+    .aa-cta-arrow {
+      display: inline-block;
+      font-size: 16px;
+      line-height: 1;
+      transition: transform 220ms var(--ease-editorial);
+    }
+
+    .aa-cta:hover .aa-cta-arrow {
+      transform: translateX(4px);
+    }
+
+    @keyframes aaMidReveal {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Colapso explícito para tablet y móvil (< 820px) */
+    @media (max-width: 820px) {
+      .aa-mid-inner {
+        max-width: 620px;
+      }
+
+      .aa-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .aa-step,
+      .aa-step:first-child,
+      .aa-step:last-child {
+        padding: 20px 0;
+      }
+
+      .aa-step + .aa-step {
+        border-left: none;
+        border-top: 1px solid var(--hairline-soft);
+      }
+
+      .aa-mid-footer {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px;
+      }
+
+      .aa-cta {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .aa-mid {
+        padding: 36px 16px;
+      }
+
+      .aa-cta {
+        padding: 14px 18px;
+        font-size: 12.5px;
+        letter-spacing: 0.06em;
+      }
+    }
+
+    @media (max-width: 340px) {
+      .aa-cta {
+        white-space: normal;
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aa-mid-inner {
+        animation: none;
+      }
+
+      .aa-cta,
+      .aa-cta-arrow {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="aa-mid" aria-labelledby="aa-mid-title">
+    <div class="aa-mid-inner">
+      <header class="aa-mid-header">
+        <h2 id="aa-mid-title" class="aa-mid-title">
+          Si algo se movió en ti, <em>así funciona la lista de espera</em>
+        </h2>
+        <p class="aa-mid-lead">
+          Las inscripciones abrirán para la edición de septiembre 2027. En tres pasos simples aseguras prioridad antes de la apertura general.
+        </p>
+      </header>
+
+      <ol class="aa-steps" aria-label="Pasos para sumarte a la lista de espera">
+        <li class="aa-step">
+          <span class="aa-step-num" aria-hidden="true">01</span>
+          <h3 class="aa-step-title">Completa tu postulación</h3>
+          <p class="aa-step-desc">
+            Te toma menos de 2 minutos contarnos sobre tu momento actual. No requiere ningún pago hoy.
+          </p>
+        </li>
+
+        <li class="aa-step">
+          <span class="aa-step-num" aria-hidden="true">02</span>
+          <h3 class="aa-step-title">Recibe aviso anticipado</h3>
+          <p class="aa-step-desc">
+            Cuando abramos la próxima cohorte, te escribiremos primero antes que al público general.
+          </p>
+        </li>
+
+        <li class="aa-step">
+          <span class="aa-step-num" aria-hidden="true">03</span>
+          <h3 class="aa-step-title">Accede con valor diferencial</h3>
+          <p class="aa-step-desc">
+            Tendrás acceso al precio exclusivo de lista de espera y prioridad en los cupos reducidos.
+          </p>
+        </li>
+      </ol>
+
+      <div class="aa-mid-footer">
+        <div class="aa-mid-meta">
+          <strong>Próxima edición · Septiembre 2027</strong>
+          <span>8 semanas online en vivo · Sin compromiso de pago al registrarte</span>
+        </div>
+
+        <a
+          class="aa-cta"
+          href="https://forms.gle/QMedqwj1D42ZS8q18"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Unirme a la lista de espera</span>
+          <span class="aa-cta-arrow" aria-hidden="true">&#8594;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

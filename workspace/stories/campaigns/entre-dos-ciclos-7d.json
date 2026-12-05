@@ -1,0 +1,83 @@
+{
+  "campaignId": "entre-dos-ciclos-7d",
+  "title": "Entre Dos Ciclos — Campaña Pre-Evento (12 de Diciembre)",
+  "aesthetic": "Dual 70/30 (70% Collage Pergamino Canva + 30% Cósmico Entre Dos Ciclos)",
+  "defaultPalette": "luminosa",
+  "event": {
+    "name": "Entre Dos Ciclos",
+    "date": "12 de diciembre",
+    "schedule": "10:00 h México / 13:00 h Argentina"
+  },
+  "days": [
+    {
+      "dayId": "dia-01",
+      "title": "Día 1 — Sábado 5 de Diciembre: Detrás de Escena y el Espacio Sagrado",
+      "palette": "luminosa",
+      "stories": [
+        {
+          "id": "01-0900-espacio-sagrado",
+          "index": 1,
+          "time": "09:00 h",
+          "label": "Collage Pergamino",
+          "template": "parchment-torn-photo",
+          "layout": "classic",
+          "image": "photo-vela",
+          "imagePosition": "center 34%",
+          "engraving": "flores",
+          "kicker": "DETRÁS DE ESCENA · ENTRE DOS CICLOS",
+          "headline": "Preparando el contenedor para el 12 de diciembre.",
+          "highlight": "el 12 de diciembre.",
+          "highlightTone": "gold",
+          "subline": "Entre lo que cierra y lo que nace, abrimos una pausa."
+        },
+        {
+          "id": "02-0905-trabajo-invisible",
+          "index": 2,
+          "time": "09:05 h",
+          "label": "Editorial Pergamino",
+          "template": "parchment-editorial",
+          "engraving": "vela",
+          "kicker": "EL ESPACIO SAGRADO",
+          "headline": "El trabajo invisible antes de cada encuentro",
+          "paragraphs": [
+            "No se trata solo de prender Zoom. Desde semanas antes abrimos el campo para sintonizar con lo que la comunidad está atravesando.",
+            "Y hay un pedido que se repite con fuerza:"
+          ],
+          "emphasis": "claridad para soltar lo que ya cumplió su ciclo.",
+          "highlightTone": "rose"
+        },
+        {
+          "id": "03-1400-mapa-energetico",
+          "index": 3,
+          "time": "14:00 h",
+          "label": "Collage Detalle",
+          "template": "parchment-torn-photo",
+          "layout": "asymmetric",
+          "image": "photo-cuaderno",
+          "imagePosition": "center 32%",
+          "engraving": "astrolabio",
+          "kicker": "MAPA DEL ENCUENTRO",
+          "headline": "Apuntes del mapa energético que vamos a recorrer juntas.",
+          "highlight": "mapa energético",
+          "highlightTone": "mauve",
+          "meta": "12 DE DICIEMBRE · 10:00 H MÉXICO / 13:00 H ARGENTINA"
+        },
+        {
+          "id": "04-1800-cta-ciclos",
+          "index": 4,
+          "time": "18:00 h",
+          "label": "Cósmica CTA",
+          "template": "cosmic-tamara-cta",
+          "showTamara": true,
+          "kicker": "CUENTA REGRESIVA · ENTRE DOS CICLOS",
+          "headline": "Queda exactamente una semana.",
+          "question": "¿Ya reservaste tu lugar en la sala de Zoom?",
+          "buttonText": "LINK EN MI BIO",
+          "dmPrefix": "O responde esta historia con la palabra",
+          "dmKeyword": "CICLOS",
+          "dmSuffix": "y te envío el acceso."
+        }
+      ]
+    }
+  ]
+}

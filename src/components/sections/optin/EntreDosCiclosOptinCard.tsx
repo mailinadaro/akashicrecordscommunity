@@ -1,17 +1,15 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import BrevoOptinForm from "@/components/forms/BrevoOptinForm";
 import EventCountdown from "@/components/sections/optin/EventCountdown";
-import VerticalInviteVideo from "@/components/sections/optin/VerticalInviteVideo";
 
 export default function EntreDosCiclosOptinCard() {
   const heroBgVideoSrc =
     "/entre%20ciclos/Crear_video_animado_de_h%C3%A9roe_c135dbfb_1080p.mp4";
   const heroBgPosterSrc =
     "/entre%20ciclos/Screenshot_2026-11-20_175636.png_b58ab2ce_2K.jpg";
-  const inviteVideoSrc = "/entre%20ciclos/entredosciclos_whatsapp.mp4";
-  const invitePosterSrc = "/entre%20ciclos/entredosciclos_whatsapp_poster.jpg";
 
   return (
     <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col justify-center my-auto">
@@ -72,37 +70,46 @@ export default function EntreDosCiclosOptinCard() {
           </div>
         </header>
 
-        {/* 2. Cuerpo Adaptado al Video 9:16
-            Mobile: 1) Formulario, 2) Video vertical de Tamara, 3) Propuesta y bullets
-            Desktop: 1) Video vertical (3 cols), 2) Propuesta y bullets (4 cols), 3) Formulario (5 cols) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:gap-6 items-center">
-          {/* Formulario de Registro */}
-          <div className="order-1 lg:order-3 lg:col-span-5 w-full">
+        {/* 2. Cuerpo en 2 Columnas (Mobile: Formulario primero, luego Tamara + Bullets; Web: Info + Foto izquierda, Formulario derecha) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 lg:gap-7 items-center">
+          {/* Columna Formulario Brevo — primera en mobile (order-1), derecha en web (lg:order-2) */}
+          <div className="order-1 lg:order-2 lg:col-span-5 w-full">
             <div className="rounded-2xl border border-gold-400/30 bg-plum-950/85 lg:bg-plum-950/60 p-4 sm:p-5 shadow-xl backdrop-blur-md">
               <BrevoOptinForm redirectTo="/thank-you/entre-dos-ciclos" />
             </div>
           </div>
 
-          {/* Video Vertical 9:16 de Tamara (recortado a 39.35s para excluir el cierre de redes) */}
-          <div className="order-2 lg:order-1 lg:col-span-3 flex flex-col items-center justify-center">
-            <VerticalInviteVideo
-              videoSrc={inviteVideoSrc}
-              posterSrc={invitePosterSrc}
-              maxDurationSeconds={39.35}
-            />
-          </div>
+          {/* Columna Info (Foto recortada de Tamara + Párrafo + Bullets) — segunda en mobile (order-2), izquierda en web (lg:order-1) */}
+          <div className="order-2 lg:order-1 lg:col-span-7 flex flex-col justify-center text-left gap-3 sm:gap-3.5 rounded-2xl border border-gold-400/20 bg-plum-950/70 p-4 sm:p-5 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0">
+            {/* Bloque superior: Foto transparente de Tamara + Párrafo de la promesa */}
+            <div className="flex flex-col sm:flex-row items-center gap-3.5 sm:gap-4">
+              <div
+                data-testid="tamara-cutout-photo"
+                className="relative w-32 h-40 sm:w-36 sm:h-44 shrink-0 flex items-end justify-center"
+              >
+                {/* Halo dorado suave detrás del retrato sin fondo */}
+                <div className="pointer-events-none absolute inset-2 rounded-full bg-gold-400/20 blur-xl" />
+                <Image
+                  src="/tamara/tamara_cutout_adapted.png"
+                  alt="Tamara Ciriza — Akashic Records Community"
+                  width={581}
+                  height={709}
+                  sizes="(max-width: 640px) 128px, 144px"
+                  className="relative z-10 w-full h-full object-contain object-bottom drop-shadow-[0_6px_18px_rgba(0,0,0,0.45)]"
+                  priority
+                />
+              </div>
 
-          {/* Información del Encuentro (Párrafo + 3 Pilares) */}
-          <div className="order-3 lg:order-2 lg:col-span-4 flex flex-col justify-center text-left gap-3 rounded-2xl border border-gold-400/20 bg-plum-950/70 p-4 sm:p-5 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0">
-            <p className="font-body text-xs sm:text-sm text-white/95 leading-relaxed text-center lg:text-left">
-              Un espacio guiado por{" "}
-              <strong className="text-white font-semibold">Tamara Ciriza</strong> de{" "}
-              <strong className="text-white font-semibold">
-                Akashic Records Community
-              </strong>{" "}
-              para detener la prisa, ordenar tu energía y recibir dirección clara
-              antes de que termine el año. Sin costo.
-            </p>
+              <p className="font-body text-xs sm:text-sm text-white/95 leading-relaxed text-center sm:text-left">
+                Un espacio guiado por{" "}
+                <strong className="text-white font-semibold">Tamara Ciriza</strong> de{" "}
+                <strong className="text-white font-semibold">
+                  Akashic Records Community
+                </strong>{" "}
+                para detener la prisa, ordenar tu energía y recibir dirección clara
+                antes de que termine el año. Sin costo.
+              </p>
+            </div>
 
             {/* Qué vas a vivir en estas 2 horas */}
             <div className="rounded-xl border border-gold-400/25 bg-white/[0.05] p-3.5 sm:p-4 backdrop-blur-md">

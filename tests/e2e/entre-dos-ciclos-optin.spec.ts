@@ -222,7 +222,7 @@ test.describe("Entre Dos Ciclos opt-in form E2E", () => {
     );
   });
 
-  test("renders live 4-unit countdown, 9:16 Tamara video with poster, and fits desktop viewport", async ({
+  test("renders live 4-unit countdown, Tamara cutout photo (no invite video), and fits desktop viewport", async ({
     page,
   }) => {
     const consoleErrors: string[] = [];
@@ -242,18 +242,19 @@ test.describe("Entre Dos Ciclos opt-in form E2E", () => {
       await expect(unitEl.locator("span").first()).toHaveText(/^\d{2,}$/);
     }
 
-    // Tamara vertical 9:16 video + poster + 39.35s cutoff + unmute toggle
-    const videoWrapper = page.getByTestId("tamara-invite-video");
-    await expect(videoWrapper).toBeVisible();
-    const video = videoWrapper.locator("video");
-    await expect(video).toHaveAttribute(
-      "src",
-      "/entre%20ciclos/entredosciclos_whatsapp.mp4#t=0,39.35"
+    // Vertical invite video is removed; Tamara cutout photo is rendered instead
+    await expect(page.getByTestId("tamara-invite-video")).toHaveCount(0);
+    const photoWrapper = page.getByTestId("tamara-cutout-photo");
+    await expect(photoWrapper).toBeVisible();
+    const photoImg = photoWrapper.locator("img");
+    await expect(photoImg).toHaveAttribute(
+      "alt",
+      "Tamara Ciriza — Akashic Records Community"
     );
-    await expect(video).toHaveAttribute(
-      "poster",
-      "/entre%20ciclos/entredosciclos_whatsapp_poster.jpg"
+    const naturalWidth = await photoImg.evaluate(
+      (img: HTMLImageElement) => img.naturalWidth
     );
+    expect(naturalWidth).toBeGreaterThan(0);
 
     // Desktop countdown numerals are prominently scaled (>= 24px)
     const daysNumFontSize = await countdown
@@ -262,61 +263,37 @@ test.describe("Entre Dos Ciclos opt-in form E2E", () => {
       .evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
     expect(daysNumFontSize).toBeGreaterThanOrEqual(24);
 
-    const videoBox = await videoWrapper.boundingBox();
-    expect(videoBox).not.toBeNull();
-    if (videoBox) {
-      const ratio = videoBox.width / videoBox.height;
-      expect(ratio).toBeGreaterThan(0.5);
-      expect(ratio).toBeLessThan(0.62);
-      // Fits cleanly inside 900px desktop height
-      expect(videoBox.y + videoBox.height).toBeLessThanOrEqual(890);
+    // Tamara photo and submit CTA fit cleanly above the fold on desktop
+    const photoBox = await photoWrapper.boundingBox();
+    expect(photoBox).not.toBeNull();
+    if (photoBox) {
+      expect(photoBox.y + photoBox.height).toBeLessThanOrEqual(890);
     }
 
-    // Submit CTA visible above the fold on desktop
     const ctaBox = await page.locator('button[type="submit"]').boundingBox();
     expect(ctaBox).not.toBeNull();
     if (ctaBox) {
       expect(ctaBox.y + ctaBox.height).toBeLessThanOrEqual(890);
     }
 
-    // Clicking "Activar sonido" switches from muted preview to active sound controls
-    const unmuteBtn = videoWrapper.getByRole("button", {
-      name: /Activar sonido|Ver invitación/i,
-    });
-    await expect(unmuteBtn).toBeVisible();
-    await unmuteBtn.click();
-    await expect(
-      videoWrapper.getByRole("button", { name: "Silenciar video" })
-    ).toBeVisible();
-
-    // Seeking past 39.35s while unmuted pauses and clamps at <= 39.4s (never shows "COMENTA AQUÍ")
-    const cutoffResult = await video.evaluate(async (v: HTMLVideoElement) => {
-      v.currentTime = 39.4;
-      v.dispatchEvent(new Event("timeupdate"));
-      await new Promise((r) => setTimeout(r, 150));
-      return { paused: v.paused, currentTime: v.currentTime };
-    });
-    expect(cutoffResult.paused).toBe(true);
-    expect(cutoffResult.currentTime).toBeLessThanOrEqual(39.4);
-
     expect(consoleErrors).toEqual([]);
   });
 
-  test("mobile layout keeps form first and Tamara vertical video below it", async ({
+  test("mobile layout keeps form first and Tamara cutout photo below it", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/entre-dos-ciclos", { waitUntil: "networkidle" });
 
     const formBox = await page.locator("#sib-form").boundingBox();
-    const videoBox = await page
-      .getByTestId("tamara-invite-video")
+    const photoBox = await page
+      .getByTestId("tamara-cutout-photo")
       .boundingBox();
 
     expect(formBox).not.toBeNull();
-    expect(videoBox).not.toBeNull();
-    if (formBox && videoBox) {
-      expect(formBox.y).toBeLessThan(videoBox.y);
+    expect(photoBox).not.toBeNull();
+    if (formBox && photoBox) {
+      expect(formBox.y).toBeLessThan(photoBox.y);
     }
   });
 });
