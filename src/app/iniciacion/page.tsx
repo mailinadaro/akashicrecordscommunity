@@ -19,7 +19,10 @@ export default function IniciacionPage() {
   return (
     <div className="w-full flex flex-col items-center justify-start">
       {/* 1. Hero Definitivo (Video Full Window) */}
-      <HeroFullWindow />
+      <HeroFullWindow
+        subtitlePrimary="Aprende a **abrir, leer y cerrar tus propios Registros Akáshicos** en una experiencia guiada en vivo de **3 semanas** con método y práctica real."
+        subtitleSecondary=""
+      />
 
       {/* 2. Sección de Identificación Ilustrada: ¿Es para ti? */}
       <IdentificationIllustratedSection />
@@ -39,17 +42,17 @@ export default function IniciacionPage() {
       {/* 7. Tamara — Founder Story */}
       <FounderStory />
 
-      {/* 8. Video Testimonials */}
-      <VideoTestimonials />
+      {/* 8. Video Testimonials (banda inmersiva oscura) */}
+      <VideoTestimonials theme="dark" />
 
       {/* 9. Investment Section */}
       <InvestmentSection />
 
       {/* 10. FAQ Accordion */}
-      <FAQAccordion />
+      <FAQAccordion whatsappHref={iniciacionConfig.whatsappUrl} />
 
       {/* 11. Final CTA */}
-      <FinalCTA />
+      <FinalCTA secondaryButtonHref={iniciacionConfig.whatsappUrl} />
 
     </div>
   );

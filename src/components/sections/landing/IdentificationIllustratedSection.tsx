@@ -1,8 +1,9 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/atoms/button";
+import RichText from "@/components/ui/atoms/RichText";
 import { IdentificationKinematicWrapper } from "@/components/animations/IdentificationKinematicWrapper";
 
 /* =========================================================================
@@ -27,13 +28,13 @@ const COLLAGE_MOTIVES: MotiveCard[] = [
     id: "motive-1",
     numeral: "01",
     title: "Te interesa el mundo espiritual",
-    subtitle: "Pero no sabes cómo acceder a tus Registros.",
+    subtitle: "Pero aún no sabes cómo acceder a tus Registros.",
     firstPersonQuote:
-      "«Escuché hablar de los Registros Akáshicos y siento curiosidad por conectar con mi alma, pero todavía no sé cómo abrirlos ni por dónde empezar.»",
+      "«Escuché hablar de los Registros Akáshicos y siento el llamado de **conectar con mi alma**, pero todavía no sé cómo abrirlos ni por dónde empezar.»",
     imageSrc: "/grabados antiguos/vector astrolabio.png",
     imageAlt: "Grabado antiguo de un astrolabio astronómico",
-    imageWidth: 140,
-    imageHeight: 140,
+    imageWidth: 120,
+    imageHeight: 120,
     rotationClass: "rotate-[-1deg] hover:rotate-0",
   },
   {
@@ -42,24 +43,24 @@ const COLLAGE_MOTIVES: MotiveCard[] = [
     title: "Quieres hacer tus propias lecturas",
     subtitle: "Y aprender a conectar por ti misma.",
     firstPersonQuote:
-      "«Recibí lecturas de otras personas y me gustaría experimentar ese proceso por mí misma, aprender el método y recibir respuestas directamente de mi alma.»",
+      "«Recibí lecturas de otras personas y ahora quiero **aprender el método** para recibir respuestas directamente desde mi propia alma.»",
     imageSrc: "/grabados antiguos/vector mano y pluma.png",
     imageAlt: "Grabado antiguo de mano escribiendo con pluma",
-    imageWidth: 150,
-    imageHeight: 150,
+    imageWidth: 130,
+    imageHeight: 130,
     rotationClass: "rotate-[1.5deg] hover:rotate-0",
   },
   {
     id: "motive-3",
     numeral: "03",
     title: "Te cuesta confiar en lo que percibes",
-    subtitle: "Aunque ya hayas intentado aprender.",
+    subtitle: "Aunque ya hayas intentado aprender antes.",
     firstPersonQuote:
-      "«Aparecen dudas al momento de practicar: ¿lo estaré haciendo bien?, ¿esto que percibo es real o es mi mente?, ¿cómo reconozco mi propia forma de recibir?»",
+      "«Al practicar aparecen dudas: **¿esto es real o es mi mente?** Necesito reconocer y confiar en mi propia forma de recibir información.»",
     imageSrc: "/grabados antiguos/vela.png",
     imageAlt: "Grabado antiguo de una vela encendida",
-    imageWidth: 70,
-    imageHeight: 140,
+    imageWidth: 64,
+    imageHeight: 124,
     rotationClass: "rotate-[-1.5deg] hover:rotate-0",
   },
   {
@@ -68,24 +69,24 @@ const COLLAGE_MOTIVES: MotiveCard[] = [
     title: "Necesitas una guía para comenzar",
     subtitle: "Un método claro y un proceso ordenado.",
     firstPersonQuote:
-      "«No busco quedarme solo con conceptos teóricos; necesito que alguien me acompañe con explicaciones claras y ejercicios prácticos que pueda experimentar.»",
+      "«No quiero quedarme solo en teoría: necesito **acompañamiento paso a paso** con explicaciones claras y ejercicios prácticos.»",
     imageSrc: "/grabados antiguos/vector biblioteca.png",
     imageAlt: "Grabado antiguo de biblioteca y libros clásicos",
-    imageWidth: 140,
-    imageHeight: 140,
+    imageWidth: 120,
+    imageHeight: 120,
     rotationClass: "rotate-[1deg] hover:rotate-0",
   },
   {
     id: "motive-5",
     numeral: "05",
-    title: "Quieres profundizar tu conexión espiritual",
-    subtitle: "Desde un lugar más consciente y personal.",
+    title: "Quieres profundizar tu conexión",
+    subtitle: "Desde un lugar consciente y cotidiano.",
     firstPersonQuote:
-      "«Te gustaría incorporar una herramienta que te permita explorar tus preguntas, conectar con tu alma y desarrollar una práctica propia que puedas sostener en tu vida cotidiana.»",
+      "«Quiero incorporar una herramienta viva para **explorar mis preguntas** y sostener una práctica espiritual propia cada día.»",
     imageSrc: "/grabados antiguos/libro.png",
     imageAlt: "Grabado antiguo del libro de la vida y conexión profunda",
-    imageWidth: 110,
-    imageHeight: 140,
+    imageWidth: 100,
+    imageHeight: 124,
     rotationClass: "rotate-[-0.5deg] hover:rotate-0",
   },
 ];
@@ -106,11 +107,11 @@ export default function IdentificationIllustratedSection({
       <section
         id={id}
         data-identification-section
-        aria-label="Identificación: ¿Es para ti?"
-        className={`relative w-full bg-[#F6F2EA] py-16 sm:py-20 lg:py-24 overflow-hidden border-b border-[#E3DAC9] ${className}`}
+        aria-labelledby="identification-heading"
+        className={`relative w-full bg-surface-tertiary py-16 sm:py-20 lg:py-24 overflow-x-clip border-b border-border-default ${className}`}
       >
-        {/* 1. TEXTURA DE FONDO REAL DE LIBRO ANTIGUO */}
-        <div className="absolute inset-0 z-0 pointer-events-none opacity-30 mix-blend-multiply">
+        {/* Textura de papel sutil */}
+        <div className="absolute inset-0 z-0 pointer-events-none opacity-25 mix-blend-multiply">
           <Image
             src="/texturas/2.png"
             alt=""
@@ -121,77 +122,52 @@ export default function IdentificationIllustratedSection({
           />
         </div>
 
-        {/* 2. MARCAS DE AGUA EDITORIALES FLOTANTES */}
-        <div
-          className="absolute top-12 -left-8 sm:-left-16 w-60 h-60 sm:w-80 sm:h-80 z-0 pointer-events-none opacity-10 blur-[0.5px] overflow-hidden"
-          aria-hidden="true"
-        >
-          <Image
-            src="/grabados antiguos/vector papiro.png"
-            alt=""
-            width={320}
-            height={320}
-            className="object-contain"
-          />
-        </div>
-
         <div className="relative z-10 w-full">
-          
           {/* ENCABEZADO EDITORIAL CON AIRE */}
-          <div data-identification-header className="mx-auto max-w-4xl text-center px-4 sm:px-6 mb-10 sm:mb-14">
-            <div className="inline-block mb-3.5">
-              <span className="inline-flex items-center gap-2 bg-[#EFE8DC] border border-[#D8CCBA] px-4 py-1.5 rounded-sm shadow-xs font-mono text-[11px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-[#6B5A47]">
-                <Sparkles className="w-3 h-3 text-[#8C7355]" />
-                SECCIÓN 02 · IDENTIFICACIÓN
-              </span>
-            </div>
-
-            <h2 className="font-display italic text-3xl sm:text-4xl md:text-5xl lg:text-[3rem] text-[#26211E] font-normal leading-[1.18] tracking-tight mb-4">
+          <div
+            data-identification-header
+            className="mx-auto max-w-4xl text-center px-4 sm:px-6 mb-10 sm:mb-12"
+          >
+            <h2
+              id="identification-heading"
+              className="type-h2 text-plum-950 mb-4"
+            >
               ¿Sientes que hay algo más que quieres explorar en tu camino espiritual?
             </h2>
 
-            <p className="font-body text-sm sm:text-base md:text-lg leading-relaxed text-[#5A4F44] font-light max-w-2xl mx-auto">
-              Quizás ya meditas, exploraste distintas terapias o participaste en experiencias de crecimiento personal.
-              Sientes curiosidad por conectar con tu alma, pero hay algo que todavía no terminas de incorporar.
+            <p className="type-lead text-plum-600 max-w-[56ch] mx-auto">
+              <RichText
+                text="Quizás ya meditas o exploraste distintas terapias, pero hay una **conexión directa con tu alma** que todavía no terminas de incorporar."
+                strongClassName="font-semibold text-plum-950"
+              />
             </p>
           </div>
 
           {/* VIEWPORT DEL TREN EDITORIAL HORIZONTAL (GSAP PINNED SCRUB) */}
           <div
             data-identification-viewport
-            className="w-full overflow-x-auto lg:overflow-hidden scrollbar-none py-4"
+            className="w-full overflow-x-auto overscroll-x-contain lg:overflow-hidden scrollbar-none py-4"
           >
             <div
               data-identification-track
-              className="flex items-center gap-6 sm:gap-8 lg:gap-10 pl-4 sm:pl-8 lg:pl-16 pr-8 lg:pr-24 w-max"
+              className="flex items-stretch gap-5 sm:gap-7 lg:gap-8 pl-4 sm:pl-8 lg:pl-16 pr-6 lg:pr-24 w-max"
             >
               {COLLAGE_MOTIVES.map((motive) => (
                 <article
                   key={motive.id}
                   data-identification-card
-                  className={`w-[82vw] sm:w-[48vw] lg:w-[32vw] h-[58vh] sm:h-[62vh] lg:h-[66vh] shrink-0 relative bg-[#FFFDF9] border border-[#E3DAC9] p-7 sm:p-9 lg:p-10 rounded-sm shadow-xl shadow-[#26211E]/6 transition-all duration-300 ${motive.rotationClass} flex flex-col justify-between`}
+                  className={`w-[84vw] max-w-[340px] sm:w-[48vw] sm:max-w-[420px] lg:w-[32vw] lg:max-w-[440px] min-h-[370px] sm:min-h-[410px] lg:h-[58vh] lg:min-h-[420px] shrink-0 relative bg-surface-page border border-border-default p-6 sm:p-8 rounded-3xl shadow-lg shadow-plum-950/[0.05] transition-all duration-300 ${motive.rotationClass} flex flex-col justify-between`}
                 >
-                  {/* Textura de papel interior */}
-                  <div className="absolute inset-0 z-0 pointer-events-none opacity-20 mix-blend-multiply rounded-sm overflow-hidden">
-                    <Image
-                      src="/texturas/1.png"
-                      alt=""
-                      fill
-                      sizes="33vw"
-                      className="object-cover"
-                    />
-                  </div>
-
                   {/* Cabecera de la Lámina */}
                   <div className="relative z-10 flex items-start justify-between gap-4">
-                    <div>
-                      <span className="font-serif italic text-3xl sm:text-4xl text-[#8C7355] block font-light leading-none mb-2">
+                    <div className="min-w-0">
+                      <span className="font-display italic text-3xl sm:text-4xl text-gold-700 block font-light leading-none mb-2">
                         {motive.numeral}
                       </span>
-                      <h3 className="font-display italic text-xl sm:text-2xl text-[#26211E] font-medium leading-snug">
+                      <h3 className="type-h3 text-plum-950">
                         {motive.title}
                       </h3>
-                      <p className="font-sans text-xs sm:text-sm text-[#736353] font-medium mt-1">
+                      <p className="font-sans text-xs sm:text-sm text-plum-600 font-medium mt-1.5">
                         {motive.subtitle}
                       </p>
                     </div>
@@ -199,22 +175,25 @@ export default function IdentificationIllustratedSection({
                     {/* Grabado con parallax dinámico */}
                     <div
                       data-parallax-engraving
-                      className="relative shrink-0 -mt-2 -mr-2 drop-shadow-md transition-transform"
+                      className="relative shrink-0 -mt-1 -mr-1 opacity-90 transition-transform"
                     >
                       <Image
                         src={motive.imageSrc}
                         alt={motive.imageAlt}
                         width={motive.imageWidth}
                         height={motive.imageHeight}
-                        className="object-contain"
+                        className="object-contain max-w-[84px] sm:max-w-[110px] h-auto"
                       />
                     </div>
                   </div>
 
                   {/* Cita en primera persona */}
-                  <div className="relative z-10 mt-auto pt-6 border-t border-[#EDE4D5]">
-                    <blockquote className="font-body text-sm sm:text-[15px] italic text-[#42382F] leading-relaxed">
-                      {motive.firstPersonQuote}
+                  <div className="relative z-10 mt-6 pt-5 border-t border-border-default/80">
+                    <blockquote className="type-body italic text-plum-950/85 max-w-[40ch]">
+                      <RichText
+                        text={motive.firstPersonQuote}
+                        strongClassName="font-semibold text-plum-950 not-italic"
+                      />
                     </blockquote>
                   </div>
                 </article>
@@ -223,69 +202,48 @@ export default function IdentificationIllustratedSection({
               {/* LÁMINA TERMINAL: SELLO DE CIERRE EDITORIAL */}
               <article
                 data-identification-seal
-                className="w-[82vw] sm:w-[48vw] lg:w-[32vw] h-[58vh] sm:h-[62vh] lg:h-[66vh] shrink-0 relative bg-[#FFFDF8] border-2 border-[#C5A86B]/70 p-8 sm:p-10 rounded-sm shadow-2xl shadow-[#26211E]/10 flex flex-col justify-between text-center"
+                className="w-[84vw] max-w-[340px] sm:w-[48vw] sm:max-w-[420px] lg:w-[32vw] lg:max-w-[440px] min-h-[370px] sm:min-h-[410px] lg:h-[58vh] lg:min-h-[420px] shrink-0 relative bg-surface-secondary border-2 border-gold-400/60 p-7 sm:p-9 rounded-3xl shadow-xl shadow-plum-950/[0.08] flex flex-col justify-between text-center"
               >
-                {/* Textura de pergamino iluminado */}
-                <div className="absolute inset-0 z-0 pointer-events-none opacity-25 mix-blend-multiply rounded-sm overflow-hidden">
-                  <Image
-                    src="/texturas/1.png"
-                    alt=""
-                    fill
-                    sizes="33vw"
-                    className="object-cover"
-                  />
-                </div>
+                <div className="relative z-10 my-auto space-y-4">
+                  <span className="type-label text-gold-700 block">
+                    Resonancia
+                  </span>
 
-                <div className="relative z-10 my-auto space-y-5">
-                  <div className="inline-block">
-                    <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#8C7355] block mb-2">
-                      ✦ RESONANCIA ✦
-                    </span>
-                  </div>
-
-                  <h3 className="font-display italic text-2xl sm:text-3xl text-[#26211E] font-medium leading-snug">
+                  <h3 className="type-h3 text-plum-950">
                     Si te reconoces en alguna de estas situaciones, esta iniciación es para ti.
                   </h3>
 
-                  <p className="font-body text-xs sm:text-sm text-[#615447] font-light leading-relaxed max-w-xs mx-auto">
-                    No necesitas saber canalizar ni haber tenido experiencias previas. Solo necesitas la disposición de aprender y darte el espacio para conectar.
+                  <p className="type-body text-plum-600 max-w-[34ch] mx-auto">
+                    <RichText
+                      text="**No necesitas experiencia previa ni saber canalizar.** Solo disposición para aprender y practicar."
+                      strongClassName="font-semibold text-plum-950"
+                    />
                   </p>
 
-                  <div className="pt-4">
+                  <div className="pt-2">
                     <Link href="#itinerarios" className="inline-block">
                       <Button
                         variant="primary"
                         size="default"
-                        className="rounded-full bg-[#331E45] hover:bg-[#43275A] text-[#FAF8F5] px-7 py-3 shadow-md shadow-[#331E45]/20 font-medium tracking-wide flex items-center gap-2 group transition-all text-xs"
+                        className="rounded-full bg-plum-950 hover:bg-plum-950/90 text-white px-7 py-3 shadow-md shadow-plum-950/20 font-semibold uppercase tracking-[0.14em] flex items-center gap-2 group transition-all text-xs"
                       >
                         <span>Conoce el camino</span>
-                        <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                        <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                       </Button>
                     </Link>
                   </div>
                 </div>
 
-                <div className="relative z-10 pt-4 border-t border-[#E8DEC8] text-[11px] font-mono text-[#8C7355] uppercase tracking-widest">
+                <div className="relative z-10 pt-4 border-t border-border-default type-label text-gold-700">
                   Tres semanas · Tres encuentros
                 </div>
               </article>
             </div>
           </div>
 
-        </div>
-
-        {/* TRANSICIÓN PAPER-TEAR INFERIOR */}
-        <div
-          className="absolute -bottom-3 left-0 w-full h-10 sm:h-14 z-30 pointer-events-none opacity-80"
-          aria-hidden="true"
-        >
-          <Image
-            src="/texturas/PNG_FONDO_TRANSPARENTE (1).png"
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover object-bottom"
-          />
+          <p className="lg:hidden px-4 sm:px-6 mt-2 type-label text-plum-600/80 text-center">
+            Desliza hacia el costado · 05 situaciones
+          </p>
         </div>
       </section>
     </IdentificationKinematicWrapper>

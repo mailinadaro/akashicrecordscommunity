@@ -12,6 +12,7 @@ import MembershipPillarsSection from "@/components/sections/membresia/Membership
 import MonthlyRhythmSection from "@/components/sections/membresia/MonthlyRhythmSection";
 import CircleTourSection from "@/components/sections/membresia/CircleTourSection";
 import MembershipFitFilter from "@/components/sections/membresia/MembershipFitFilter";
+import MembershipManifestoBand from "@/components/sections/membresia/MembershipManifestoBand";
 import MembershipFounderSection from "@/components/sections/membresia/MembershipFounderSection";
 import MembershipPricingSection from "@/components/sections/membresia/MembershipPricingSection";
 import {
@@ -57,10 +58,14 @@ export default function AlmaPresentePage() {
 
   return (
     <div className="w-full flex flex-col items-center justify-start">
-      {/* 1. Hero Full Window con video portadaMembresia.mp4 */}
+      {/* 1. Hero Full Window con video portadaMembresia.mp4 y logo Alma Presente */}
       <HeroFullWindow
         datesBadge={ALMA_PRESENTE_HERO.datesBadge}
         titleLine1={ALMA_PRESENTE_HERO.titleLine1}
+        titleLogoSrc={ALMA_PRESENTE_HERO.titleLogoSrc}
+        titleLogoAlt={ALMA_PRESENTE_HERO.titleLogoAlt}
+        titleLogoWidth={ALMA_PRESENTE_HERO.titleLogoWidth}
+        titleLogoHeight={ALMA_PRESENTE_HERO.titleLogoHeight}
         titleLine2={ALMA_PRESENTE_HERO.titleLine2}
         allowTitleWrap={true}
         subtitlePrimary={ALMA_PRESENTE_HERO.subtitlePrimary}
@@ -74,8 +79,7 @@ export default function AlmaPresentePage() {
       {/* 2. Espejo del Dolor y la Transformación */}
       <MembershipPainBridge />
 
-      {/* 3. Sección Protagonista: La Experiencia de Iniciación */}
-      <InitiationSpotlightSection />
+
 
       {/* 4. Qué es Alma Presente y sus 3 Pilares */}
       <MembershipPillarsSection />
@@ -85,11 +89,18 @@ export default function AlmaPresentePage() {
 
       {/* 6. Tour por Circle (Componente independiente con mockup fijo y transiciones por scroll) */}
       <CircleTourSection />
-  {/* 7. Filtro de Idoneidad: ¿Es Alma Presente para ti? */}
+
+            {/* 3. Sección Protagonista: La Experiencia de Iniciación */}
+      <InitiationSpotlightSection />
+      {/* 7. Filtro de Idoneidad: ¿Es Alma Presente para ti? */}
       <MembershipFitFilter />
 
-      {/* 8. Quién te Acompaña: Tamara Ciriza (100dvh en 2 capítulos editoriales) */}
+      {/* 7b. Manifiesto Editorial sobre Fotografía Comunitaria */}
+      <MembershipManifestoBand />
+
+      {/* 8. Quién te Acompaña: Tamara Ciriza */}
       <MembershipFounderSection />
+
       
       {/* 9. Testimonios en Video de la Comunidad (banda inmersiva oscura) */}
       <VideoTestimonials

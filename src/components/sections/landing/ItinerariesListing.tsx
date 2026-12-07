@@ -1,8 +1,9 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Sparkles, ArrowRight, Check, BookOpen } from "lucide-react";
+import { ArrowRight, Check, BookOpen } from "lucide-react";
 import ItinerariesKinematicWrapper from "@/components/animations/ItinerariesKinematicWrapper";
+import RichText from "@/components/ui/atoms/RichText";
 import { Button } from "@/components/ui/atoms/button";
 
 export interface ChapterItem {
@@ -27,19 +28,19 @@ const CHAPTERS: ChapterItem[] = [
     numeral: "I",
     title: "Capítulo I — Recordar y conectar",
     subtitle: "Abre el espacio para conectar con tus Registros",
-    date: "Sábado 16 de enero de 2027 · 10:00 a 13:30 h (horario de México)",
+    date: "Sábado 16 de enero de 2027 · 10:00 a 13:30 h (México)",
     description:
-      "En este primer encuentro vas a conocer qué son los Registros Akáshicos, comprender sus fundamentos y preparar el espacio interno y externo para comenzar esta experiencia.",
+      "Conocerás **qué son los Registros Akáshicos**, sus fundamentos y cómo preparar tu espacio interno y externo.",
     topics: [
-      "Qué son los Registros Akáshicos y cómo acercarte a este campo de información.",
-      "La autonomía espiritual y la conexión con tu propia alma.",
-      "El reconocimiento de tus Maestros y Guías espirituales.",
-      "La preparación para acceder a tus Registros.",
-      "Una meditación guiada de conexión.",
-      "Un viaje de conexión con tus Maestros y Guías.",
-      "La creación y consagración de tu espacio sagrado y altar.",
+      "**Fundamentos** de los Registros Akáshicos y este campo de información.",
+      "Autonomía espiritual y conexión con tu propia alma.",
+      "Reconocimiento de tus **Maestros y Guías** espirituales.",
+      "Preparación para acceder a tus Registros.",
+      "Meditación guiada y viaje de conexión con tus Guías.",
+      "Creación y consagración de tu **espacio sagrado y altar**.",
     ],
-    takeaway: "Una primera experiencia de conexión y las bases para continuar tu aprendizaje.",
+    takeaway:
+      "Una **primera experiencia de conexión** y las bases claras para continuar tu aprendizaje.",
     image: "/jornadas/jornada1.jpg",
     imageAlt: "Capítulo I — Recordar y conectar",
     seasonKey: "capitulo-1",
@@ -49,21 +50,20 @@ const CHAPTERS: ChapterItem[] = [
     chapter: "CAPÍTULO II",
     numeral: "II",
     title: "Capítulo II — Escuchar y calibrar",
-    subtitle: "Aprende a reconocer cómo recibes la información",
-    date: "Sábado 23 de enero de 2027 · 10:00 a 13:30 h (horario de México)",
+    subtitle: "Reconoce cómo recibes la información",
+    date: "Sábado 23 de enero de 2027 · 10:00 a 13:30 h (México)",
     description:
-      "En este capítulo vas a profundizar en el proceso de apertura y explorar tus propias formas de percepción. También trabajarás con las dudas, los miedos y las resistencias que pueden aparecer al comenzar a canalizar.",
+      "Profundizarás en el proceso de apertura, tus **canales de percepción** y el trabajo sobre dudas y resistencias mentales.",
     topics: [
-      "Las resistencias mentales, los miedos y las dudas al canalizar.",
-      "Las distintas formas de percepción y recepción de información.",
-      "La oración sagrada de apertura y cierre de los Registros.",
-      "La sintonización con el mantra ANAHIÚ.",
-      "Ejercicios de percepción y conexión.",
-      "Escritura automática.",
-      "Prácticas guiadas de canalización.",
-      "Tu primera lectura personal.",
+      "**Resistencias mentales**, miedos y dudas al canalizar.",
+      "Formas de percepción y recepción de información.",
+      "**Oración sagrada** de apertura y cierre de los Registros.",
+      "Sintonización con el mantra ANAHIÚ.",
+      "Ejercicios de percepción y escritura automática.",
+      "Prácticas guiadas y tu **primera lectura personal**.",
     ],
-    takeaway: "Herramientas para comenzar a reconocer tu manera de recibir información y dar tus primeros pasos en la lectura de tus propios Registros.",
+    takeaway:
+      "Herramientas para **reconocer cómo percibes** y dar tus primeros pasos leyendo tus propios Registros.",
     image: "/jornadas/jornada2.jpg",
     imageAlt: "Capítulo II — Escuchar y calibrar",
     seasonKey: "capitulo-2",
@@ -73,21 +73,19 @@ const CHAPTERS: ChapterItem[] = [
     chapter: "CAPÍTULO III",
     numeral: "III",
     title: "Capítulo III — Integrar y sostener",
-    subtitle: "Lleva lo aprendido a tu propia experiencia",
-    date: "Sábado 30 de enero de 2027 · 10:00 a 13:30 h (horario de México)",
+    subtitle: "Lleva lo aprendido a tu vida cotidiana",
+    date: "Sábado 30 de enero de 2027 · 10:00 a 13:30 h (México)",
     description:
-      "En el último encuentro vas a profundizar en la práctica de lectura, aprender a formular preguntas y explorar cómo relacionar la información recibida con situaciones concretas de tu vida.",
+      "Practicarás **lecturas completas**, aprenderás a formular preguntas profundas y a diseñar tu rutina espiritual.",
     topics: [
-      "Cómo formular preguntas profundas y significativas.",
-      "Cómo recibir, interpretar y relacionar los mensajes.",
-      "Cómo explorar la información recibida y conectarla con tu vida cotidiana.",
-      "Una práctica de lectura personal completa.",
-      "La integración de tu experiencia.",
-      "El diseño de tu propia rutina espiritual.",
-      "La creación de tu Mapa de Práctica Espiritual.",
-      "Un cierre grupal de integración.",
+      "Cómo formular **preguntas profundas** y significativas.",
+      "Recibir, interpretar y relacionar los mensajes con tu vida.",
+      "Práctica guiada de **lectura personal completa**.",
+      "Integración de tu experiencia y diseño de rutina.",
+      "Creación de tu **Mapa de Práctica Espiritual** y cierre grupal.",
     ],
-    takeaway: "Una experiencia de lectura personal completa y herramientas para continuar desarrollando tu práctica.",
+    takeaway:
+      "Una **lectura personal completa** y tu mapa listo para sostener una práctica autónoma.",
     image: "/jornadas/jornada3.jpg",
     imageAlt: "Capítulo III — Integrar y sostener",
     seasonKey: "capitulo-3",
@@ -98,12 +96,11 @@ export default function ItinerariesListing({
   id = "itinerarios",
   className = "",
   items = CHAPTERS,
-  sectionEyebrow = "✦ TU FORMACIÓN PASO A PASO ✦",
+  sectionEyebrow = "Formación paso a paso",
   sectionTitle = "Tu camino de iniciación, paso a paso",
-  sectionSubtitle = "Tres encuentros en vivo para aprender, experimentar y comenzar a realizar tus propias lecturas de Registros Akáshicos.",
-  sectionDescription = "Cada capítulo tiene un propósito dentro del recorrido. Avanzarás progresivamente, incorporando herramientas y llevando lo aprendido a tu propia experiencia.",
+  sectionSubtitle = "Tres encuentros en vivo para **aprender, experimentar y realizar** tus propias lecturas de Registros Akáshicos.",
   outroHeading = "Tres encuentros para comprender, experimentar y practicar.",
-  outroText = "Un recorrido guiado para que no te quedes solamente con la teoría: puedas aprender el método y comenzar a abrir tus propios Registros Akáshicos.",
+  outroText = "Un recorrido guiado para **no quedarte solo en la teoría**: aprenderás el método y comenzarás a abrir tus propios Registros Akáshicos.",
 }: {
   id?: string;
   className?: string;
@@ -118,54 +115,48 @@ export default function ItinerariesListing({
   return (
     <section
       id={id}
-      aria-label="Capítulos de la Iniciación: Tu camino paso a paso"
-      className={`relative w-full bg-[#FAF8F5] pt-20 lg:pt-28 pb-20 lg:pb-28 overflow-hidden ${className}`}
+      aria-labelledby="itinerarios-heading"
+      className={`relative w-full bg-surface-secondary pt-20 lg:pt-28 pb-20 lg:pb-28 overflow-x-clip ${className}`}
     >
-      {/* Halo ambiental áureo sutil */}
-      <div
-        className="absolute top-0 left-1/2 -translate-x-1/2 w-[950px] h-[400px] bg-gold-500/8 rounded-full blur-3xl pointer-events-none"
-        aria-hidden="true"
-      />
-
       {/* ENCABEZADO CENTRADO EDITORIAL */}
-      <div className="relative z-10 mx-auto mb-16 lg:mb-20 max-w-4xl px-6 text-center">
+      <div className="relative z-10 mx-auto mb-12 lg:mb-16 max-w-4xl px-4 sm:px-6 text-center">
         {sectionEyebrow && (
-          <span className="font-sans text-[11px] sm:text-xs font-semibold uppercase tracking-[0.25em] text-gold-700 block mb-3.5">
+          <span className="type-label text-gold-700 block mb-3">
             {sectionEyebrow}
           </span>
         )}
 
-        <h2 className="font-display italic text-3xl sm:text-5xl lg:text-6xl text-plum-950 font-normal leading-[1.12] tracking-tight mb-5">
+        <h2
+          id="itinerarios-heading"
+          className="type-h2 text-plum-950 mb-4"
+        >
           {sectionTitle}
         </h2>
 
         {sectionSubtitle && (
-          <p className="font-display italic text-lg sm:text-xl md:text-2xl text-plum-900 font-normal leading-relaxed mb-4 max-w-3xl mx-auto">
-            {sectionSubtitle}
-          </p>
-        )}
-
-        {sectionDescription && (
-          <p className="font-body text-sm sm:text-base lg:text-lg leading-relaxed text-plum-600 font-light max-w-2xl mx-auto">
-            {sectionDescription}
+          <p className="type-lead text-plum-600 max-w-[54ch] mx-auto">
+            <RichText
+              text={sectionSubtitle}
+              strongClassName="font-semibold text-plum-950"
+            />
           </p>
         )}
       </div>
 
-      {/* CONTENEDOR CINEMÁTICO FULL WIDTH (Sin sidebar, imágenes a pantalla completa de borde a borde) */}
+      {/* CONTENEDOR CINEMÁTICO FULL WIDTH (Flujo flex seguro en mobile, sticky 100dvh en desktop) */}
       <div className="relative z-10 w-full px-0">
         <ItinerariesKinematicWrapper>
-          <div className="relative w-full flex flex-col gap-0">
+          <div className="relative w-full flex flex-col gap-6 lg:gap-0 px-4 sm:px-6 lg:px-0">
             {items.map((item, index) => (
               <article
                 key={item.id}
                 data-itinerary-card
                 data-season-key={item.seasonKey}
-                className="relative w-full h-screen min-h-screen lg:sticky lg:top-0"
+                className="relative w-full lg:min-h-[100dvh] lg:sticky lg:top-0"
                 style={{ zIndex: index + 1 }}
               >
-                <div className="group block relative w-full h-full min-h-screen overflow-hidden rounded-none bg-plum-950 border-y border-gold-500/20 shadow-2xl">
-                  {/* Imagen de fondo a pantalla completa (Full Width / 100vw) */}
+                <div className="group relative w-full lg:min-h-[100dvh] overflow-hidden rounded-3xl lg:rounded-none bg-plum-950 border border-gold-500/25 lg:border-x-0 shadow-2xl flex flex-col">
+                  {/* Imagen de fondo */}
                   <div className="absolute inset-0 w-full h-full">
                     <Image
                       src={item.image}
@@ -179,67 +170,70 @@ export default function ItinerariesListing({
 
                   {/* Gradiente cinemático de alto contraste editorial */}
                   <div
-                    className="absolute inset-0 bg-gradient-to-t from-plum-950 via-plum-950/85 via-50% to-plum-950/45 pointer-events-none"
-                    aria-hidden="true"
-                  />
-                  <div
-                    className="absolute inset-0 bg-black/25 pointer-events-none"
+                    className="absolute inset-0 bg-gradient-to-t from-plum-950 via-plum-950/88 via-55% to-plum-950/55 pointer-events-none"
                     aria-hidden="true"
                   />
 
-                  {/* Capa de textos sincronizada con GSAP */}
-                  <div data-card-layer className="contents">
-                    {/* BLOQUE SUPERIOR: Capítulo en números romanos, Fecha y Títulos */}
-                    <div className="absolute top-8 left-6 sm:top-10 sm:left-12 lg:top-12 lg:left-16 xl:left-20 max-w-3xl z-10 pointer-events-none">
-                      <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-plum-950/85 border border-gold-400/50 text-gold-300 text-[10px] sm:text-xs font-sans uppercase tracking-[0.25em] font-bold mb-3.5 shadow-lg backdrop-blur-md">
-                        <BookOpen className="w-3.5 h-3.5 text-gold-400" aria-hidden="true" />
+                  {/* Capa de textos sincronizada con GSAP — flujo flex real (cero superposición en mobile) */}
+                  <div
+                    data-card-layer
+                    className="relative z-10 flex-1 flex flex-col justify-between gap-8 p-6 sm:p-10 lg:px-16 lg:py-12 xl:px-20 max-w-7xl mx-auto w-full"
+                  >
+                    {/* BLOQUE SUPERIOR: Capítulo, Fecha y Títulos */}
+                    <div className="max-w-3xl">
+                      <div className="inline-flex flex-wrap items-center gap-2 max-w-full px-3.5 py-1.5 rounded-full bg-plum-950/85 border border-gold-400/45 text-gold-300 type-label tracking-[0.14em] mb-4 shadow-lg backdrop-blur-md">
+                        <BookOpen className="w-3.5 h-3.5 text-gold-400 shrink-0" aria-hidden="true" />
                         <span>{item.chapter} · {item.date}</span>
                       </div>
 
-                      <h3 className="font-display italic text-3xl sm:text-4xl lg:text-5xl text-white font-normal leading-[1.08] tracking-tight drop-shadow-xl">
+                      <h3 className="type-h3-stage lg:text-4xl text-white drop-shadow-xl">
                         {item.title}
                       </h3>
 
                       {item.subtitle && (
-                        <p className="font-display italic text-base sm:text-lg lg:text-xl text-gold-200 font-normal mt-2.5 drop-shadow-md">
+                        <p className="font-display italic text-lg sm:text-xl text-gold-200 font-normal mt-2 drop-shadow-md">
                           {item.subtitle}
                         </p>
                       )}
                     </div>
 
-                    {/* BLOQUE INFERIOR: Distribución en 2 Columnas con margen seguro respecto a WhatsApp */}
+                    {/* BLOQUE INFERIOR: 2 Columnas limpias */}
                     <div
                       data-card-content
-                      className="absolute bottom-8 left-6 right-6 sm:bottom-10 sm:left-12 sm:right-12 lg:bottom-12 lg:left-16 lg:right-28 xl:left-20 xl:right-36 z-10"
+                      className="w-full lg:pr-12"
                     >
-                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 xl:gap-14 items-end">
-                        
-                        {/* Columna Izquierda: Descripción narrativa, "Te llevas" y Botón CTA */}
-                        <div className="lg:col-span-6 flex flex-col justify-end text-left max-w-xl">
-                          <p className="font-body text-xs sm:text-sm lg:text-[14.5px] text-white font-light leading-relaxed mb-4 drop-shadow-md">
-                            {item.description}
+                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">
+                        {/* Columna Izquierda: Descripción, "Te llevas" y CTA */}
+                        <div className="lg:col-span-6 flex flex-col justify-end text-left max-w-[52ch]">
+                          <p className="type-body text-white/95 mb-4 drop-shadow-md">
+                            <RichText
+                              text={item.description}
+                              strongClassName="font-semibold text-gold-200"
+                            />
                           </p>
 
-                          {/* Recuadro "Te llevas:" */}
-                          <div className="p-3.5 sm:p-4 bg-plum-950/85 border-l-2 border-gold-400 text-xs sm:text-[13px] text-white/95 font-body leading-relaxed backdrop-blur-md mb-6 shadow-xl">
-                            <span className="font-sans font-bold text-gold-400 uppercase tracking-wider text-[10.5px] block mb-1">
-                              ✦ Te llevas:
+                          <div className="p-4 rounded-2xl bg-plum-950/85 border-l-2 border-gold-400 type-body text-white/95 backdrop-blur-md mb-5 shadow-xl">
+                            <span className="type-label text-gold-400 block mb-1">
+                              Te llevas
                             </span>
-                            <p className="text-white/90 font-light">
-                              {item.takeaway}
+                            <p className="text-white/90">
+                              <RichText
+                                text={item.takeaway}
+                                strongClassName="font-semibold text-white"
+                              />
                             </p>
                           </div>
 
                           <div>
-                            <Link href="#inscripcion" className="inline-block">
+                            <Link href="#inscripcion" className="inline-block w-full sm:w-auto">
                               <Button
                                 variant="glass"
                                 size="default"
-                                className="group/cta w-fit px-8 py-4 h-auto text-xs font-bold tracking-widest uppercase bg-gold-500 hover:bg-gold-400 text-plum-950 border border-gold-400/60 transition-all duration-300 shadow-2xl gap-2 cursor-pointer rounded-none"
+                                className="group/cta w-full sm:w-auto px-7 py-3.5 h-auto text-xs font-bold tracking-[0.14em] uppercase bg-gold-500 hover:bg-gold-400 text-plum-950 border border-gold-400/60 transition-all duration-300 shadow-2xl gap-2 cursor-pointer rounded-full justify-center"
                               >
                                 <span>Quiero formar parte</span>
                                 <ArrowRight
-                                  className="w-3.5 h-3.5 transform transition-transform duration-300 group-hover/cta:translate-x-1 text-plum-950"
+                                  className="w-3.5 h-3.5 transform transition-transform duration-300 group-hover/cta:translate-x-1 text-plum-950 shrink-0"
                                   aria-hidden="true"
                                 />
                               </Button>
@@ -248,20 +242,24 @@ export default function ItinerariesListing({
                         </div>
 
                         {/* Columna Derecha: Panel "Vamos a trabajar en:" */}
-                        <div className="lg:col-span-6 bg-plum-950/85 backdrop-blur-md border border-gold-400/40 p-5 sm:p-6 rounded-none shadow-2xl max-w-xl">
-                          <span className="text-[10px] sm:text-[11px] font-sans font-bold text-gold-300 uppercase tracking-wider block mb-3">
-                            Vamos a trabajar en:
+                        <div className="lg:col-span-6 bg-plum-950/85 backdrop-blur-md border border-gold-400/35 p-5 sm:p-6 rounded-3xl shadow-2xl max-w-xl">
+                          <span className="type-label text-gold-300 block mb-3">
+                            Qué trabajarás en este encuentro
                           </span>
-                          <ul className="space-y-1.5 text-xs sm:text-[12.5px] font-body text-white font-light max-h-[220px] sm:max-h-[260px] overflow-y-auto pr-2 custom-scrollbar">
-                            {item.topics.map((topic, tIdx) => (
-                              <li key={tIdx} className="flex items-start gap-2.5">
-                                <Check className="w-3.5 h-3.5 text-gold-400 shrink-0 mt-0.5" aria-hidden="true" />
-                                <span className="leading-snug">{topic}</span>
+                          <ul className="space-y-2.5 type-body text-white/95">
+                            {item.topics.map((topic) => (
+                              <li key={topic} className="flex items-start gap-2.5">
+                                <Check className="w-4 h-4 text-gold-400 shrink-0 mt-1" aria-hidden="true" />
+                                <span className="leading-snug">
+                                  <RichText
+                                    text={topic}
+                                    strongClassName="font-semibold text-gold-200"
+                                  />
+                                </span>
                               </li>
                             ))}
                           </ul>
                         </div>
-
                       </div>
                     </div>
                   </div>
@@ -272,29 +270,32 @@ export default function ItinerariesListing({
         </ItinerariesKinematicWrapper>
 
         {/* CIERRE Y TRANSICIÓN EDITORIAL DE LA SECCIÓN */}
-        <div className="relative z-10 mt-20 lg:mt-28 max-w-4xl mx-auto px-4 sm:px-6 text-center">
-          <div className="p-6 sm:p-12 bg-white border border-gold-400/30 rounded-none shadow-xl">
-            <span className="font-sans text-[11px] uppercase tracking-[0.25em] text-gold-700 font-bold block mb-3">
-              ✦ TRES ENCUENTROS EN VIVO ✦
+        <div className="relative z-10 mt-16 lg:mt-24 max-w-4xl mx-auto px-4 sm:px-6 text-center">
+          <div className="p-7 sm:p-11 bg-surface-page border border-gold-400/35 rounded-3xl shadow-lg shadow-plum-950/[0.05]">
+            <span className="type-label text-gold-700 block mb-3">
+              Tres encuentros en vivo
             </span>
 
-            <h3 className="font-display italic text-2xl sm:text-3xl lg:text-4xl text-plum-950 font-normal leading-tight mb-4">
+            <h3 className="type-h3-stage text-plum-950 mb-3">
               {outroHeading}
             </h3>
 
-            <p className="font-body text-sm sm:text-base text-plum-600 font-light leading-relaxed max-w-2xl mx-auto mb-8">
-              {outroText}
+            <p className="type-lead text-plum-600 max-w-[52ch] mx-auto mb-7">
+              <RichText
+                text={outroText}
+                strongClassName="font-semibold text-plum-950"
+              />
             </p>
 
             <Link href="#inscripcion" className="inline-block w-full sm:w-auto">
               <Button
                 variant="glass"
                 size="default"
-                className="group/cta w-full sm:w-auto px-5 sm:px-9 py-4 h-auto text-xs font-bold tracking-widest uppercase bg-gold-500 hover:bg-gold-400 text-plum-950 border border-gold-400/60 transition-all duration-300 shadow-2xl gap-2.5 cursor-pointer rounded-none justify-center"
+                className="group/cta w-full sm:w-auto px-6 sm:px-9 py-4 h-auto text-xs font-bold tracking-[0.14em] uppercase bg-gold-500 hover:bg-gold-400 text-plum-950 border border-gold-400/60 transition-all duration-300 shadow-lg gap-2.5 cursor-pointer rounded-full justify-center"
               >
                 <span>Inscribirme a la iniciación</span>
                 <ArrowRight
-                  className="w-4 h-4 transform transition-transform duration-300 group-hover/cta:translate-x-1 text-plum-950"
+                  className="w-4 h-4 transform transition-transform duration-300 group-hover/cta:translate-x-1 text-plum-950 shrink-0"
                   aria-hidden="true"
                 />
               </Button>

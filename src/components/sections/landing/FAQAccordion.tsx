@@ -6,6 +6,7 @@ import { Accordion } from "@base-ui/react/accordion";
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/config/site.config";
 import FAQKinematicWrapper from "@/components/animations/FAQKinematicWrapper";
+import RichText from "@/components/ui/atoms/RichText";
 
 export interface FAQItem {
   id?: string;
@@ -33,42 +34,42 @@ const DEFAULT_FAQS: FAQItem[] = [
     category: "Sobre la experiencia previa y el llamado",
     question: "¿Puedo participar si nunca abrí mis Registros o no tengo experiencia previa?",
     answer:
-      "Totalmente. Esta iniciación está diseñada como un proceso guiado paso a paso para quienes comienzan desde cero. No necesitas conocimientos previos ni haber realizado lecturas antes; aprenderás el método, las oraciones y el protocolo de apertura y cierre desde sus bases.",
+      "**Totalmente.** Esta iniciación está diseñada paso a paso para quienes comienzan desde cero. **No necesitas conocimientos previos**: aprenderás el método, las oraciones y el protocolo de apertura y cierre desde sus bases.",
   },
   {
     id: "faq-2",
     category: "Sobre la experiencia previa y el llamado",
     question: "¿Necesito tener un don especial o saber canalizar?",
     answer:
-      "No. La capacidad de percibir, intuir y conectar con el registro de tu alma no es un privilegio para unos pocos, sino una cualidad humana natural que suele quedar adormecida por el ruido y la rutina. A lo largo de las tres semanas trabajaremos con herramientas prácticas para que aprendas a reconocer y confiar en tu propia forma de percibir.",
+      "**No.** La capacidad de percibir y conectar con tu alma es una **cualidad humana natural** que suele quedar adormecida por la rutina. Durante tres semanas trabajarás con herramientas prácticas para reconocer y confiar en tu propia percepción.",
   },
   {
     id: "faq-3",
     category: "Sobre la experiencia previa y el llamado",
     question: "Ya hice otros cursos o me inicié antes, ¿esta experiencia me sirve?",
     answer:
-      "Sí. Muchas personas aprendieron la técnica en el pasado pero, por falta de estructura, sostén o confianza, dejaron su libreta cerrada y no lograron incorporar el hábito en su vida cotidiana. Esta experiencia funciona como una recalibración vivencial de 21 días para reactivar tu canal, ordenar tus prácticas y volver a confiar en lo que recibes con acompañamiento directo.",
+      "**Sí.** Muchas personas aprendieron la técnica pero dejaron su libreta cerrada por falta de estructura o sostén. Esta experiencia funciona como una **recalibración vivencial de 21 días** para reactivar tu canal y volver a confiar en lo que recibes.",
   },
   {
     id: "faq-4",
     category: "Sobre el método, la práctica y el discernimiento",
     question: "¿Qué voy a aprender durante estas tres semanas?",
     answer:
-      "Aprenderás a abrir y cerrar tus propios Registros Akáshicos con un protocolo de protección claro, a formular preguntas que aporten claridad en tus decisiones cotidianas, a registrar tus mensajes mediante escritura y a diseñar un mapa de práctica sostenible en el tiempo.",
+      "Aprenderás a **abrir y cerrar tus propios Registros Akáshicos** con protocolo claro, a formular preguntas que den claridad en tus decisiones, a registrar tus mensajes mediante escritura y a diseñar un **Mapa de Práctica Espiritual** sostenible.",
   },
   {
     id: "faq-5",
     category: "Sobre el método, la práctica y el discernimiento",
     question: "¿Voy a poder realizar mis propias lecturas al finalizar?",
     answer:
-      "Sí. El propósito de este proceso es brindarte autonomía para consultar tus registros de forma personal cada vez que lo necesites, integrando la información a tus procesos emocionales y cotidianos.",
+      "**Sí.** El propósito de este proceso es darte **autonomía real** para consultar tus Registros de forma personal cada vez que lo necesites e integrarlos en tu vida cotidiana.",
   },
   {
     id: "faq-6",
     category: "Sobre el método, la práctica y el discernimiento",
     question: "¿Qué pasa si me cuesta recibir información o dudo si lo estoy inventando?",
     answer:
-      "Es una de las dudas más frecuentes al comenzar. Por eso dedicamos un espacio central al discernimiento perceptivo: aprenderás a reconocer las resistencias mentales, a diferenciar el sobrepensamiento de la intuición genuina y a registrar tus percepciones sin juzgarlas durante el proceso.",
+      "Es una de las dudas más frecuentes al empezar. Por eso dedicamos un espacio central al **discernimiento perceptivo**: aprenderás a reconocer resistencias mentales y a **diferenciar el sobrepensamiento de la intuición genuina**.",
   },
   {
     id: "faq-7",
@@ -76,35 +77,35 @@ const DEFAULT_FAQS: FAQItem[] = [
     question:
       "¿Cuáles son las fechas y horarios de los encuentros en vivo? ¿Qué pasa si no puedo asistir a alguno?",
     answer:
-      "Los encuentros se realizarán por Zoom los sábados 16, 23 y 30 de enero de 2027, de 10:00 a 13:30 h (horario de México). Cada encuentro dura 3 horas y 30 minutos, completando un total de 10 horas y 30 minutos de formación en vivo. Si no puedes participar en directo en alguna sesión, no te preocupes: todas las clases quedan grabadas y se suben a la plataforma dentro de las 24 horas siguientes para que las veas a tu propio ritmo.",
+      "Los encuentros son por Zoom los **sábados 16, 23 y 30 de enero de 2027**, de **10:00 a 13:30 h (horario de México)**, completando 10 horas y 30 minutos en vivo. Si no puedes asistir en directo, **todas las clases quedan grabadas** en la plataforma dentro de las 24 horas siguientes.",
   },
   {
     id: "faq-8",
     category: "Formato, horarios y materiales",
     question: "¿Cómo es el acompañamiento durante los 21 días?",
     answer:
-      "Entre cada encuentro en vivo contarás con una bitácora de ejercicios breves, meditaciones en audio y el espacio comunitario en la plataforma Circle para compartir tus experiencias, integrar lo aprendido y sostener el hábito sin exigencias desmedidas.",
+      "Entre cada encuentro contarás con una **bitácora de ejercicios breves**, **meditaciones en audio** y el **espacio comunitario en Circle** para compartir experiencias y sostener el hábito a tu ritmo.",
   },
   {
     id: "faq-9",
     category: "Formato, horarios y materiales",
     question: "¿Qué materiales incluye la iniciación?",
     answer:
-      "La inscripción incluye el acceso a los 3 encuentros en vivo y sus grabaciones, el manual El ABC Akáshico (PDF), la bitácora de 21 días, 3 meditaciones guiadas en audio (sintonización matutina, encuentro con guías y frecuencia de sellado), la guía para tu altar personal, la plantilla del Mapa de Práctica Espiritual y la Masterclass especial sobre la Era de Acuario.",
+      "Incluye los **3 encuentros en vivo y sus grabaciones**, el manual **El ABC Akáshico (PDF)**, la **bitácora de 21 días**, **3 meditaciones guiadas en audio**, guía para tu altar personal, plantilla del **Mapa de Práctica Espiritual** y la **Masterclass Era de Acuario**.",
   },
   {
     id: "faq-10",
     category: "Formato, horarios y materiales",
     question: "¿Cómo accedo a Circle y qué voy a encontrar allí?",
     answer:
-      "El acceso a la plataforma Circle y a los materiales se habilita a partir del 11 de enero de 2027 (no existe acceso inmediato tras la compra). En esa fecha recibirás un correo con tus credenciales e instrucciones para ingresar a nuestro espacio privado, donde encontrarás centralizados los enlaces a las sesiones por Zoom, las grabaciones, los materiales descargables y los foros de intercambio grupal.",
+      "El acceso a Circle y los materiales se habilita a partir del **11 de enero de 2027** (no hay acceso inmediato tras la compra). Ese día recibirás tus credenciales por correo para acceder a los enlaces de Zoom, grabaciones, descargables y foros.",
   },
   {
     id: "faq-11",
     category: "Formato, horarios y materiales",
     question: "¿Durante cuánto tiempo tengo acceso a los contenidos y grabaciones?",
     answer:
-      "Para quienes compran únicamente la Iniciación Akáshica, el acceso a las grabaciones y materiales dentro de Circle tiene una duración de tres meses, contados a partir de la habilitación del acceso el 11 de enero de 2027 (no desde el momento de la compra). Por su parte, para quienes adquieren la membresía anual (Pase Anual), el acceso a las grabaciones de la iniciación queda disponible de por vida de acuerdo con las condiciones de esa modalidad, además del acceso continuo a la comunidad durante los 12 meses de suscripción activa.",
+      "Si adquieres solo la Iniciación Akáshica, el acceso en Circle dura **3 meses a partir del 11 de enero de 2027**. Con el **Pase Anual Alma Presente**, las grabaciones de la iniciación quedan disponibles **sin fecha de vencimiento** junto con tus 12 meses de comunidad activa.",
   },
   {
     id: "faq-12",
@@ -114,14 +115,14 @@ const DEFAULT_FAQS: FAQItem[] = [
     answer: (
       <div className="space-y-3">
         <p>
-          La iniciación es una experiencia completa y cerrada en sí misma. Sin embargo, sabemos que muchas personas buscan un sostén continuo a lo largo del año. Por eso cuentas con dos caminos:
+          La iniciación es una experiencia completa en sí misma. Si buscas un sostén continuo a lo largo del año, cuentas con dos caminos:
         </p>
         <ul className="list-disc pl-4 space-y-2">
           <li>
-            <strong className="font-semibold text-text-primary">Si hoy compras solo la Iniciación ($150 USD):</strong> Tienes nuestro <em>Crédito a Favor</em>. Si hasta el <strong>31 de enero de 2027</strong> decides sumarte a la comunidad del Círculo Akáshico, se te reconoce el 100% de lo abonado y solo pagas la diferencia para activar tu pase anual.
+            <strong className="font-semibold text-text-primary">Si hoy compras solo la Iniciación ($150 USD):</strong> Tienes nuestro <em>Crédito a Favor</em>. Si hasta el <strong>31 de enero de 2027</strong> decides sumarte a la membresía <strong>Alma Presente</strong>, se reconoce el 100% de lo abonado y solo pagas la diferencia para activar tu pase anual.
           </li>
           <li>
-            <strong className="font-semibold text-text-primary">Si prefieres resolver todo desde hoy:</strong> Al inscribirte directamente al <strong>Plan Anual del Círculo Akáshico ($324 USD)</strong>, esta Iniciación en Vivo de Enero te queda <strong>100% bonificada de regalo</strong>, asegurando además tus 12 meses de Updates mensuales, meditaciones de los jueves, workbooks y círculos terapéuticos.
+            <strong className="font-semibold text-text-primary">Si prefieres resolver todo desde hoy:</strong> Al inscribirte directamente al <strong>Pase Anual Alma Presente ($324 USD)</strong>, esta Iniciación en Vivo de Enero te queda <strong>100% bonificada ($0 USD)</strong>, asegurando además tus 12 meses de acompañamiento mensual, meditaciones, cuadernos y círculos terapéuticos.
           </li>
         </ul>
       </div>
@@ -132,21 +133,21 @@ const DEFAULT_FAQS: FAQItem[] = [
     category: "Continuidad, inscripción y condiciones",
     question: "¿Qué medios de pago están disponibles?",
     answer:
-      "Las inscripciones se gestionan a través de la plataforma Hotmart. Al ingresar al enlace de pago, el sistema te mostrará automáticamente las opciones de pago habilitadas para tu país (tarjetas de crédito, débito y métodos locales disponibles).",
+      "Las inscripciones se gestionan a través de **Hotmart**. Al ingresar al enlace de pago verás automáticamente las **opciones disponibles en tu país** (tarjetas de crédito, débito y medios locales).",
   },
   {
     id: "faq-14",
     category: "Continuidad, inscripción y condiciones",
     question: "¿Existe política de reembolso o garantía?",
     answer:
-      "Tu compra está respaldada por la garantía estándar de 7 días corridos desde el momento de la transacción, gestionada de forma directa a través de Hotmart conforme a sus términos de servicio.",
+      "Tu compra está respaldada por la **garantía estándar de 7 días corridos** desde la transacción, gestionada directamente a través de Hotmart conforme a sus términos de servicio.",
   },
   {
     id: "faq-15",
     category: "Continuidad, inscripción y condiciones",
     question: "¿Qué hago si tengo dudas técnicas o inconvenientes con mi compra?",
     answer:
-      `Si experimentas alguna dificultad con el proceso de pago o el acceso a la plataforma, puedes escribirnos a ${siteConfig.contact.email} o a ${siteConfig.contact.phoneDisplay} y te orientaremos para resolverlo a la brevedad.`,
+      `Si tienes alguna dificultad con el pago o tu acceso a Circle, escríbenos a **${siteConfig.contact.email}** o por WhatsApp al **${siteConfig.contact.phoneDisplay}** y te ayudaremos a la brevedad.`,
   },
 ];
 
@@ -343,7 +344,14 @@ export default function FAQAccordion({
                           <Accordion.Panel className="grid grid-rows-[0fr] data-open:grid-rows-[1fr] transition-[grid-template-rows] duration-300 ease-out">
                             <div className="overflow-hidden opacity-0 group-data-open:opacity-100 transition-opacity duration-300">
                               <div className="px-4 sm:px-5 pb-5 pt-1 type-body text-text-secondary max-w-[58ch]">
-                                {item.answer}
+                                {typeof item.answer === "string" ? (
+                                  <RichText
+                                    text={item.answer}
+                                    strongClassName="font-semibold text-plum-950"
+                                  />
+                                ) : (
+                                  item.answer
+                                )}
                               </div>
                             </div>
                           </Accordion.Panel>

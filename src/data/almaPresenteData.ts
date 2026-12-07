@@ -18,47 +18,16 @@ export interface PainDreamContrast {
   readonly imagePosition?: string;
 }
 
-export interface InitiationAudiencePath {
-  readonly id: string;
-  readonly title: string;
-  readonly description: string;
-}
-
-export interface InitiationVisualCard {
-  readonly id: string;
-  readonly eyebrow?: string;
-  readonly badge?: string;
-  readonly title: string;
-  readonly subtitle: string;
-  readonly imageSrc: string;
-  readonly imageAlt: string;
-  readonly featured?: boolean;
-}
-
 export interface InitiationSpotlightData {
-  readonly cards: readonly [
-    InitiationVisualCard,
-    InitiationVisualCard,
-    InitiationVisualCard,
-  ];
-  readonly audienceHeading: string;
-  readonly audienceIntro: string;
-  readonly audiencePaths: readonly [
-    InitiationAudiencePath,
-    InitiationAudiencePath,
-  ];
-  readonly scheduleHeading: string;
-  readonly datesLabel: string;
-  readonly scheduleSubtitle: string;
-  readonly includesHeading: string;
-  readonly includesItems: readonly string[];
-  readonly annualHighlight: string;
-  readonly bridgeHeading: string;
-  readonly bridgeBody: string;
+  readonly bonusBadge: string;
+  readonly heading: string;
+  readonly editionLabel: string;
+  readonly datesLine: string;
   readonly ctaLabel: string;
   readonly ctaHref: string;
-  readonly footnoteStrong: string;
-  readonly footnoteBody: string;
+  readonly footnote: string;
+  readonly imageSrc: string;
+  readonly imageAlt: string;
 }
 
 export interface PillarItem {
@@ -74,8 +43,11 @@ export interface PillarItem {
 export interface MonthlyMomentItem {
   readonly numeral: string;
   readonly iconName: "compass" | "book" | "sunrise" | "users";
+  readonly shortLabel: string;
+  readonly phaseTag: string;
   readonly cadence: string;
   readonly title: string;
+  readonly tagline: string;
   readonly description: string;
 }
 
@@ -186,7 +158,13 @@ export interface FitFilterData {
   readonly noHeading: string;
   readonly noImage: FitFilterImage;
   readonly noItems: readonly FitFilterPoint[];
-  readonly closingStatement: string;
+}
+
+export interface ManifestoBandData {
+  readonly statement: string;
+  readonly signature: string;
+  readonly imageSrc: string;
+  readonly imageAlt: string;
 }
 
 export interface MembershipFaqItem {
@@ -201,6 +179,10 @@ export interface MembershipFaqItem {
 export const ALMA_PRESENTE_HERO = {
   datesBadge: "Comunidad de acompañamiento personal y espiritual",
   titleLine1: "ALMA PRESENTE",
+  titleLogoSrc: "/membresia/AlmaPresentelogo-trimmed.png",
+  titleLogoAlt: "Alma Presente",
+  titleLogoWidth: 568,
+  titleLogoHeight: 274,
   titleLine2: "Conecta con tu alma y crea una vida más alineada con quien eres",
   subtitlePrimary:
     "Acompañamiento mensual, prácticas en vivo y **herramientas cotidianas** para escuchar tu sabiduría interior y sintonizar con la energía de cada momento.",
@@ -274,83 +256,22 @@ export function buildInitiationSpotlight(
   const isLiveCampaign = liveInitiation.isAvailable;
 
   return {
-    cards: [
-      {
-        id: "iniciacion-en-vivo",
-        eyebrow: isLiveCampaign
-          ? "Experiencia especial · Enero 2027"
-          : "Registros Akáshicos en Alma Presente",
-        badge: isLiveCampaign
-          ? "Incluida en el Plan Anual"
-          : "Curso grabado incluido",
-        title: "Iniciación y Recalibración Akáshica",
-        subtitle:
-          "Tres encuentros en vivo para comenzar o profundizar tu conexión.",
-        imageSrc: "/tamara/tamara4.jpeg",
-        imageAlt:
-          "Tamara Ciriza guiando un encuentro de meditación e Iniciación Akáshica",
-        featured: true,
-      },
-      {
-        id: "bitacora",
-        title: "Tu bitácora",
-        subtitle: "21 días de acompañamiento.",
-        imageSrc: "/membresia/bitacora-editorial.jpg",
-        imageAlt: "Bitácora guiada de acompañamiento de 21 días",
-      },
-      {
-        id: "manual-abc",
-        title: "El ABC Akáshico",
-        subtitle: "Tu manual de iniciación.",
-        imageSrc: "/membresia/manual-abc-editorial.jpg",
-        imageAlt: "Manual digital El ABC Akáshico de iniciación",
-      },
-    ],
-    audienceHeading: "¿Para quién es esta experiencia?",
-    audienceIntro:
-      "La experiencia está diseñada para acompañarte desde el punto en el que te encuentras.",
-    audiencePaths: [
-      {
-        id: "nunca-iniciado",
-        title: "Si nunca te has iniciado",
-        description:
-          "Aprenderás desde cero, con una **guía paso a paso**, para conocer los fundamentos de los Registros Akáshicos, abrir tu propio canal y comenzar a realizar **lecturas personales**.",
-      },
-      {
-        id: "ya-iniciado",
-        title: "Si ya te has iniciado",
-        description:
-          "Podrás revisar tu práctica, **profundizar tu conexión**, recuperar confianza en lo que percibes y **renovar tu vínculo** con esta herramienta.",
-      },
-    ],
-    scheduleHeading: "Tres encuentros para iniciar o profundizar tu camino",
-    datesLabel: isLiveCampaign
-      ? liveInitiation.datesLabel
-      : "Próxima edición en vivo por confirmar",
-    scheduleSubtitle: isLiveCampaign
-      ? `Tres sábados de trabajo en vivo por Zoom, de ${liveInitiation.scheduleLabel}, acompañados por Tamara.`
-      : "Mientras tanto, todas las membresías incluyen el curso grabado de iniciación dentro de Circle para recorrer a tu ritmo.",
-    includesHeading: "La experiencia incluye:",
-    includesItems: [
-      "3 encuentros en vivo.",
-      "Manual digital El ABC Akáshico.",
-      "Bitácora guiada de 21 días.",
-      "Meditaciones guiadas.",
-      "Masterclass Era de Acuario.",
-      "Grabaciones y materiales de acompañamiento.",
-    ],
-    annualHighlight: isLiveCampaign
-      ? "Una experiencia especial, incluida sin costo adicional en el Plan Anual durante esta preventa."
-      : "El curso grabado de iniciación permanece incluido sin costo adicional en todas las modalidades de Alma Presente.",
-    bridgeHeading: "¿Quieres conocer todos los detalles de la iniciación?",
-    bridgeBody:
-      "Hemos preparado una página especial donde podrás descubrir cómo se desarrolla el proceso, qué aprenderás en cada encuentro y qué puedes esperar de esta experiencia.",
-    ctaLabel: "CONOCER LA EXPERIENCIA DE INICIACIÓN",
+    bonusBadge: isLiveCampaign
+      ? "Bonus de lanzamiento · 100% bonificado con el Plan Anual"
+      : "Incluido en tu membresía",
+    heading: "¿Quieres iniciarte en los Registros Akáshicos paso a paso?",
+    editionLabel: isLiveCampaign ? "Enero 2027" : "A tu propio ritmo",
+    datesLine: isLiveCampaign
+      ? `${liveInitiation.datesLabel} · 3 encuentros en vivo por Zoom`
+      : "Curso grabado completo disponible dentro de Circle",
+    ctaLabel: "CONOCER LA INICIACIÓN EN DETALLE",
     ctaHref: iniciacionConfig.slug,
-    footnoteStrong:
-      "Esta experiencia en vivo es un beneficio especial de la preventa 2027 y no forma parte de los beneficios permanentes de Alma Presente.",
-    footnoteBody:
-      "El curso grabado de iniciación en Registros Akáshicos sí está incluido en ambas modalidades de membresía.",
+    footnote: isLiveCampaign
+      ? "Beneficio especial de lanzamiento incluido sin costo adicional al elegir el Plan Anual."
+      : "Disponible desde tu ingreso en ambas modalidades de membresía.",
+    imageSrc: "/tamara/tamara4.jpeg",
+    imageAlt:
+      "Tamara Ciriza guiando un encuentro de Iniciación en Registros Akáshicos",
   };
 }
 
@@ -358,132 +279,151 @@ export const INITIATION_SPOTLIGHT: InitiationSpotlightData =
   buildInitiationSpotlight();
 
 export const MEMBERSHIP_PILLARS = {
-  heading: "No es otro curso. Es un refugio para habitar tu vida.",
+  heading: "¿Qué es Alma Presente?",
   intro:
-    "Aquí los Registros Akáshicos, la astrología, la meditación y la Gestalt están **al servicio de tu experiencia real**.",
+    "Un camino continuo para **conectar contigo**, comprender lo que vives e **integrar tu sabiduría interior** en cada elección cotidiana.",
   pillars: [
     {
       numeral: "01",
-      essenceTag: "Escucha interior",
-      title: "Conexión con la sabiduría del alma",
+      essenceTag: "Conectar",
+      title: "Volver a escuchar la sabiduría de tu alma",
       description:
-        "Hacer silencio en medio de la rutina para **escuchar tu mundo interior** y confiar en tu propia guía.",
+        "Aquietar el ruido externo y recuperar la confianza en tu percepción a través de los **Registros Akáshicos, la meditación y prácticas conscientes**.",
       imageSrc: "/membresia/MEDITACION/0H6A5467.jpg",
       imageAlt: "Integrante en quietud e introspección escuchando su mundo interior",
       imagePosition: "50% 28%",
     },
     {
       numeral: "02",
-      essenceTag: "Ciclos vivos",
-      title: "Sintonía con la energía del momento",
+      essenceTag: "Sintonizar",
+      title: "Comprender la energía de cada momento",
       description:
-        "Comprender los **ciclos y movimientos astrológicos** de cada mes con discernimiento y sin ansiedad predictiva.",
-      imageSrc: "/comunidad/0H6A5228.jpg",
-      imageAlt: "Comunidad de Alma Presente reunida frente a la luz del amanecer",
-      imagePosition: "50% 45%",
+        "Explorar los **movimientos astrológicos y espirituales** de cada etapa para orientarte y transitar el presente con **claridad y conciencia**.",
+      imageSrc: "/membresia/energiadelmomento.jpg",
+      imageAlt: "Reloj clásico sostenido en primer plano simbolizando los ciclos y la sintonía con la energía de cada momento",
+      imagePosition: "50% 48%",
     },
     {
       numeral: "03",
-      essenceTag: "Vida cotidiana",
-      title: "Integración en la vida real",
+      essenceTag: "Integrar",
+      title: "Llevar tu conexión a la vida cotidiana",
       description:
-        "Llevar lo que percibes a la materia: **vínculos sanos, límites claros, cuidado del cuerpo** y decisiones coherentes.",
+        "Transformar cada descubrimiento en experiencia real trabajando sobre **tus emociones, tus vínculos, tu cuerpo y tus decisiones** en comunidad.",
       imageSrc: "/membresia/MEDITACION/IMG_8327.jpg",
       imageAlt: "Dos personas conectando con presencia y calidez en un espacio luminoso",
       imagePosition: "50% 25%",
     },
   ] as readonly PillarItem[],
+  closingLine:
+    "**Conectar** para escucharte. **Sintonizar** para comprender el momento. **Integrar** para transformar tu manera de habitar la vida.",
 } as const;
 
 export const MONTHLY_RHYTHM = {
-  heading: "Así vivimos cada mes dentro de Alma Presente",
+  heading: "Cómo se vive Alma Presente cada mes",
   subtitle:
-    "**Acompañamiento real sin saturación.** Cada mes recorremos **cuatro momentos concretos** dentro de nuestra comunidad privada en Circle.",
+    "Un espacio vivo de acompañamiento que te sostiene semana a semana a través de **cuatro momentos complementarios** para conectar, practicar e integrar en tu vida cotidiana.",
+  arcSteps: ["Comprender", "Practicar", "Profundizar", "Integrar"] as readonly string[],
+  videoSrc: "/membresia/galaxy-orbit-bg.mp4",
+  posterSrc: "/membresia/galaxy-orbit-poster.jpg",
   moments: [
     {
       numeral: "01",
       iconName: "compass",
-      cadence: "Primera semana · 2 a 2.5 h en vivo",
-      title: "Encuentro de Actualización Mensual",
+      shortLabel: "Update",
+      phaseTag: "Comprender",
+      cadence: "Primera semana · 2 a 2,5 h en vivo",
+      title: "Update Akáshico privado con Práctica guiada",
+      tagline: "Comprende la energía del momento y conecta con lo que estás viviendo.",
       description:
-        "Sesión por Zoom con **lectura energética y astrológica del mes**, canalización de los Registros Akáshicos y práctica guiada.",
+        "Encuentro en vivo con Tamara para explorar los **movimientos astrológicos**, la energía disponible y la **canalización Akáshica del período**, junto con una práctica guiada para orientar tus procesos.",
     },
     {
       numeral: "02",
-      iconName: "book",
-      cadence: "Descargable en PDF · A tu ritmo",
-      title: "Cuaderno de Trabajo Mensual",
+      iconName: "sunrise",
+      shortLabel: "Meditación",
+      phaseTag: "Practicar",
+      cadence: "Todos los jueves · 08:00 h México · 30 min",
+      title: "Meditaciones Semanales en Vivo",
+      tagline: "Un momento para volver a ti, semana a semana.",
       description:
-        "Guía práctica con **preguntas de autoindagación y ejercicios terapéuticos** para integrar lo trabajado semana a semana.",
+        "Cada jueves tienes una cita breve en vivo para **aquietar la mente, conectar con tu cuerpo, recuperar tu centro** y sostener tu práctica espiritual durante todo el mes.",
     },
     {
       numeral: "03",
-      iconName: "sunrise",
-      cadence: "Todos los jueves · 08:00 h México · 30 min",
-      title: "Meditaciones Semanales en Vivo",
+      iconName: "book",
+      shortLabel: "Workbook",
+      phaseTag: "Profundizar",
+      cadence: "Trabajo asincrónico · PDF a tu ritmo",
+      title: "Workbook Mensual",
+      tagline: "Lleva la experiencia del mes a tu vida cotidiana.",
       description:
-        "**Treinta minutos matutinos** para pausar el piloto automático, volver al cuerpo y sostener tu práctica personal.",
+        "Cuaderno descargable con **ejercicios, preguntas y prácticas concretas** para profundizar lo recibido en el Update y llegar al círculo con tu propia experiencia ya trabajada.",
     },
     {
       numeral: "04",
       iconName: "users",
-      cadence: "Tercera semana o cierre · Mín. 2 h",
-      title: "Encuentro Grupal de Integración",
+      shortLabel: "Círculo",
+      phaseTag: "Integrar",
+      cadence: "Tercera semana · Mín. 2 h en vivo",
+      title: "Círculo de Integración Terapéutica",
+      tagline: "Un espacio cuidado para vivir tus procesos acompañada.",
       description:
-        "Círculo en vivo para **compartir lo que se movilizó** y profundizar con Registros Akáshicos, Gestalt y visualización.",
+        "Encuentro grupal en vivo para **poner en palabras lo que se movilizó**, reconocer patrones y explorar emociones en comunidad mediante **Gestalt, meditación y dinámicas vivenciales**.",
     },
   ] as readonly MonthlyMomentItem[],
-  recordingsNote:
-    "Si no puedes conectarte en vivo, **todas las sesiones quedan grabadas en Circle** (web y app móvil), junto con los cuadernos PDF y el curso grabado de iniciación.",
+  closingLine:
+    "Alma Presente es ese espacio al que puedes volver, una y otra vez, para **recordar cómo quieres vivir** y mantenerte conectada con ello.",
 } as const;
 
 export const CIRCLE_TOUR = {
-  heading: "Qué vas a encontrar dentro de la membresía",
+  heading: "Un espacio propio para vivir Alma Presente",
   subtitle:
-    "Un **espacio privado en Circle**, ordenado y libre del ruido de las redes, para tener tus encuentros, grabaciones y recursos siempre a mano.",
+    "Todo sucede en nuestra **comunidad privada en Circle**: tus encuentros, grabaciones y recursos organizados, **sin el ruido de las redes sociales**.",
+  closingNote:
+    "**Alma Presente te acompaña también entre encuentros**, cada vez que necesites volver a una práctica o compartir lo que estás viviendo.",
   screens: [
     {
       id: "home",
-      tabLabel: "Inicio y brújula",
-      title: "Todo tu mes ordenado en un solo lugar",
+      tabLabel: "Tu punto de partida cada mes",
+      title: "Todo lo importante, organizado en un solo lugar",
       description:
-        "Accedes al **anuncio del mes, próximos encuentros y recursos activos** sin perder tiempo buscando enlaces.",
+        "Encuentra el **anuncio de cada nuevo período**, las novedades, los próximos encuentros y los materiales activos como una brújula clara.",
       imageSrc: "/mockups/CircleHome.jpg",
       imageAlt: "Vista principal de la comunidad Alma Presente en Circle",
     },
     {
       id: "events",
-      tabLabel: "Agenda en vivo",
-      title: "Calendario claro en tu zona horaria",
+      tabLabel: "Tu agenda de encuentros",
+      title: "Siempre sabes cuándo y dónde nos encontramos",
       description:
-        "Consulta fechas de **actualizaciones, meditaciones y círculos**, y suma cada Zoom directo a tu calendario.",
+        "Consulta las fechas de los **Updates mensuales, meditaciones semanales y Círculos de Integración**, y súmalos directo a tu calendario personal.",
       imageSrc: "/mockups/CircleEvents.jpg",
       imageAlt: "Calendario de eventos en vivo dentro de Circle",
     },
     {
       id: "courses",
-      tabLabel: "Biblioteca e Iniciación",
-      title: "Grabaciones, workbooks y curso de Iniciación",
+      tabLabel: "Tu biblioteca de recursos",
+      title: "Todo para aprender, practicar e integrar",
       description:
-        "Revisa **todas las grabaciones**, descarga tus **cuadernos PDF** y recorre el **curso grabado de Iniciación** a tu ritmo.",
+        "Accede a **todas las grabaciones**, descarga tus **workbooks mensuales** y recorre el **curso grabado de Iniciación a los Registros Akáshicos** a tu propio ritmo.",
       imageSrc: "/mockups/CircleCourses.jpg",
       imageAlt: "Biblioteca de recursos y cursos en Circle",
     },
     {
       id: "feed",
-      tabLabel: "Espacio de intercambio",
-      title: "Reflexiones sin el ruido de las redes",
+      tabLabel: "Espacio para compartir lo que vives",
+      title: "Conversaciones más allá de los encuentros",
       description:
-        "Un **foro cuidado** para compartir procesos, hacer preguntas entre encuentros y leer otras perspectivas.",
+        "Un entorno cuidado y respetuoso para **compartir reflexiones, expresar inquietudes, hacer preguntas** y nutrirte de otras experiencias.",
       imageSrc: "/mockups/CircleFeed.jpg",
       imageAlt: "Foro de intercambio comunitario en Circle",
     },
     {
       id: "members",
-      tabLabel: "Comunidad privada",
-      title: "Vínculos genuinos en web o app móvil",
+      tabLabel: "Una comunidad que te acompaña",
+      title: "Vínculos genuinos, estés donde estés",
       description:
-        "Conecta con integrantes de distintos países desde tu navegador o desde la **app móvil de Circle**.",
+        "Conecta con personas que recorren un camino de **autoconocimiento y crecimiento personal**, desde tu computadora o desde la **app móvil de Circle**.",
       imageSrc: "/mockups/CircleMembers.jpg",
       imageAlt: "Directorio de integrantes de la comunidad en Circle",
     },
@@ -601,8 +541,14 @@ export const FIT_FILTER: FitFilterData = {
       detail: "Quieres consumir teoría o herramientas sin llevarlas a tu vida cotidiana.",
     },
   ],
-  closingStatement:
+};
+
+export const MEMBERSHIP_MANIFESTO: ManifestoBandData = {
+  statement:
     "Alma Presente no busca que sumes más información a tu vida, sino que encuentres espacios para **conectar, experimentar e integrar** lo que tu mundo interior tiene para mostrarte.",
+  signature: "Alma Presente",
+  imageSrc: "/comunidad/IMG_8470.jpg",
+  imageAlt: "Espacio sereno de introspección y práctica comunitaria de Alma Presente",
 };
 
 export const TAMARA_MEMBERSHIP_BIO = {

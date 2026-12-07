@@ -30,7 +30,7 @@ const TESTIMONIALS: TestimonialItem[] = [
     id: "ruben",
     name: "Rubén",
     quote:
-      "Solía ser muy escéptico y pensar en desarrollarme hacia dentro, ver adentro y conectarme con cosas que para mí eran muy difíciles de creer, como tener acceso a la lectura de mis propios registros akásicos...",
+      "Solía ser muy escéptico, y aquí descubrí que realmente puedo **acceder a la lectura de mis propios Registros Akáshicos**.",
     videoSrc: "/testimonios/testimonioRuben.mp4",
     posterSrc: "/testimonios/poster-ruben.jpg",
     objectPosition: "object-[48%_center]",
@@ -40,7 +40,7 @@ const TESTIMONIALS: TestimonialItem[] = [
     id: "coco",
     name: "Coco Siles",
     quote:
-      "Gracias a este hermoso proceso pude materializar la sabiduría que se encuentra en lo más profundo de mi ser, poderlo canalizar a través de una práctica constante y diaria.",
+      "Pude **materializar la sabiduría más profunda de mi ser** y canalizarla a través de una práctica constante y diaria.",
     videoSrc: "/testimonios/testimonioCoco.mp4",
     posterSrc: "/testimonios/poster-coco.jpg",
     objectPosition: "object-center",
@@ -50,7 +50,7 @@ const TESTIMONIALS: TestimonialItem[] = [
     id: "luzan",
     name: "Luzan",
     quote:
-      "Para mí la comunidad ha sido parte fundamental de mi proceso. Se siente la calidez del grupo, me he sentido acompañada desde el principio...",
+      "La comunidad ha sido parte fundamental de mi proceso: **se siente la calidez del grupo y el acompañamiento** desde el principio.",
     videoSrc: "/testimonios/testimonioLuzan.mp4",
     posterSrc: "/testimonios/poster-luzan.jpg",
     objectPosition: "object-center",
@@ -60,7 +60,7 @@ const TESTIMONIALS: TestimonialItem[] = [
     id: "karina",
     name: "Karina",
     quote:
-      "Antes me sentía perdida y sin dirección porque todo lo estaba haciendo a nivel más ego que desde mi alma... Después, ahora me siento en mayor conexión con mi propio camino del alma, con mi propia alma, con mis guías y con mis maestros.",
+      "Antes me sentía perdida en el ego; hoy me siento en **mayor conexión con mi alma, mis guías y mis maestros**.",
     videoSrc: "/testimonios/testimonioKarina.mp4",
     posterSrc: "/testimonios/poster-karina.jpg",
     objectPosition: "object-center",

@@ -47,7 +47,7 @@ const SplitContentSection = ({
   return (
     <SplitContentWrapper id={id} className={className}>
       <section 
-        className={`relative flex w-full items-center justify-center overflow-hidden py-20 lg:py-28 border-t border-border-default ${themeClasses[theme]}`}
+        className={`relative flex w-full items-center justify-center overflow-x-clip py-20 lg:py-28 border-t border-border-default ${themeClasses[theme]}`}
       >
         <div className="w-full max-w-7xl mx-auto px-6 sm:px-10 lg:px-12">
           <div

@@ -8,6 +8,10 @@ import { iniciacionConfig } from "@/config/pages/iniciacion.config";
 export interface HeroFullWindowProps {
   titleLine1?: string;
   titleLine2?: string;
+  titleLogoSrc?: string;
+  titleLogoAlt?: string;
+  titleLogoWidth?: number;
+  titleLogoHeight?: number;
   allowTitleWrap?: boolean;
   subtitlePrimary?: string;
   subtitleSecondary?: string;
@@ -24,6 +28,10 @@ export interface HeroFullWindowProps {
 export default function HeroFullWindow({
   titleLine1 = "Iniciación Akáshica",
   titleLine2 = "El Camino de Regreso a tu Alma",
+  titleLogoSrc,
+  titleLogoAlt,
+  titleLogoWidth = 568,
+  titleLogoHeight = 274,
   allowTitleWrap = false,
   subtitlePrimary = "Aprende a abrir y leer tus propios Registros Akáshicos en una experiencia guiada de 3 semanas.",
   subtitleSecondary = "Un recorrido de aprendizaje, conexión y práctica para descubrir cómo acceder a tus Registros, conectar con tus Maestros y Guías espirituales y animarte a realizar tus primeras lecturas personales.",
@@ -37,6 +45,7 @@ export default function HeroFullWindow({
   priority = true,
 }: HeroFullWindowProps) {
   const isInternalLink = ctaHref.startsWith("#") || ctaHref.startsWith("/");
+  const hasTitleLogo = Boolean(titleLogoSrc);
   const BackgroundNode = (
     <>
       {videoSrc ? (
@@ -84,27 +93,62 @@ export default function HeroFullWindow({
         </div>
       )}
 
-      {/* 2. Título Principal en Dos Líneas con Diferente Jerarquía */}
-      <h1 className="hero-content-item flex flex-col items-center gap-1.5 sm:gap-2.5 mb-4 sm:mb-6 max-w-full">
-        <span className="font-sans text-xs sm:text-sm uppercase tracking-[0.22em] sm:tracking-[0.28em] text-gold-300 font-semibold drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
-          {titleLine1}
-        </span>
+      {/* 2. Título Principal (con logo tipográfico opcional o 2 líneas de texto) */}
+      <h1
+        className={`hero-content-item flex flex-col items-center max-w-full ${
+          hasTitleLogo
+            ? "gap-3.5 sm:gap-5 mb-4 sm:mb-5"
+            : "gap-1.5 sm:gap-2.5 mb-4 sm:mb-6"
+        }`}
+      >
+        {titleLogoSrc ? (
+          <>
+            <span className="sr-only">{titleLogoAlt ?? titleLine1}</span>
+            <Image
+              src={titleLogoSrc}
+              alt={titleLogoAlt ?? titleLine1}
+              width={titleLogoWidth}
+              height={titleLogoHeight}
+              priority={priority}
+              sizes="(max-width: 640px) 230px, (max-width: 1024px) 320px, 370px"
+              className="w-[220px] sm:w-[290px] md:w-[330px] lg:w-[365px] h-auto select-none drop-shadow-[0_6px_24px_rgba(0,0,0,0.65)]"
+            />
+          </>
+        ) : (
+          <span className="font-sans text-xs sm:text-sm uppercase tracking-[0.22em] sm:tracking-[0.28em] text-gold-300 font-semibold drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
+            {titleLine1}
+          </span>
+        )}
         <span
-          className={`${
-            allowTitleWrap
-              ? "whitespace-normal max-w-4xl type-hero"
-              : "whitespace-normal sm:whitespace-nowrap max-w-full type-hero"
-          } text-center [text-wrap:balance] text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.95)]`}
+          className={
+            hasTitleLogo
+              ? "font-display italic font-normal text-2xl sm:text-3xl md:text-[2.15rem] lg:text-[2.45rem] leading-[1.2] pb-0.5 max-w-2xl text-center [text-wrap:balance] text-white/95 drop-shadow-[0_3px_12px_rgba(0,0,0,0.9)]"
+              : `${
+                  allowTitleWrap
+                    ? "whitespace-normal max-w-4xl type-hero"
+                    : "whitespace-normal sm:whitespace-nowrap max-w-full type-hero"
+                } text-center [text-wrap:balance] text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.95)]`
+          }
         >
           {titleLine2}
         </span>
       </h1>
 
       {/* 3. Subtítulos y Copys Descriptivos */}
-      <div className="hero-content-item flex flex-col gap-2.5 max-w-[54ch] mx-auto mb-6 sm:mb-7">
+      <div
+        className={`hero-content-item flex flex-col gap-2.5 mx-auto ${
+          hasTitleLogo ? "max-w-[46ch] mb-6 sm:mb-7" : "max-w-[54ch] mb-6 sm:mb-7"
+        }`}
+      >
         {subtitlePrimary && (
-          <p className="type-lead font-medium text-gold-100 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]">
-            <RichText text={subtitlePrimary} strongClassName="font-bold text-white" />
+          <p
+            className={
+              hasTitleLogo
+                ? "font-body text-xs sm:text-sm md:text-[15px] font-light leading-relaxed text-gold-100/95 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]"
+                : "type-lead font-medium text-gold-100 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]"
+            }
+          >
+            <RichText text={subtitlePrimary} strongClassName="font-semibold text-white" />
           </p>
         )}
         {subtitleSecondary && (

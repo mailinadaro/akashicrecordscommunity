@@ -14,15 +14,15 @@ export default function MembershipFitFilter() {
     >
       <MembershipRevealWrapper>
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-12">
-          {/* Encabezado compacto */}
-          <div data-membership-reveal className="max-w-2xl mb-10 sm:mb-12">
+          {/* Encabezado compacto centrado */}
+          <div data-membership-reveal className="max-w-3xl mx-auto text-center mb-10 sm:mb-12">
             <h2
               id="fit-filter-heading"
               className="type-h2 text-plum-950 mb-3.5"
             >
               {FIT_FILTER.heading}
             </h2>
-            <p className="type-lead text-plum-600 max-w-[54ch]">
+            <p className="type-lead text-plum-600 max-w-[54ch] mx-auto">
               <RichText text={FIT_FILTER.intro} strongClassName="font-semibold text-plum-950" />
             </p>
           </div>
@@ -131,19 +131,6 @@ export default function MembershipFitFilter() {
                 </ul>
               </div>
             </article>
-          </div>
-
-          {/* Declaración de cierre */}
-          <div
-            data-membership-reveal
-            className="mt-8 rounded-3xl bg-surface-tertiary/75 border border-gold-400/35 px-6 py-6 sm:px-9 sm:py-7 lg:px-11 lg:py-8"
-          >
-            <p className="border-l-2 border-l-gold-500 pl-4 sm:pl-6 font-display italic text-xl sm:text-2xl lg:text-[1.55rem] text-plum-950 font-normal leading-[1.35] max-w-[58ch]">
-              <RichText
-                text={FIT_FILTER.closingStatement}
-                strongClassName="font-semibold text-plum-950"
-              />
-            </p>
           </div>
         </div>
       </MembershipRevealWrapper>

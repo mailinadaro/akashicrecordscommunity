@@ -13,8 +13,11 @@ export default function MembershipPillarsSection() {
     >
       <MembershipRevealWrapper>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-          {/* Manifiesto editorial de apertura con aire mental */}
-          <div data-membership-reveal className="max-w-3xl mb-10 sm:mb-12 lg:mb-14">
+          {/* Manifiesto editorial de apertura centrado con aire mental */}
+          <div
+            data-membership-reveal
+            className="text-center max-w-3xl mx-auto mb-10 sm:mb-12 lg:mb-14"
+          >
             <h2
               id="pillars-heading"
               className="type-h2 text-plum-950 mb-4"
@@ -22,7 +25,7 @@ export default function MembershipPillarsSection() {
               {MEMBERSHIP_PILLARS.heading}
             </h2>
 
-            <p className="type-lead text-plum-600 max-w-[52ch]">
+            <p className="type-lead text-plum-600 max-w-[54ch] mx-auto">
               <RichText
                 text={MEMBERSHIP_PILLARS.intro}
                 strongClassName="font-semibold text-plum-950"
@@ -32,6 +35,17 @@ export default function MembershipPillarsSection() {
 
           {/* Galería interactiva de 3 Portales Editoriales Expandibles */}
           <PillarsEditorialGallery pillars={MEMBERSHIP_PILLARS.pillars} />
+
+          {/* Síntesis editorial de cierre */}
+          <p
+            data-membership-reveal
+            className="mt-10 sm:mt-12 text-center font-display italic text-xl sm:text-2xl text-plum-950/90 max-w-3xl mx-auto leading-relaxed"
+          >
+            <RichText
+              text={MEMBERSHIP_PILLARS.closingLine}
+              strongClassName="font-semibold text-plum-950 not-italic"
+            />
+          </p>
         </div>
       </MembershipRevealWrapper>
     </section>

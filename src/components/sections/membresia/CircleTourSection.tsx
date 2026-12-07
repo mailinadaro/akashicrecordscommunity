@@ -5,7 +5,7 @@ import RichText from "@/components/ui/atoms/RichText";
 import { CIRCLE_TOUR } from "@/data/almaPresenteData";
 
 export default function CircleTourSection() {
-  const { heading, subtitle, screens } = CIRCLE_TOUR;
+  const { heading, subtitle, closingNote, screens } = CIRCLE_TOUR;
   const totalLabel = String(screens.length).padStart(2, "0");
 
   return (
@@ -103,6 +103,13 @@ export default function CircleTourSection() {
 
                   <p className="lg:hidden mt-2 type-label text-plum-600/80">
                     Desliza hacia el costado · {totalLabel} pantallas
+                  </p>
+
+                  <p className="mt-6 lg:mt-9 pt-5 border-t border-border-default/80 font-body text-xs sm:text-[13px] text-plum-600 font-light leading-relaxed max-w-[48ch]">
+                    <RichText
+                      text={closingNote}
+                      strongClassName="font-semibold text-plum-950"
+                    />
                   </p>
                 </div>
 
