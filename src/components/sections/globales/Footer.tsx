@@ -113,7 +113,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram de Akashic Record Community"
-            className="w-10 h-10 rounded-full border border-gold-400/30 flex items-center justify-center text-gold-300 hover:text-gold-200 hover:border-gold-300 hover:bg-gold-500/10 transition-all duration-300"
+            className="w-11 h-11 rounded-full border border-gold-400/30 flex items-center justify-center text-gold-300 hover:text-gold-200 hover:border-gold-300 hover:bg-gold-500/10 transition-all duration-300"
           >
             <InstagramIcon className="w-4 h-4" />
           </a>
@@ -121,7 +121,7 @@ export default function Footer() {
           <a
             href={emailHref}
             aria-label="Enviar un email a Akashic Record Community"
-            className="w-10 h-10 rounded-full border border-gold-400/30 flex items-center justify-center text-gold-300 hover:text-gold-200 hover:border-gold-300 hover:bg-gold-500/10 transition-all duration-300"
+            className="w-11 h-11 rounded-full border border-gold-400/30 flex items-center justify-center text-gold-300 hover:text-gold-200 hover:border-gold-300 hover:bg-gold-500/10 transition-all duration-300"
           >
             <MailIcon className="w-4 h-4" />
           </a>
@@ -131,7 +131,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Facebook de Akashic Record Community"
-            className="w-10 h-10 rounded-full border border-gold-400/30 flex items-center justify-center text-gold-300 hover:text-gold-200 hover:border-gold-300 hover:bg-gold-500/10 transition-all duration-300"
+            className="w-11 h-11 rounded-full border border-gold-400/30 flex items-center justify-center text-gold-300 hover:text-gold-200 hover:border-gold-300 hover:bg-gold-500/10 transition-all duration-300"
           >
             <FacebookIcon className="w-4 h-4" />
           </a>
@@ -141,7 +141,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Canal de YouTube de Akashic Record Community"
-            className="w-10 h-10 rounded-full border border-gold-400/30 flex items-center justify-center text-gold-300 hover:text-gold-200 hover:border-gold-300 hover:bg-gold-500/10 transition-all duration-300"
+            className="w-11 h-11 rounded-full border border-gold-400/30 flex items-center justify-center text-gold-300 hover:text-gold-200 hover:border-gold-300 hover:bg-gold-500/10 transition-all duration-300"
           >
             <YoutubeIcon className="w-4 h-4" />
           </a>
@@ -153,11 +153,11 @@ export default function Footer() {
         </p>
 
         {/* 4. Soporte y email */}
-        <div className="font-sans text-xs text-gold-300/80 tracking-wide">
-          <span className="font-medium text-gold-400">Soporte: </span>
+        <div className="font-sans text-xs text-gold-300/80 tracking-wide flex flex-wrap items-center justify-center gap-x-1">
+          <span className="font-medium text-gold-400">Soporte:</span>
           <a
             href={emailHref}
-            className="hover:text-gold-100 underline underline-offset-4 decoration-gold-400/40 hover:decoration-gold-300 transition-colors break-all sm:break-normal"
+            className="inline-flex items-center min-h-[44px] px-1.5 py-2 hover:text-gold-100 underline underline-offset-4 decoration-gold-400/40 hover:decoration-gold-300 transition-colors break-all sm:break-normal"
           >
             {siteConfig.contact.email}
           </a>

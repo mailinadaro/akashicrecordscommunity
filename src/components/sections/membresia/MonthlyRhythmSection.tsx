@@ -271,7 +271,7 @@ export default function MonthlyRhythmSection() {
                           className="w-4 h-4 stroke-[1.75]"
                         />
                       </span>
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-400/40 text-plum-950 font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.16em] font-bold">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-400/40 text-plum-950 font-sans text-[11px] uppercase tracking-[0.16em] font-bold">
                         <span>{moment.numeral}</span>
                         <span aria-hidden="true">·</span>
                         <span>{moment.phaseTag}</span>

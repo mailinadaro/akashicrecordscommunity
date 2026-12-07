@@ -99,7 +99,7 @@ export default function CTARevealWrapper({
   return (
     <section
       ref={sectionRef}
-      className={`relative w-full min-h-[80dvh] lg:min-h-[92dvh] overflow-hidden flex items-center justify-center text-center px-4 sm:px-6 md:px-12 py-20 bg-plum-950 ${className}`}
+      className={`relative w-full min-h-[80dvh] lg:min-h-[92dvh] overflow-hidden flex items-center justify-center text-center px-6 sm:px-8 md:px-12 py-24 sm:py-28 bg-plum-950 ${className}`}
     >
       {/* Contenedor de imagen con sangrado vertical para absorber el parallax sin generar gaps */}
       <div
@@ -127,14 +127,9 @@ export default function CTARevealWrapper({
         aria-hidden="true"
       />
 
-      <div className="relative z-20 max-w-4xl mx-auto flex flex-col items-center text-center">
+      <div className="relative z-20 w-full max-w-4xl mx-auto px-2 sm:px-0 flex flex-col items-center text-center">
         {children}
       </div>
-
-      <div
-        className="absolute inset-0 opacity-[0.025] pointer-events-none bg-[url('/grain.png')] z-30"
-        aria-hidden="true"
-      />
     </section>
   );
 }

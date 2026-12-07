@@ -110,6 +110,7 @@ export default function InvestmentKinematicWrapper({
                 duration: 0.6,
                 delay: 0.35,
                 ease: "back.out(1.8)",
+                clearProps: "transform",
                 scrollTrigger: {
                   trigger: cardHero,
                   start: "top 85%",
@@ -188,6 +189,28 @@ export default function InvestmentKinematicWrapper({
           );
         }
 
+        // Si hay selector por tabs en mobile, animamos el contenedor completo para no dejar el tab oculto en opacity: 0
+        const switcher = root.querySelector<HTMLElement>("[data-investment-switcher]");
+        if (switcher) {
+          gsap.fromTo(
+            switcher,
+            { opacity: 0, y: 28 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.7,
+              ease: "power3.out",
+              clearProps: "transform",
+              scrollTrigger: {
+                trigger: switcher,
+                start: "top 88%",
+                once: true,
+              },
+            }
+          );
+          return;
+        }
+
         // En mobile: Card Standard primero
         const cardStandard = root.querySelector<HTMLElement>('[data-investment-card="standard"]');
         if (cardStandard) {
@@ -239,6 +262,7 @@ export default function InvestmentKinematicWrapper({
                 duration: 0.5,
                 delay: 0.25,
                 ease: "back.out(1.6)",
+                clearProps: "transform",
                 scrollTrigger: {
                   trigger: cardHero,
                   start: "top 88%",

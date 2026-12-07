@@ -115,53 +115,46 @@ export default function MembershipFounderSection() {
                     </div>
                   </div>
 
-                  {/* Mobile / Tablet (< 1024px): Carrusel horizontal táctil (1 acto en foco por vez) */}
-                  <div className="lg:hidden">
-                    <div className="flex gap-4 overflow-x-auto overscroll-x-contain max-w-full snap-x snap-mandatory pb-3">
-                      {acts.map((act) => (
-                        <article
-                          key={act.id}
-                          className="snap-center shrink-0 w-[86vw] max-w-[360px] sm:w-[72vw] sm:max-w-[480px] rounded-3xl bg-surface-page border border-border-default p-6 shadow-xs flex flex-col justify-between gap-4"
-                        >
-                          <div>
-                            <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-border-default/80">
-                              <span className="type-label text-gold-700">
-                                {act.label}
-                              </span>
-                              <span className="type-label text-plum-600/75">
-                                {act.numeral} / {totalLabel}
-                              </span>
-                            </div>
+                  {/* Mobile / Tablet (< 1024px): Flujo editorial vertical continuo */}
+                  <div className="lg:hidden flex flex-col gap-7 sm:gap-8">
+                    {acts.map((act, index) => (
+                      <article
+                        key={act.id}
+                        className={
+                          index > 0
+                            ? "pt-7 sm:pt-8 border-t border-border-default/80"
+                            : ""
+                        }
+                      >
+                        <span className="inline-flex items-center gap-2 type-label text-gold-700 mb-3.5">
+                          <span>{act.numeral} / {totalLabel}</span>
+                          <span className="text-gold-400">·</span>
+                          <span>{act.label}</span>
+                        </span>
 
-                            {act.kind === "paragraphs" && act.paragraphs ? (
-                              <div className="space-y-3.5 type-body text-plum-600">
-                                {act.paragraphs.map((paragraph) => (
-                                  <p key={paragraph}>
-                                    <RichText
-                                      text={paragraph}
-                                      strongClassName="font-semibold text-plum-950"
-                                    />
-                                  </p>
-                                ))}
-                              </div>
-                            ) : (
-                              <div className="py-4">
-                                <blockquote className="border-l-2 border-l-gold-500 pl-4 font-display italic text-xl sm:text-2xl text-plum-950 leading-snug">
-                                  &ldquo;{act.quote}&rdquo;
-                                </blockquote>
-                                <p className="mt-4 pl-4 type-label text-gold-700">
-                                  Tamara Ciriza
-                                </p>
-                              </div>
-                            )}
+                        {act.kind === "paragraphs" && act.paragraphs ? (
+                          <div className="space-y-3.5 type-body text-plum-600 max-w-[54ch]">
+                            {act.paragraphs.map((paragraph) => (
+                              <p key={paragraph}>
+                                <RichText
+                                  text={paragraph}
+                                  strongClassName="font-semibold text-plum-950"
+                                />
+                              </p>
+                            ))}
                           </div>
-                        </article>
-                      ))}
-                    </div>
-
-                    <p className="mt-2 type-label text-plum-600/80">
-                      Desliza hacia el costado · {totalLabel} partes
-                    </p>
+                        ) : (
+                          <div className="max-w-[46ch] pt-1">
+                            <blockquote className="border-l-2 border-l-gold-500 pl-5 font-display italic text-xl sm:text-2xl text-plum-950 font-normal leading-snug">
+                              &ldquo;{act.quote}&rdquo;
+                            </blockquote>
+                            <p className="mt-4 pl-5 type-label text-gold-700">
+                              Tamara Ciriza · Fundadora de Alma Presente
+                            </p>
+                          </div>
+                        )}
+                      </article>
+                    ))}
                   </div>
                 </div>
               </div>

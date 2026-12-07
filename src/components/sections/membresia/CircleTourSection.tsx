@@ -1,12 +1,12 @@
 import React from "react";
 import Image from "next/image";
 import CircleTourScrollWrapper from "@/components/animations/CircleTourScrollWrapper";
+import CircleTourMobileTabs from "@/components/sections/membresia/CircleTourMobileTabs";
 import RichText from "@/components/ui/atoms/RichText";
 import { CIRCLE_TOUR } from "@/data/almaPresenteData";
 
 export default function CircleTourSection() {
   const { heading, subtitle, closingNote, screens } = CIRCLE_TOUR;
-  const totalLabel = String(screens.length).padStart(2, "0");
 
   return (
     <section
@@ -41,69 +41,45 @@ export default function CircleTourSection() {
                     </p>
                   </div>
 
-                  {/* Mobile (< 1024px): Carrusel horizontal táctil compacto (1 sola pantalla).
-                      Desktop (>= 1024px): Todos los pasos comparten slot y GSAP muestra solo el activo. */}
-                  <div className="flex flex-row lg:grid lg:grid-cols-1 lg:grid-rows-1 gap-4 lg:gap-0 overflow-x-auto lg:overflow-visible overscroll-x-contain max-w-full snap-x snap-mandatory lg:snap-none pb-3 lg:pb-0">
-                    {screens.map((screen, index) => {
-                      const stepNumeral = String(index + 1).padStart(2, "0");
+                  {/* Mobile / Tablet (< 1024px): Tabs táctiles sobre mockup único centrado */}
+                  <CircleTourMobileTabs screens={screens} />
 
-                      return (
-                        <article
-                          key={screen.id}
-                          data-circle-step={index}
-                          className={`relative snap-center shrink-0 w-[84vw] max-w-[330px] sm:w-[68vw] sm:max-w-[400px] rounded-3xl bg-surface-page border border-border-default p-5 shadow-xs flex flex-col justify-between gap-4 lg:w-auto lg:max-w-none lg:shrink lg:rounded-none lg:bg-transparent lg:border-0 lg:p-0 lg:pl-6 lg:shadow-none lg:block lg:col-start-1 lg:row-start-1 will-change-transform ${
-                            index === 0
-                              ? "opacity-100"
-                              : "lg:opacity-0 lg:invisible lg:pointer-events-none"
-                          }`}
-                        >
-                          <span
-                            aria-hidden="true"
-                            className="hidden lg:block absolute left-0 top-1 bottom-1 w-[2.5px] rounded-full bg-gold-500"
-                          />
+                  {/* Desktop (>= 1024px): Todos los pasos comparten slot y GSAP muestra solo el activo */}
+                  <div className="hidden lg:grid lg:grid-cols-1 lg:grid-rows-1">
+                    {screens.map((screen, index) => (
+                      <article
+                        key={screen.id}
+                        data-circle-step={index}
+                        className={`relative pl-6 col-start-1 row-start-1 will-change-transform ${
+                          index === 0
+                            ? "opacity-100"
+                            : "opacity-0 invisible pointer-events-none"
+                        }`}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="block absolute left-0 top-1 bottom-1 w-[2.5px] rounded-full bg-gold-500"
+                        />
 
-                          <div>
-                            <div className="flex items-center justify-between gap-2 mb-2">
-                              <span className="block type-label text-gold-700">
-                                {screen.tabLabel}
-                              </span>
-                              <span className="lg:hidden type-label text-plum-600/75">
-                                {stepNumeral} / {totalLabel}
-                              </span>
-                            </div>
+                        <div>
+                          <span className="block type-label text-gold-700 mb-2">
+                            {screen.tabLabel}
+                          </span>
 
-                            <h3 className="type-h3 lg:text-[2.15rem] lg:leading-[1.16] text-plum-950 mb-2">
-                              {screen.title}
-                            </h3>
+                          <h3 className="type-h3 lg:text-[2.15rem] lg:leading-[1.16] text-plum-950 mb-2">
+                            {screen.title}
+                          </h3>
 
-                            <p className="type-body text-plum-600 max-w-[46ch]">
-                              <RichText
-                                text={screen.description}
-                                strongClassName="font-semibold text-plum-950"
-                              />
-                            </p>
-                          </div>
-
-                          {/* Mockup compacto dentro de la tarjeta horizontal en mobile (< 1024px) */}
-                          <div className="lg:hidden pt-1 flex items-center justify-center">
-                            <div className="relative h-[300px] sm:h-[340px] aspect-[9/19] rounded-[1.85rem] overflow-hidden border-[6px] border-plum-950 bg-plum-950 shadow-[0_18px_40px_-14px_rgba(51,30,69,0.28)]">
-                              <Image
-                                src={screen.imageSrc}
-                                alt={screen.imageAlt}
-                                fill
-                                sizes="(max-width: 640px) 160px, 180px"
-                                className="object-cover object-top"
-                              />
-                            </div>
-                          </div>
-                        </article>
-                      );
-                    })}
+                          <p className="type-body text-plum-600 max-w-[46ch]">
+                            <RichText
+                              text={screen.description}
+                              strongClassName="font-semibold text-plum-950"
+                            />
+                          </p>
+                        </div>
+                      </article>
+                    ))}
                   </div>
-
-                  <p className="lg:hidden mt-2 type-label text-plum-600/80">
-                    Desliza hacia el costado · {totalLabel} pantallas
-                  </p>
 
                   <p className="mt-6 lg:mt-9 pt-5 border-t border-border-default/80 font-body text-xs sm:text-[13px] text-plum-600 font-light leading-relaxed max-w-[48ch]">
                     <RichText

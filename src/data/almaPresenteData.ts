@@ -77,7 +77,7 @@ export interface CampaignSpotlightData {
   readonly description: string;
   readonly datesLabel: string;
   readonly scheduleLabel: string;
-  readonly photos: readonly [CampaignSpotlightPhoto, CampaignSpotlightPhoto];
+  readonly photo: CampaignSpotlightPhoto;
   readonly items: readonly string[];
   readonly disclaimer: string;
 }
@@ -110,7 +110,7 @@ export interface PricingPlanAnnual {
   readonly priceUnit: string;
   readonly monthlyEquivalent: string;
   readonly quickSummary: string;
-  readonly renewalNote: string;
+  readonly renewalNote?: string;
   readonly campaignSpotlight: CampaignSpotlightData | null;
   readonly includesTitle: string;
   readonly blocks: readonly PricingBlock[];
@@ -126,10 +126,6 @@ export interface MembershipPricingData {
   readonly startDateLabel: string;
   readonly quarterly: PricingPlanQuarterly;
   readonly annual: PricingPlanAnnual;
-  readonly whatsappBridgeTitle: string;
-  readonly whatsappBridgeText: string;
-  readonly whatsappBridgeCta: string;
-  readonly whatsappBridgeSubnote: string;
 }
 
 export interface TamaraChapter {
@@ -231,9 +227,9 @@ export const PAIN_DREAM_CONTRASTS: readonly PainDreamContrast[] = [
     dreamTitle: "Una brújula mensual clara",
     dreamDescription:
       "Lectura energética y astrológica para saber **cuándo impulsar, soltar o descansar**.",
-    imageSrc: "/membresia/MEDITACION/0H6A5988.jpg",
-    imageAlt: "Mujer respirando en calma bajo luz dorada natural conectando con su interior",
-    imagePosition: "50% 22%",
+    imageSrc: "/membresia/MEDITACION/IMG_8470.jpg",
+    imageAlt: "Mujer reflexionando y escribiendo en su cuaderno con serenidad en luz natural",
+    imagePosition: "50% 42%",
   },
   {
     id: "sobrepensamiento",
@@ -615,7 +611,7 @@ export function buildPricingData(
             "**3 Encuentros de Actualización Mensual** en vivo, con lectura de la energía del período, movimientos astrológicos, canalización y práctica guiada.",
             "**3 Cuadernos de Trabajo en PDF**, con ejercicios y propuestas para integrar lo trabajado durante cada mes.",
             "**Meditaciones semanales en vivo**, todos los jueves a las **08:00 h (horario de México)**.",
-            "**3 Encuentros Grupales de Integración** (**1 por mes, duración mínima de 2 horas**), con herramientas de Registros Akáshicos, meditación, Gestalt y visualización.",
+            "**3 Encuentros Grupales de Integración**, con herramientas de Registros Akáshicos, meditación, Gestalt y visualización.",
           ],
         },
         {
@@ -650,8 +646,6 @@ export function buildPricingData(
       quickSummary: isLiveCampaign
         ? "Toda la experiencia mensual + comunidad + curso grabado + iniciación en vivo de enero."
         : "Toda la experiencia mensual + comunidad + curso grabado durante 12 meses.",
-      renewalNote:
-        "Renovación automática anual. Puedes cancelar la próxima renovación según las condiciones de tu membresía.",
       campaignSpotlight: isLiveCampaign
         ? {
             eyebrow: "Beneficio especial de esta preventa",
@@ -660,18 +654,11 @@ export function buildPricingData(
               "Una experiencia especial de **tres encuentros en vivo con Tamara** para iniciar tu canal de Registros Akáshicos o profundizar y recalibrar tu conexión si ya tienes iniciación previa.",
             datesLabel: `Fechas: ${liveInitiation.datesLabel}`,
             scheduleLabel: `${liveInitiation.scheduleLabel} · Zoom`,
-            photos: [
-              {
-                src: "/tamara/tamara7.jpg",
-                alt: "Tamara Ciriza guiando un encuentro en vivo de acompañamiento y astrología",
-                caption: "Encuentros en vivo con Tamara",
-              },
-              {
-                src: "/jornadas/jornada3.jpg",
-                alt: "Manual digital El ABC Akáshico y bitácora de acompañamiento de 21 días",
-                caption: "Manual + Bitácora 21 días",
-              },
-            ],
+            photo: {
+              src: "/tamara/tamara10.jpg",
+              alt: "Tamara Ciriza guiando un encuentro en vivo de Iniciación Akáshica",
+              caption: "Encuentros en vivo con Tamara",
+            },
             items: [
               `**3 encuentros en vivo por Zoom**, de **${liveInitiation.scheduleLabel}**.`,
               "**Manual digital** El ABC Akáshico.",
@@ -694,7 +681,7 @@ export function buildPricingData(
             "**12 Encuentros de Actualización Mensual** en vivo, con lectura energética y astrológica, canalización y práctica guiada.",
             "**12 Cuadernos de Trabajo en PDF** para integrar cada período en tu vida cotidiana.",
             "**Meditaciones semanales en vivo** todos los jueves a las **08:00 h (horario de México)**.",
-            "**12 Encuentros Grupales de Integración** (**1 por mes, duración mínima de 2 horas**), con herramientas de Registros Akáshicos, meditación, Gestalt y visualización.",
+            "**12 Encuentros Grupales de Integración**, con herramientas de Registros Akáshicos, meditación, Gestalt y visualización.",
           ],
         },
         {
@@ -715,12 +702,6 @@ export function buildPricingData(
       securityNote:
         "Pago seguro a través de Hotmart. Consulta los medios de pago y las opciones disponibles en tu país.",
     },
-    whatsappBridgeTitle: "¿Todavía tienes dudas?",
-    whatsappBridgeText:
-      "Si necesitas orientación para elegir tu modalidad o tienes alguna consulta sobre el funcionamiento de Alma Presente, puedes escribirnos.",
-    whatsappBridgeCta: "CONSULTAR POR WHATSAPP",
-    whatsappBridgeSubnote:
-      "Te acompañaremos para que puedas conocer mejor la experiencia antes de sumarte.",
   };
 }
 

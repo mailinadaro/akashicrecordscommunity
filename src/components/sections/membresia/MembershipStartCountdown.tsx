@@ -98,7 +98,7 @@ export default function MembershipStartCountdown({
               <span className="font-body text-base sm:text-xl font-extrabold leading-none tabular-nums text-plum-950">
                 {unit.value}
               </span>
-              <span className="mt-1 font-sans text-[10px] uppercase tracking-[0.12em] font-semibold text-plum-600 leading-none">
+              <span className="mt-1 font-sans text-[11px] uppercase tracking-[0.12em] font-semibold text-plum-600 leading-none">
                 {unit.label}
               </span>
             </div>

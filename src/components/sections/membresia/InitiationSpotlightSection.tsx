@@ -22,7 +22,7 @@ export default function InitiationSpotlightSection() {
     <section
       id="iniciacion-experiencia"
       aria-labelledby="initiation-spotlight-heading"
-      className="relative w-full bg-plum-950 text-gold-200 min-h-[580px] sm:min-h-[620px] lg:min-h-[680px] flex items-center overflow-hidden"
+      className="relative w-full bg-plum-950 text-gold-200 min-h-[100dvh] lg:min-h-[680px] flex items-center overflow-hidden"
     >
       {/* Fotografía full-bleed de Tamara (encuadrada a la izquierda en desktop) */}
       <Image

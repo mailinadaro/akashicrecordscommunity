@@ -180,6 +180,86 @@ export default function FAQAccordion({
 
   if (!items || items.length === 0) return null;
 
+  const supportCard = (
+    <div className="rounded-2xl border border-border-default bg-surface-secondary/80 p-6 sm:p-7 shadow-xs flex flex-col gap-5">
+      <div>
+        <h3 className="font-display italic text-xl sm:text-2xl text-text-primary leading-snug">
+          {cardTitle}
+        </h3>
+        <p className="mt-1.5 font-body text-xs sm:text-[13px] text-text-secondary leading-relaxed font-light">
+          {cardSubtitle}
+        </p>
+      </div>
+
+      <div className="flex flex-col gap-3">
+        {/* Canal 1: WhatsApp */}
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group flex items-center justify-between p-3.5 sm:p-4 rounded-xl bg-surface-page border border-border-default hover:border-gold-500/70 hover:shadow-xs transition-all duration-200"
+        >
+          <div className="flex items-center gap-3.5 min-w-0">
+            <div className="relative shrink-0 w-11 h-11">
+              <div className="w-11 h-11 rounded-full overflow-hidden border border-border-default/60 shadow-2xs bg-emerald-500 text-white flex items-center justify-center">
+                <MessageCircle
+                  className="w-6 h-6"
+                  strokeWidth={2}
+                  aria-hidden="true"
+                />
+              </div>
+              <span
+                className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 rounded-full border-2 border-surface-page shadow-xs"
+                aria-label="Disponible en línea"
+                title="Disponible en línea"
+              />
+            </div>
+            <div className="flex flex-col min-w-0">
+              <span className="font-sans font-semibold text-sm text-text-primary group-hover:text-gold-700 transition-colors">
+                WhatsApp
+              </span>
+              <span className="font-body text-xs text-text-secondary leading-snug font-light truncate">
+                ¿Tienes dudas? Escríbenos en tiempo real.
+              </span>
+            </div>
+          </div>
+          <div className="shrink-0 ml-2 w-8 h-8 rounded-full flex items-center justify-center text-gold-600 group-hover:bg-gold-500/10 group-hover:text-gold-700 transition-colors">
+            <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </div>
+        </a>
+
+        {/* Canal 2: Correo electrónico */}
+        <a
+          href={`mailto:${siteConfig.contact.email}`}
+          className="group flex items-center justify-between p-3.5 sm:p-4 rounded-xl bg-surface-page border border-border-default hover:border-gold-500/70 hover:shadow-xs transition-all duration-200"
+        >
+          <div className="flex items-center gap-3.5 min-w-0">
+            <div className="w-11 h-11 rounded-xl bg-gold-500/10 border border-gold-400/30 flex items-center justify-center text-gold-700 shrink-0 shadow-2xs group-hover:bg-gold-500/20 transition-colors">
+              <Mail className="w-5 h-5" aria-hidden="true" />
+            </div>
+            <div className="flex flex-col min-w-0">
+              <span className="font-sans font-semibold text-sm text-text-primary group-hover:text-gold-700 transition-colors">
+                Correo electrónico
+              </span>
+              <span className="font-body text-xs text-text-secondary leading-snug font-light truncate">
+                {siteConfig.contact.email}
+              </span>
+            </div>
+          </div>
+          <div className="shrink-0 ml-2 w-8 h-8 rounded-full flex items-center justify-center text-gold-600 group-hover:bg-gold-500/10 group-hover:text-gold-700 transition-colors">
+            <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </div>
+        </a>
+      </div>
+
+      <div className="pt-2 border-t border-border-default/50 text-center">
+        <span className="text-xs font-body text-text-secondary/80 font-light">
+          Escríbenos y te responderemos en pocas horas.
+        </span>
+      </div>
+    </div>
+  );
+
   return (
     <FAQKinematicWrapper>
       <section
@@ -191,8 +271,8 @@ export default function FAQAccordion({
         )}
       >
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-10 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Columna Izquierda: Encabezado + Tarjeta de Soporte */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-16 items-start">
+          {/* Columna Izquierda: Encabezado + Tarjeta de Soporte (en desktop sticky; en mobile la tarjeta baja debajo del acordeón) */}
           <div className="lg:col-span-5 flex flex-col justify-start lg:sticky lg:top-28 lg:self-start">
             {eyebrow && (
               <span className="type-label text-gold-700 mb-3 block">
@@ -211,84 +291,8 @@ export default function FAQAccordion({
               </p>
             )}
 
-            {/* Tarjeta de Contacto Directo */}
-            <div className="mt-8 rounded-2xl border border-border-default bg-surface-secondary/80 p-6 sm:p-7 shadow-xs flex flex-col gap-5">
-              <div>
-                <h3 className="font-display italic text-xl sm:text-2xl text-text-primary leading-snug">
-                  {cardTitle}
-                </h3>
-                <p className="mt-1.5 font-body text-xs text-text-secondary leading-relaxed font-light">
-                  {cardSubtitle}
-                </p>
-              </div>
-
-              <div className="flex flex-col gap-3">
-                {/* Canal 1: WhatsApp */}
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center justify-between p-3.5 sm:p-4 rounded-xl bg-surface-page border border-border-default hover:border-gold-500/70 hover:shadow-xs transition-all duration-200"
-                >
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <div className="relative shrink-0 w-11 h-11">
-                      <div className="w-11 h-11 rounded-full overflow-hidden border border-border-default/60 shadow-2xs bg-emerald-500 text-white flex items-center justify-center">
-                        <MessageCircle
-                          className="w-6 h-6"
-                          strokeWidth={2}
-                          aria-hidden="true"
-                        />
-                      </div>
-                      <span
-                        className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 rounded-full border-2 border-surface-page shadow-xs"
-                        aria-label="Disponible en línea"
-                        title="Disponible en línea"
-                      />
-                    </div>
-                    <div className="flex flex-col min-w-0">
-                      <span className="font-sans font-semibold text-sm text-text-primary group-hover:text-gold-700 transition-colors">
-                        WhatsApp
-                      </span>
-                      <span className="font-body text-xs text-text-secondary leading-snug font-light truncate">
-                        ¿Tienes dudas? Escríbenos en tiempo real.
-                      </span>
-                    </div>
-                  </div>
-                  <div className="shrink-0 ml-2 w-8 h-8 rounded-full flex items-center justify-center text-gold-600 group-hover:bg-gold-500/10 group-hover:text-gold-700 transition-colors">
-                    <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </div>
-                </a>
-
-                {/* Canal 2: Correo electrónico */}
-                <a
-                  href={`mailto:${siteConfig.contact.email}`}
-                  className="group flex items-center justify-between p-3.5 sm:p-4 rounded-xl bg-surface-page border border-border-default hover:border-gold-500/70 hover:shadow-xs transition-all duration-200"
-                >
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <div className="w-11 h-11 rounded-xl bg-gold-500/10 border border-gold-400/30 flex items-center justify-center text-gold-700 shrink-0 shadow-2xs group-hover:bg-gold-500/20 transition-colors">
-                      <Mail className="w-5 h-5" aria-hidden="true" />
-                    </div>
-                    <div className="flex flex-col min-w-0">
-                      <span className="font-sans font-semibold text-sm text-text-primary group-hover:text-gold-700 transition-colors">
-                        Correo electrónico
-                      </span>
-                      <span className="font-body text-xs text-text-secondary leading-snug font-light truncate">
-                        {siteConfig.contact.email}
-                      </span>
-                    </div>
-                  </div>
-                  <div className="shrink-0 ml-2 w-8 h-8 rounded-full flex items-center justify-center text-gold-600 group-hover:bg-gold-500/10 group-hover:text-gold-700 transition-colors">
-                    <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </div>
-                </a>
-              </div>
-
-              <div className="pt-2 border-t border-border-default/50 text-center">
-                <span className="text-xs font-body text-text-secondary/80 font-light">
-                  Escríbenos y te responderemos en pocas horas.
-                </span>
-              </div>
-            </div>
+            {/* Tarjeta de Contacto Directo visible en columna izquierda solo en desktop */}
+            <div className="hidden lg:block mt-8">{supportCard}</div>
           </div>
 
           {/* Columna Derecha: Acordeón Agrupado por Bloques y Comprimido */}
@@ -301,7 +305,7 @@ export default function FAQAccordion({
                 <div key={group.category || `group-${gIndex}`} className="flex flex-col gap-2.5">
                   {group.category && (
                     <div data-faq-group className="flex items-center gap-3 pt-2 pb-0.5 max-w-full">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gold-500/10 border border-gold-400/25 text-gold-700 text-[10px] sm:text-[11px] font-sans font-semibold tracking-wider uppercase max-w-full [text-wrap:balance]">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gold-500/10 border border-gold-400/25 text-gold-700 text-[11px] font-sans font-semibold tracking-wider uppercase max-w-full [text-wrap:balance]">
                         <span className="w-1.5 h-1.5 rounded-full bg-gold-500 shrink-0" />
                         <span className="leading-snug">{group.category}</span>
                       </span>
@@ -362,6 +366,9 @@ export default function FAQAccordion({
                 </div>
               ))}
             </Accordion.Root>
+
+            {/* Tarjeta de Contacto Directo debajo de las FAQs en mobile/tablet (< 1024px) */}
+            <div className="lg:hidden mt-8">{supportCard}</div>
           </div>
         </div>
       </div>

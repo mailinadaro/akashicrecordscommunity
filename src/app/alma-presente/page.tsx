@@ -123,7 +123,7 @@ export default function AlmaPresentePage() {
         id="faq-alma-presente"
         eyebrow=""
         title="Antes de sumarte, despejemos tus dudas"
-        subtitle="Respuestas claras sobre Alma Presente, el ritmo mensual, la iniciación, Circle y las condiciones de inscripción."
+        subtitle="Si necesitas orientación o tienes alguna consulta sobre cómo funciona la membresía, las modalidades o tu inscripción, aquí encuentras las respuestas principales."
         cardTitle="¿Dudas sobre qué plan conviene para ti?"
         cardSubtitle="Nuestro equipo te orienta en tiempo real sobre horarios, medios de pago o cómo funciona la comunidad."
         whatsappHref={almaPresenteConfig.whatsappUrl}

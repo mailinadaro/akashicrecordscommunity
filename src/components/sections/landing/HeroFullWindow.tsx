@@ -22,6 +22,7 @@ export interface HeroFullWindowProps {
   ctaFootnote?: string;
   backgroundImage?: string | StaticImageData;
   videoSrc?: string;
+  videoPoster?: string;
   priority?: boolean;
 }
 
@@ -42,6 +43,7 @@ export default function HeroFullWindow({
   ctaFootnote,
   backgroundImage,
   videoSrc = "/hero/HeroVideo.mp4",
+  videoPoster,
   priority = true,
 }: HeroFullWindowProps) {
   const isInternalLink = ctaHref.startsWith("#") || ctaHref.startsWith("/");
@@ -51,11 +53,12 @@ export default function HeroFullWindow({
       {videoSrc ? (
         <video
           src={videoSrc}
+          poster={videoPoster}
           autoPlay
           loop
           muted
           playsInline
-          preload="auto"
+          preload="metadata"
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
       ) : backgroundImage ? (
@@ -144,7 +147,7 @@ export default function HeroFullWindow({
           <p
             className={
               hasTitleLogo
-                ? "font-body text-xs sm:text-sm md:text-[15px] font-light leading-relaxed text-gold-100/95 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]"
+                ? "font-body text-sm sm:text-[15px] md:text-base font-normal leading-relaxed text-gold-100/95 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]"
                 : "type-lead font-medium text-gold-100 drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]"
             }
           >

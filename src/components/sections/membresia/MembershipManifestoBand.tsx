@@ -9,7 +9,7 @@ export default function MembershipManifestoBand() {
     <section
       id="esencia-alma-presente"
       aria-label="Esencia de Alma Presente"
-      className="relative w-full min-h-[54dvh] sm:min-h-[60dvh] lg:min-h-[66dvh] flex items-center justify-center bg-plum-950 text-white py-20 sm:py-28 lg:py-32 overflow-x-clip border-t border-gold-400/20"
+      className="relative w-full min-h-[100dvh] lg:min-h-[66dvh] flex items-center justify-center bg-plum-950 text-white py-20 sm:py-28 lg:py-32 overflow-x-clip border-t border-gold-400/20"
     >
       {/* Fotografía comunitaria de fondo */}
       <div className="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">

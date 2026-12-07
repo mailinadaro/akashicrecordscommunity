@@ -81,15 +81,27 @@ export default function VideoTestimonials({
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [isMuted, setIsMuted] = useState<boolean>(false);
+  const [activeIndex, setActiveIndex] = useState<number>(0);
   const videoRefs = useRef<Record<string, HTMLVideoElement | null>>({});
 
   const handleScroll = (direction: "left" | "right") => {
     if (!scrollContainerRef.current) return;
-    const scrollAmount = 320;
+    const scrollAmount = 280;
     scrollContainerRef.current.scrollBy({
       left: direction === "left" ? -scrollAmount : scrollAmount,
       behavior: "smooth",
     });
+  };
+
+  const handleTrackScroll = () => {
+    const container = scrollContainerRef.current;
+    if (!container || items.length === 0) return;
+    const cardStep = 280;
+    const nextIndex = Math.min(
+      items.length - 1,
+      Math.max(0, Math.round(container.scrollLeft / cardStep))
+    );
+    setActiveIndex(nextIndex);
   };
 
   const handleTogglePlay = (itemId: string) => {
@@ -215,6 +227,7 @@ export default function VideoTestimonials({
             {/* Track de Tarjetas */}
             <div
               ref={scrollContainerRef}
+              onScroll={handleTrackScroll}
               className="flex items-stretch gap-5 sm:gap-6 overflow-x-auto overscroll-x-contain max-w-full scrollbar-none snap-x snap-mandatory py-4 px-2 sm:px-1 justify-start lg:justify-center"
             >
               {items.map((item) => {
@@ -227,8 +240,21 @@ export default function VideoTestimonials({
                   <div
                     key={item.id}
                     data-testimonial-card
+                    role="button"
+                    tabIndex={0}
+                    aria-label={
+                      isPlaying
+                        ? `Pausar testimonio en video de ${item.name}`
+                        : `Reproducir testimonio en video de ${item.name}`
+                    }
                     onClick={() => handleTogglePlay(item.id)}
-                    className={`relative shrink-0 w-[260px] sm:w-[275px] aspect-[9/16] rounded-2xl sm:rounded-3xl overflow-hidden bg-plum-950 shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer snap-center group border hover:border-gold-500/80 select-none ${
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        handleTogglePlay(item.id);
+                      }
+                    }}
+                    className={`relative shrink-0 w-[260px] sm:w-[275px] aspect-[9/16] rounded-2xl sm:rounded-3xl overflow-hidden bg-plum-950 shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer snap-center group border hover:border-gold-500/80 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-500 ${
                       isDark ? "border-gold-400/30" : "border-border-default/60"
                     }`}
                   >
@@ -239,7 +265,7 @@ export default function VideoTestimonials({
                     }}
                     src={resolvedVideoSrc}
                     poster={item.posterSrc}
-                    preload="metadata"
+                    preload={item.posterSrc ? "none" : "metadata"}
                     playsInline
                     loop
                     className={`w-full h-full object-cover transition-transform duration-500 ${
@@ -268,23 +294,23 @@ export default function VideoTestimonials({
                       </p>
                     )}
                     <div className="flex items-center justify-between">
-                      <span className="font-sans text-[10px] sm:text-[11px] uppercase tracking-wider text-gold-300 font-semibold drop-shadow-xs">
+                      <span className="font-sans text-[11px] uppercase tracking-wider text-gold-300 font-semibold drop-shadow-xs">
                         {item.name}
                       </span>
                     </div>
                   </div>
 
-                  {/* Controles Flotantes Superiores cuando se está reproduciendo */}
+                  {/* Controles Flotantes Superiores cuando se está reproduciendo (mín. 44x44px táctil) */}
                   {isPlaying && (
-                    <div className="absolute top-3 right-3 z-20 flex items-center gap-1.5">
+                    <div className="absolute top-3 right-3 z-20 flex items-center gap-2">
                       <button
                         type="button"
                         onClick={(e) => handleToggleMute(e, item.id)}
                         aria-label={isMuted ? "Activar sonido" : "Silenciar"}
-                        className="w-8 h-8 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md text-white flex items-center justify-center transition-colors shadow-xs"
+                        className="w-11 h-11 rounded-full bg-black/65 hover:bg-black/85 backdrop-blur-md text-white flex items-center justify-center transition-colors shadow-xs cursor-pointer"
                       >
                         {isMuted ? (
-                          <VolumeX className="w-4 h-4 text-white/80" />
+                          <VolumeX className="w-4 h-4 text-white/85" />
                         ) : (
                           <Volume2 className="w-4 h-4 text-gold-400" />
                         )}
@@ -293,9 +319,9 @@ export default function VideoTestimonials({
                         type="button"
                         onClick={(e) => handleResetVideo(e, item.id)}
                         aria-label="Reiniciar video"
-                        className="w-8 h-8 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur-md text-white flex items-center justify-center transition-colors shadow-xs"
+                        className="w-11 h-11 rounded-full bg-black/65 hover:bg-black/85 backdrop-blur-md text-white flex items-center justify-center transition-colors shadow-xs cursor-pointer"
                       >
-                        <RotateCcw className="w-3.5 h-3.5 text-white/80" />
+                        <RotateCcw className="w-4 h-4 text-white/85" />
                       </button>
                     </div>
                   )}
@@ -320,6 +346,63 @@ export default function VideoTestimonials({
               );
             })}
           </div>
+
+          {/* Controles táctiles visibles solo en mobile (< 640px) */}
+          {items.length > 1 && (
+            <div className="sm:hidden mt-4 flex items-center justify-center gap-4">
+              <button
+                type="button"
+                onClick={() => handleScroll("left")}
+                disabled={activeIndex === 0}
+                aria-label="Testimonio anterior"
+                className={`w-11 h-11 rounded-full flex items-center justify-center border transition-all cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed ${
+                  isDark
+                    ? "bg-plum-950/80 border-gold-400/45 text-gold-200 active:scale-95"
+                    : "bg-surface-page border-border-default text-plum-950 active:scale-95"
+                }`}
+              >
+                <ChevronLeft className="w-5 h-5 stroke-[2.25]" aria-hidden="true" />
+              </button>
+
+              <div className="flex items-center gap-2" aria-live="polite">
+                <div className="flex items-center gap-1.5" aria-hidden="true">
+                  {items.map((item, idx) => (
+                    <span
+                      key={item.id}
+                      className={`h-2 rounded-full transition-all duration-300 ${
+                        idx === activeIndex
+                          ? "w-6 bg-gold-500"
+                          : isDark
+                            ? "w-2 bg-gold-300/35"
+                            : "w-2 bg-plum-600/30"
+                      }`}
+                    />
+                  ))}
+                </div>
+                <span
+                  className={`type-label ml-1 ${
+                    isDark ? "text-gold-200/85" : "text-plum-600"
+                  }`}
+                >
+                  {activeIndex + 1} / {items.length}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => handleScroll("right")}
+                disabled={activeIndex >= items.length - 1}
+                aria-label="Siguiente testimonio"
+                className={`w-11 h-11 rounded-full flex items-center justify-center border transition-all cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed ${
+                  isDark
+                    ? "bg-gold-500 border-gold-500 text-plum-950 active:scale-95"
+                    : "bg-gold-500 border-gold-500 text-plum-950 active:scale-95"
+                }`}
+              >
+                <ChevronRight className="w-5 h-5 stroke-[2.25]" aria-hidden="true" />
+              </button>
+            </div>
+          )}
         </div>
 
     

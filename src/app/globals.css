@@ -115,6 +115,10 @@
     overflow-x: clip;
   }
 
+  section[id] {
+    scroll-margin-top: 1.25rem;
+  }
+
   body {
     background-color: var(--color-surface-page);
     color: var(--color-text-primary);

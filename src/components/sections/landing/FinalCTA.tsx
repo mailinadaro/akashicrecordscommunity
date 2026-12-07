@@ -97,7 +97,7 @@ export default function FinalCTA({
         </p>
       )}
 
-      <div data-cta-reveal className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-5 w-full sm:w-auto">
+      <div data-cta-reveal className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5 w-full max-w-sm sm:max-w-none sm:w-auto">
         {buttonLabel && buttonHref && (
           <Link
             href={buttonHref}
@@ -109,7 +109,7 @@ export default function FinalCTA({
             <Button
               variant="gold"
               size="lg"
-              className="w-full sm:w-auto cursor-pointer hover:scale-102 gap-2"
+              className="w-full sm:w-auto px-6 sm:px-8 whitespace-normal text-center leading-snug cursor-pointer hover:scale-102 gap-2"
             >
               <span>{buttonLabel}</span>
               <span aria-hidden="true">→</span>
@@ -128,7 +128,7 @@ export default function FinalCTA({
             <Button
               variant="outline-gold"
               size="lg"
-              className="w-full sm:w-auto cursor-pointer hover:scale-102"
+              className="w-full sm:w-auto px-6 sm:px-8 whitespace-normal text-center leading-snug cursor-pointer hover:scale-102"
             >
               <span>{secondaryButtonLabel}</span>
             </Button>
