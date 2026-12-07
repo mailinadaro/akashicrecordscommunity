@@ -1,4 +1,5 @@
 import React from "react";
+import { siteConfig } from "@/config/site.config";
 import { Mail, MessageSquare, Calendar } from "lucide-react";
 import HeaderConfirmation from "../common/HeaderConfirmation";
 import ActionSteps, { ActionStep } from "../common/ActionSteps";
@@ -155,8 +156,8 @@ export default function LiveProductThankYou({
           {/* Centro de Asistencia y Pie de Página */}
           <SupportFooter
             title="¿Tienes algún inconveniente con tu acceso o no encuentras tu correo?"
-            subtitle="Escríbenos directamente a soporte@tamaraciriza.com y nuestro equipo te ayudará a resolverlo a la brevedad."
-            email="soporte@tamaraciriza.com"
+            subtitle={`Escríbenos directamente a ${siteConfig.contact.email} y nuestro equipo te ayudará a resolverlo a la brevedad.`}
+            email={siteConfig.contact.email}
             className="px-0 mt-8"
           />
         </div>

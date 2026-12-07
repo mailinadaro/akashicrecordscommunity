@@ -99,7 +99,7 @@ export default function CTARevealWrapper({
   return (
     <section
       ref={sectionRef}
-      className={`relative w-full min-h-[80vh] lg:h-screen overflow-hidden flex items-center justify-center text-center px-6 md:px-12 bg-plum-950 ${className}`}
+      className={`relative w-full min-h-[80dvh] lg:min-h-[92dvh] overflow-hidden flex items-center justify-center text-center px-4 sm:px-6 md:px-12 py-20 bg-plum-950 ${className}`}
     >
       {/* Contenedor de imagen con sangrado vertical para absorber el parallax sin generar gaps */}
       <div

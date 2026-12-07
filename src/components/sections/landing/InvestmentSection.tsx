@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Check, Lock, Sparkles, Clock, Calendar, Users, BookOpen } from "lucide-react";
-import { siteConfig } from "@/config/site.config";
+import { iniciacionConfig } from "@/config/pages/iniciacion.config";
 import PaymentMethodBadges from "@/components/ui/PaymentMethodBadges";
 import InvestmentKinematicWrapper from "@/components/animations/InvestmentKinematicWrapper";
 
@@ -16,8 +16,8 @@ export interface InvestmentSectionProps {
 export default function InvestmentSection({
   id = "inscripcion",
   className = "",
-  ctaHrefCard1 = siteConfig.bookingUrl,
-  ctaHrefCard2 = siteConfig.hotmartUrl,
+  ctaHrefCard1 = iniciacionConfig.checkout.standaloneUrl,
+  ctaHrefCard2 = iniciacionConfig.checkout.annualPassUrl,
 }: InvestmentSectionProps) {
   return (
     <section

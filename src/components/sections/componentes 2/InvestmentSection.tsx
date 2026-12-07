@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Check, Lock, CreditCard, ShieldCheck } from "lucide-react";
-import { siteConfig } from "@/config/site.config";
+import { iniciacionConfig } from "@/config/pages/iniciacion.config";
 import PaymentMethodBadges from "@/components/ui/PaymentMethodBadges";
 
 export interface InvestmentSectionProps {
@@ -65,8 +65,8 @@ const CARD_2_BULLETS = [
 export default function InvestmentSection({
   id = "inscripcion",
   className = "",
-  ctaHrefCard1 = siteConfig.bookingUrl,
-  ctaHrefCard2 = siteConfig.hotmartUrl,
+  ctaHrefCard1 = iniciacionConfig.checkout.standaloneUrl,
+  ctaHrefCard2 = iniciacionConfig.checkout.annualPassUrl,
 }: InvestmentSectionProps) {
   return (
     <section

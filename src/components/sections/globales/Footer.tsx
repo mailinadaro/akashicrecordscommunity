@@ -88,7 +88,7 @@ export default function Footer() {
   const emailHref = `mailto:${siteConfig.contact.email}`;
 
   return (
-    <footer className="relative z-20 w-full bg-plum-950 py-12 sm:py-14 px-6 font-body text-gold-200">
+    <footer className="relative z-20 w-full bg-plum-950 py-12 sm:py-14 px-4 sm:px-6 font-body text-gold-200 overflow-x-clip">
       <div className="max-w-2xl mx-auto flex flex-col items-center justify-center text-center gap-3 sm:gap-4">
         {/* 1. Logo de Akashic */}
         <Link
@@ -157,7 +157,7 @@ export default function Footer() {
           <span className="font-medium text-gold-400">Soporte: </span>
           <a
             href={emailHref}
-            className="hover:text-gold-100 underline underline-offset-4 decoration-gold-400/40 hover:decoration-gold-300 transition-colors"
+            className="hover:text-gold-100 underline underline-offset-4 decoration-gold-400/40 hover:decoration-gold-300 transition-colors break-all sm:break-normal"
           >
             {siteConfig.contact.email}
           </a>

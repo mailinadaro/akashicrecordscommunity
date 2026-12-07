@@ -3,11 +3,15 @@ import Image from "next/image";
 import Link from "next/link";
 import CTARevealWrapper from "@/components/animations/CTARevealWrapper";
 import { Button } from "@/components/ui/atoms/button";
+import RichText from "@/components/ui/atoms/RichText";
 import { siteConfig } from "@/config/site.config";
+import { iniciacionConfig } from "@/config/pages/iniciacion.config";
 
 export interface FinalCTAProps {
   title?: string;
   subtitle?: string;
+  paragraphs?: readonly string[];
+  closingLine?: string;
   tagline?: string;
   buttonLabel?: string;
   buttonHref?: string;
@@ -20,14 +24,20 @@ export interface FinalCTAProps {
 export default function FinalCTA({
   title = "El camino de regreso a tu alma comienza aquí",
   subtitle = "Si sientes el llamado, no lo dudes. Cuando atiendes a tu voz interior y a tu ser, las respuestas son siempre luminosas.",
+  paragraphs,
+  closingLine,
   tagline = "Iniciación Akáshica · Enero 2027",
   buttonLabel = "Inscribirme a la Iniciación",
-  buttonHref = siteConfig.bookingUrl,
+  buttonHref = iniciacionConfig.checkout.standaloneUrl,
   secondaryButtonLabel = "Consultar por WhatsApp",
   secondaryButtonHref = siteConfig.contact.whatsapp,
   bgImage = "/comunidad/0H6A9602.jpg",
   className = "",
 }: FinalCTAProps) {
+  const isPrimaryInternal = buttonHref.startsWith("#") || buttonHref.startsWith("/");
+  const isSecondaryInternal =
+    secondaryButtonHref.startsWith("#") || secondaryButtonHref.startsWith("/");
+
   const BackgroundNode = bgImage ? (
     <Image
       src={bgImage}
@@ -46,24 +56,44 @@ export default function FinalCTA({
       {tagline && (
         <span
           data-cta-reveal
-          className="text-[11px] font-sans uppercase tracking-[0.28em] text-gold-300 mb-6 inline-block font-semibold bg-plum-950/70 px-5 py-2 border border-gold-400/40 rounded-full backdrop-blur-xs shadow-md select-none"
+          className="type-label tracking-[0.16em] sm:tracking-[0.24em] text-gold-300 mb-6 inline-block max-w-full text-center bg-plum-950/70 px-4 sm:px-5 py-2 border border-gold-400/40 rounded-full backdrop-blur-xs shadow-md select-none"
         >
           {tagline}
         </span>
       )}
       <h2
         data-cta-reveal
-        className="text-3xl sm:text-5xl md:text-6xl font-display italic tracking-tight text-gold-200 leading-[1.15] drop-shadow-md max-w-3xl"
+        className="type-h2 lg:text-5xl text-gold-200 drop-shadow-md max-w-3xl"
       >
         {title}
       </h2>
 
-      {subtitle && (
+      {paragraphs && paragraphs.length > 0 ? (
+        <div
+          data-cta-reveal
+          className="mt-6 max-w-[52ch] space-y-4 type-lead text-gold-200/90 drop-shadow-sm"
+        >
+          {paragraphs.map((paragraph) => (
+            <p key={paragraph}>
+              <RichText text={paragraph} strongClassName="font-semibold text-white" />
+            </p>
+          ))}
+        </div>
+      ) : subtitle ? (
         <p
           data-cta-reveal
-          className="mt-6 max-w-2xl text-base sm:text-lg text-gold-200/80 font-body font-light leading-relaxed drop-shadow-sm"
+          className="mt-6 max-w-[52ch] type-lead text-gold-200/85 drop-shadow-sm"
         >
-          {subtitle}
+          <RichText text={subtitle} strongClassName="font-semibold text-white" />
+        </p>
+      ) : null}
+
+      {closingLine && (
+        <p
+          data-cta-reveal
+          className="mt-6 font-display italic text-xl sm:text-2xl text-white tracking-tight drop-shadow-sm"
+        >
+          {closingLine}
         </p>
       )}
 
@@ -71,8 +101,8 @@ export default function FinalCTA({
         {buttonLabel && buttonHref && (
           <Link
             href={buttonHref}
-            target="_blank"
-            rel="noopener noreferrer"
+            target={isPrimaryInternal ? undefined : "_blank"}
+            rel={isPrimaryInternal ? undefined : "noopener noreferrer"}
             tabIndex={-1}
             className="w-full sm:w-auto"
           >
@@ -90,8 +120,8 @@ export default function FinalCTA({
         {secondaryButtonLabel && secondaryButtonHref && (
           <Link
             href={secondaryButtonHref}
-            target="_blank"
-            rel="noopener noreferrer"
+            target={isSecondaryInternal ? undefined : "_blank"}
+            rel={isSecondaryInternal ? undefined : "noopener noreferrer"}
             tabIndex={-1}
             className="w-full sm:w-auto"
           >

@@ -20,6 +20,11 @@ export default function HeroRevealWrapper({ backgroundNode, contentNode }: HeroR
   useGSAP(() => {
     if (!containerRef.current) return;
 
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion) return;
+
     const bgElement = containerRef.current.querySelector('.hero-bg');
     const contentElement = containerRef.current.querySelector('.hero-content');
     const contentItems = gsap.utils.toArray('.hero-content-item', containerRef.current);
@@ -74,7 +79,7 @@ export default function HeroRevealWrapper({ backgroundNode, contentNode }: HeroR
   return (
     <section 
       ref={containerRef}
-      className="relative w-full h-screen min-h-175 flex items-center justify-center px-6 md:px-12 overflow-hidden bg-black"
+      className="relative w-full min-h-[100dvh] flex items-center justify-center px-4 sm:px-6 md:px-12 py-12 overflow-hidden bg-black"
     >
       <div className="hero-bg absolute inset-0 z-0 origin-center">
         {backgroundNode}

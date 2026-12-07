@@ -1,6 +1,6 @@
 import React from "react";
 import { ArrowRight, Sparkles } from "lucide-react";
-import { siteConfig } from "@/config/site.config";
+import { iniciacionConfig } from "@/config/pages/iniciacion.config";
 import { ScrollytellingCanvasWrapper } from "@/components/animations/ScrollytellingCanvasWrapper";
 import gifFrames from "@/data/gifFrames.json";
 
@@ -133,7 +133,7 @@ export default function ScrollytellingDemoSection({
               {/* Botón CTA Directo a Hotmart */}
               <div className="flex flex-col items-center gap-2.5">
                 <a
-                  href={siteConfig.hotmartUrl}
+                  href={iniciacionConfig.checkout.standaloneUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2.5 px-8 sm:px-10 py-4 rounded-full bg-gold-500 hover:bg-gold-400 text-plum-950 font-sans text-xs sm:text-sm font-bold uppercase tracking-[0.18em] shadow-xl shadow-gold-950/50 hover:shadow-2xl hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 cursor-pointer"

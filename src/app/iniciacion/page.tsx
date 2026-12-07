@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import { iniciacionConfig } from "@/config/pages/iniciacion.config";
 import HeroFullWindow from "@/components/sections/landing/HeroFullWindow";
 import IdentificationIllustratedSection from "@/components/sections/landing/IdentificationIllustratedSection";
 import TransformationSection from "@/components/sections/landing/TransformationSection";
@@ -7,25 +8,12 @@ import TimelineItinerary from "@/components/sections/landing/TimelineItinerary";
 import FounderStory from "@/components/sections/landing/FounderStory";
 import ItinerariesListing from "@/components/sections/landing/ItinerariesListing";
 import TwentyOneDaysPracticeSection from "@/components/sections/landing/TwentyOneDaysPracticeSection";
-import OtherTripsSection from "@/components/sections/landing/OtherTripsSection";
 import InvestmentSection from "@/components/sections/landing/InvestmentSection";
 import FAQAccordion from "@/components/sections/landing/FAQAccordion";
 import FinalCTA from "@/components/sections/landing/FinalCTA";
 import VideoTestimonials from "@/components/sections/landing/VideoTestimonials";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Iniciación Akáshica: El Camino de Regreso a tu Alma | Akashic Records Community",
-  absoluteTitle: true,
-  description:
-    "Formación guiada en vivo de tres semanas para aprender a abrir, leer y cerrar tus propios Registros Akáshicos con método, discernimiento y autonomía. Próxima edición: enero 2027.",
-  path: "/iniciacion",
-  image: {
-    url: "/og/iniciacion.jpg",
-    width: 1200,
-    height: 630,
-    alt: "Iniciación Akáshica: El Camino de Regreso a tu Alma — Akashic Records Community",
-  },
-});
+export const metadata: Metadata = buildPageMetadata(iniciacionConfig.metadata);
 
 export default function IniciacionPage() {
   return (

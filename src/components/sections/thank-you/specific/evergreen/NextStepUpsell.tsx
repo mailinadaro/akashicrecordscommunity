@@ -1,6 +1,6 @@
 import React from "react";
 import { Sparkles, ArrowRight, ShieldCheck } from "lucide-react";
-import { siteConfig } from "@/config/site.config";
+import { almaPresenteConfig } from "@/config/pages/alma-presente.config";
 
 export interface NextStepUpsellProps {
   badge?: string;
@@ -17,7 +17,7 @@ export default function NextStepUpsell({
   title = "Pase Anual Círculo Akáshico",
   description = "No te quedes con la teoría básica. Asegura todo tu año con 48 meditaciones en vivo, 12 círculos terapéuticos, 12 updates astrológicos y el santuario privado activo durante 12 meses.",
   ctaText = "UNIRME AL PASE ANUAL 2027",
-  ctaHref = siteConfig.hotmartUrl,
+  ctaHref = almaPresenteConfig.checkout.annualUrl,
   priceNote = "Cuotas disponibles · Acceso inmediato al santuario",
   className = "",
 }: NextStepUpsellProps) {

@@ -1,6 +1,6 @@
 import React from "react";
 import { Sparkles, Clock, ArrowRight, ShieldCheck } from "lucide-react";
-import { siteConfig } from "@/config/site.config";
+import { iniciacionConfig } from "@/config/pages/iniciacion.config";
 
 export interface TripwireOfferBannerProps {
   badge?: string;
@@ -22,7 +22,7 @@ export default function TripwireOfferBanner({
   offerPrice = "$150 USD",
   offerText = "Acceso a los 3 encuentros en vivo, grabaciones y manual ABC Akáshico completo",
   ctaText = "APROVECHAR OFERTA EXCLUSIVA",
-  ctaHref = siteConfig.hotmartUrl,
+  ctaHref = iniciacionConfig.checkout.standaloneUrl,
   className = "",
 }: TripwireOfferBannerProps) {
   return (

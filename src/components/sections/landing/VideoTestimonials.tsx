@@ -3,16 +3,26 @@
 import React, { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Play, Pause, Volume2, VolumeX, RotateCcw } from "lucide-react";
 import VideoTestimonialsKinematicWrapper from "@/components/animations/VideoTestimonialsKinematicWrapper";
+import RichText from "@/components/ui/atoms/RichText";
 
 export interface TestimonialItem {
   id: string;
   name: string;
-
-  quote: string;
+  quote?: string;
   videoSrc: string;
-  posterSrc: string;
+  posterSrc?: string;
   objectPosition?: string;
   startTime?: number;
+}
+
+export interface VideoTestimonialsProps {
+  id?: string;
+  eyebrow?: string;
+  titlePrefix?: string;
+  titleHighlight?: string;
+  subtitle?: string;
+  items?: readonly TestimonialItem[];
+  theme?: "light" | "dark";
 }
 
 const TESTIMONIALS: TestimonialItem[] = [
@@ -58,7 +68,16 @@ const TESTIMONIALS: TestimonialItem[] = [
   },
 ];
 
-export default function VideoTestimonials() {
+export default function VideoTestimonials({
+  id = "testimonios",
+  eyebrow = "Experiencias Compartidas",
+  titlePrefix = "Lo que viven",
+  titleHighlight = "quienes ya se iniciaron",
+  subtitle = "Historias de transformación en primera persona.",
+  items = TESTIMONIALS,
+  theme = "light",
+}: VideoTestimonialsProps = {}) {
+  const isDark = theme === "dark";
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [playingId, setPlayingId] = useState<string | null>(null);
   const [isMuted, setIsMuted] = useState<boolean>(false);
@@ -73,11 +92,11 @@ export default function VideoTestimonials() {
     });
   };
 
-  const handleTogglePlay = (id: string) => {
-    const currentVideo = videoRefs.current[id];
+  const handleTogglePlay = (itemId: string) => {
+    const currentVideo = videoRefs.current[itemId];
     if (!currentVideo) return;
 
-    if (playingId === id) {
+    if (playingId === itemId) {
       currentVideo.pause();
       setPlayingId(null);
     } else {
@@ -86,7 +105,7 @@ export default function VideoTestimonials() {
         videoRefs.current[playingId]?.pause();
       }
 
-      const item = TESTIMONIALS.find((t) => t.id === id);
+      const item = items.find((t) => t.id === itemId);
       // Saltar el fade-in negro inicial y arrancar cuando empieza a hablar
       if (item && item.startTime && currentVideo.currentTime < item.startTime) {
         currentVideo.currentTime = item.startTime;
@@ -96,13 +115,13 @@ export default function VideoTestimonials() {
       currentVideo.play().catch((err) => {
         console.warn("Autoplay bloqueado:", err);
       });
-      setPlayingId(id);
+      setPlayingId(itemId);
     }
   };
 
-  const handleToggleMute = (e: React.MouseEvent, id: string) => {
+  const handleToggleMute = (e: React.MouseEvent, itemId: string) => {
     e.stopPropagation();
-    const currentVideo = videoRefs.current[id];
+    const currentVideo = videoRefs.current[itemId];
     const newMuted = !isMuted;
     setIsMuted(newMuted);
     if (currentVideo) {
@@ -110,43 +129,61 @@ export default function VideoTestimonials() {
     }
   };
 
-  const handleResetVideo = (e: React.MouseEvent, id: string) => {
+  const handleResetVideo = (e: React.MouseEvent, itemId: string) => {
     e.stopPropagation();
-    const currentVideo = videoRefs.current[id];
-    const item = TESTIMONIALS.find((t) => t.id === id);
+    const currentVideo = videoRefs.current[itemId];
+    const item = items.find((t) => t.id === itemId);
     if (currentVideo) {
       currentVideo.currentTime = item?.startTime || 0;
       currentVideo.play().catch(() => {});
-      setPlayingId(id);
+      setPlayingId(itemId);
     }
   };
 
   return (
     <section
-      id="testimonios"
-      aria-labelledby="testimonios-heading"
-      className="relative w-full bg-surface-secondary/40 text-text-primary py-20 sm:py-24 lg:py-32 overflow-hidden border-t border-border-default/60"
+      id={id}
+      aria-labelledby={`${id}-heading`}
+      className={`relative w-full py-20 sm:py-24 lg:py-28 overflow-x-clip border-t ${
+        isDark
+          ? "bg-plum-950 text-gold-200 border-gold-400/20"
+          : "bg-surface-secondary/40 text-text-primary border-border-default/60"
+      }`}
     >
       <VideoTestimonialsKinematicWrapper>
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* =========================================================
               1. ENCABEZADO EDITORIAL CENTRADO
               ========================================================= */}
-          <div data-testimonial-header className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-            <span className="font-sans text-[11px] sm:text-xs uppercase tracking-[0.25em] text-gold-700 font-semibold mb-3 block">
-              · Experiencias Compartidas ·
-            </span>
+          <div data-testimonial-header className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
+            {eyebrow && (
+              <span
+                className={`type-label mb-3 block ${
+                  isDark ? "text-gold-300" : "text-gold-700"
+                }`}
+              >
+                {eyebrow}
+              </span>
+            )}
 
             <h2
-              id="testimonios-heading"
-              className="font-display text-3xl sm:text-4xl lg:text-5xl text-plum-950 font-normal leading-[1.15] mb-3"
+              id={`${id}-heading`}
+              className={`type-h2 not-italic mb-3 ${
+                isDark ? "text-white" : "text-plum-950"
+              }`}
             >
-              Lo que viven <span className="italic">quienes ya se iniciaron</span>
+              {titlePrefix} <span className="italic">{titleHighlight}</span>
             </h2>
 
-            <p className="font-body text-sm sm:text-base text-plum-600 font-light leading-relaxed max-w-2xl mx-auto">
-            Historias de transformación en primera persona.
-            </p>
+            {subtitle && (
+              <p
+                className={`type-lead max-w-[54ch] mx-auto ${
+                  isDark ? "text-plum-200" : "text-plum-600"
+                }`}
+              >
+                {subtitle}
+              </p>
+            )}
           </div>
 
           {/* =========================================================
@@ -178,24 +215,29 @@ export default function VideoTestimonials() {
             {/* Track de Tarjetas */}
             <div
               ref={scrollContainerRef}
-              className="flex items-stretch gap-5 sm:gap-6 overflow-x-auto scrollbar-none snap-x snap-mandatory py-4 px-2 sm:px-1 justify-start lg:justify-center"
+              className="flex items-stretch gap-5 sm:gap-6 overflow-x-auto overscroll-x-contain max-w-full scrollbar-none snap-x snap-mandatory py-4 px-2 sm:px-1 justify-start lg:justify-center"
             >
-              {TESTIMONIALS.map((item) => {
+              {items.map((item) => {
                 const isPlaying = playingId === item.id;
+                const resolvedVideoSrc = item.posterSrc
+                  ? item.videoSrc
+                  : `${item.videoSrc}#t=${item.startTime && item.startTime > 0 ? item.startTime : 0.5}`;
 
                 return (
                   <div
                     key={item.id}
                     data-testimonial-card
                     onClick={() => handleTogglePlay(item.id)}
-                    className="relative shrink-0 w-[260px] sm:w-[275px] aspect-[9/16] rounded-2xl sm:rounded-3xl overflow-hidden bg-plum-950 shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer snap-center group border border-border-default/60 hover:border-gold-500/70 select-none"
+                    className={`relative shrink-0 w-[260px] sm:w-[275px] aspect-[9/16] rounded-2xl sm:rounded-3xl overflow-hidden bg-plum-950 shadow-md hover:shadow-2xl transition-all duration-300 cursor-pointer snap-center group border hover:border-gold-500/80 select-none ${
+                      isDark ? "border-gold-400/30" : "border-border-default/60"
+                    }`}
                   >
-                  {/* Video Nativo con Adaptación Vertical y Poster Oficial */}
+                  {/* Video Nativo con Adaptación Vertical y Poster o Frame Inicial */}
                   <video
                     ref={(el) => {
                       videoRefs.current[item.id] = el;
                     }}
-                    src={item.videoSrc}
+                    src={resolvedVideoSrc}
                     poster={item.posterSrc}
                     preload="metadata"
                     playsInline
@@ -211,18 +253,24 @@ export default function VideoTestimonials() {
 
                   {/* Gradiente Inferior para Cita y Datos */}
                   <div
-                    className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-plum-950/95 via-plum-950/70 to-transparent px-4 sm:px-5 pt-20 pb-4 sm:pb-5 z-10 transition-opacity duration-300 ${
+                    className={`absolute inset-x-0 bottom-0 bg-gradient-to-t from-plum-950/95 via-plum-950/75 to-transparent px-4 sm:px-5 pt-20 pb-4 sm:pb-5 z-10 transition-opacity duration-300 ${
                       isPlaying ? "opacity-0 hover:opacity-100" : "opacity-100"
                     }`}
                   >
-                    <p className="font-display italic text-xs leading-snug line-clamp-4 text-white/95 mb-2.5 drop-shadow-xs">
-                      &ldquo;{item.quote}&rdquo;
-                    </p>
+                    {item.quote && (
+                      <p className="font-display italic text-sm leading-snug line-clamp-4 text-white/95 mb-2.5 drop-shadow-xs">
+                        &ldquo;
+                        <RichText
+                          text={item.quote}
+                          strongClassName="font-semibold text-gold-200"
+                        />
+                        &rdquo;
+                      </p>
+                    )}
                     <div className="flex items-center justify-between">
                       <span className="font-sans text-[10px] sm:text-[11px] uppercase tracking-wider text-gold-300 font-semibold drop-shadow-xs">
                         {item.name}
                       </span>
-                     
                     </div>
                   </div>
 

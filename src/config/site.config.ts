@@ -1,9 +1,9 @@
 /**
- * Site Configuration Manifest
- * Boilerplate v1.0 — Architecture Standard
+ * Global Site Configuration Manifest
+ * Brand / Domain Scope ONLY (Single Source of Truth)
  *
- * Centralized, type-safe configuration object containing brand identity,
- * SEO defaults, contact details, legal references, and global navigation menus.
+ * Per-page / per-funnel configuration (checkouts, campaign dates, page metadata,
+ * contextual WhatsApp messages) lives in `src/config/pages/*.config.ts`.
  */
 
 export interface NavMenuItem {
@@ -50,15 +50,12 @@ export interface SiteConfig {
     readonly phone: string;
     readonly phoneDisplay: string;
     readonly whatsapp: string;
-    readonly hotmart: string;
     readonly address: {
       readonly city: string;
       readonly province: string;
       readonly country: string;
     };
   };
-  readonly bookingUrl: string;
-  readonly hotmartUrl: string;
   readonly social: readonly SocialLink[];
   readonly legal: readonly LegalLink[];
   readonly credits: {
@@ -82,51 +79,50 @@ export interface SiteConfig {
 
 export const siteConfig: SiteConfig = {
   brand: {
-    name: "Iniciación Akáshica",
-    legalName: "Iniciación Akáshica",
-    tagline: "Iniciación y Lectura en Registros Akáshicos",
-    watermark: "INICIACIÓN AKÁSHICA",
-    description: "Espacio de formación, lectura e iniciación en Registros Akáshicos.",
+    name: "Akashic Records Community",
+    legalName: "Akashic Records Community",
+    tagline: "Acompañamiento, Formación e Iniciación en Registros Akáshicos",
+    watermark: "AKASHIC RECORDS COMMUNITY",
+    description:
+      "Una Escuela y una Comunidad para concetar con tu alama en familia.",
     logo: {
-      src: "",
-      alt: "Iniciación Akáshica",
+      src: "/logos/logo1.png",
+      alt: "Akashic Records Community",
       width: 150,
       height: 50,
     },
   },
   seo: {
-    defaultTitle: "Iniciación Akáshica — Registros Akáshicos",
-    titleTemplate: "%s | Iniciación Akáshica",
+    defaultTitle: "Akashic Records Community - Registros Akáshicos",
+    titleTemplate: "%s | Akashic Records Community",
     defaultDescription:
-      "Espacio de formación, lectura e iniciación en Registros Akáshicos.",
+      "Comunidad de acompañamiento personal, espiritual y formación en Registros Akáshicos junto a Tamara Ciriza.",
     siteUrl: (
       process.env.NEXT_PUBLIC_SITE_URL ||
-      "https://akashicrecordscommunity.vercel.app"
+      "https://web.akashicrecordscommunity.com"
     ).replace(/\/$/, ""),
-    ogImage: "/og/entre-dos-ciclos2.jpg",
+    ogImage: "/og/iniciacion.jpg",
     keywords: [
-      "Iniciación Akáshica",
-      "Registros Akáshicos",
-      "Lectura de Registros Akáshicos",
-      "Espiritualidad",
       "Akashic Records Community",
+      "Registros Akáshicos",
+      "Iniciación Akáshica",
+      "Alma Presente",
+      "Lectura de Registros Akáshicos",
+      "Tamara Ciriza",
     ],
     locale: "es_MX",
   },
   contact: {
-    email: "akashicrecordscommunity@gmail.com",
+    email: "hola@akashicrecordscommunity.com",
     phone: "+525559465126",
     phoneDisplay: "+52 55 5946 5126",
     whatsapp: "https://wa.me/525559465126",
-    hotmart: "https://pay.hotmart.com/K108578931R?bid=1795209625313",
     address: {
       city: "Tepoztlán",
-      province: "México",
+      province: "Morelos",
       country: "México",
     },
   },
-  bookingUrl: "https://pay.hotmart.com/K108578931R?bid=1795209625313",
-  hotmartUrl: "https://pay.hotmart.com/K108578931R?bid=1795209625313",
   social: [
     { label: "Instagram", href: "https://www.instagram.com/akashicrecordscommunity/" },
     { label: "Facebook", href: "https://www.facebook.com/akashicrecordscommunity" },
@@ -148,5 +144,15 @@ export const siteConfig: SiteConfig = {
     ga4PropertyId: process.env.GA4_PROPERTY_ID || "",
   },
 };
+
+/**
+ * Builds a contextual WhatsApp URL derived from the single global phone number
+ * in `siteConfig.contact.whatsapp`.
+ */
+export function buildWhatsAppUrl(message?: string): string {
+  if (!message) return siteConfig.contact.whatsapp;
+  const separator = siteConfig.contact.whatsapp.includes("?") ? "&" : "?";
+  return `${siteConfig.contact.whatsapp}${separator}text=${encodeURIComponent(message)}`;
+}
 
 export default siteConfig;

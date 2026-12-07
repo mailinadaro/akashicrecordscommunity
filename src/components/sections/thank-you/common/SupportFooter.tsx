@@ -15,7 +15,7 @@ export default function SupportFooter({
   title = "¿Tienes algún inconveniente con tu acceso o no encuentras tu correo?",
   subtitle = "Estamos aquí para acompañarte en cada momento. Si tienes cualquier inconveniente técnico o duda, escríbenos directamente y nuestro equipo te ayudará a resolverlo a la brevedad.",
   whatsappUrl,
-  email = "soporte@tamaraciriza.com",
+  email = siteConfig.contact.email,
   supportHours = "Lunes a Viernes de 9:00 a 18:00 h (México) · Respuesta promedio en menos de 2 horas",
   className = "",
 }: SupportFooterProps) {

@@ -1,6 +1,6 @@
 import React from "react";
 import { Sparkles, ArrowRight, ShieldCheck } from "lucide-react";
-import { siteConfig } from "@/config/site.config";
+import { almaPresenteConfig } from "@/config/pages/alma-presente.config";
 
 export interface RolloverCreditNoticeProps {
   creditAmount?: string;
@@ -14,7 +14,7 @@ export default function RolloverCreditNotice({
   creditAmount = "$150 USD",
   deadlineDate = "31 de enero de 2027",
   membershipPrice = "$324 USD / año",
-  upgradeUrl = siteConfig.hotmartUrl,
+  upgradeUrl = almaPresenteConfig.checkout.annualUrl,
   className = "",
 }: RolloverCreditNoticeProps) {
   return (

@@ -21,6 +21,7 @@ export interface FAQAccordionProps {
   subtitle?: string;
   cardTitle?: string;
   cardSubtitle?: string;
+  whatsappHref?: string;
   items?: FAQItem[];
   defaultOpenId?: string;
   className?: string;
@@ -145,7 +146,7 @@ const DEFAULT_FAQS: FAQItem[] = [
     category: "Continuidad, inscripción y condiciones",
     question: "¿Qué hago si tengo dudas técnicas o inconvenientes con mi compra?",
     answer:
-      "Si experimentas alguna dificultad con el proceso de pago o el acceso a la plataforma, puedes escribirnos a akashicrecordscommunity@gmail.com o a +52 55 5946 5126 y te orientaremos para resolverlo a la brevedad.",
+      `Si experimentas alguna dificultad con el proceso de pago o el acceso a la plataforma, puedes escribirnos a ${siteConfig.contact.email} o a ${siteConfig.contact.phoneDisplay} y te orientaremos para resolverlo a la brevedad.`,
   },
 ];
 
@@ -156,6 +157,7 @@ export default function FAQAccordion({
   subtitle = "Escríbenos directamente antes de tomar tu decisión. Te orientamos con gusto.",
   cardTitle = "¿Quieres saber si esta iniciación es para ti?",
   cardSubtitle = "Nuestro equipo te acompaña en tiempo real para resolver tus dudas y orientarte antes de tomar tu decisión.",
+  whatsappHref = siteConfig.contact.whatsapp,
   items = DEFAULT_FAQS,
   defaultOpenId = "faq-1",
   className,
@@ -183,7 +185,7 @@ export default function FAQAccordion({
         id={id}
         aria-labelledby={`${id}-heading`}
         className={cn(
-          "w-full bg-surface-page py-24 lg:py-32 border-t border-border-default overflow-hidden",
+          "w-full bg-surface-page py-20 sm:py-24 lg:py-28 border-t border-border-default overflow-x-clip",
           className
         )}
       >
@@ -192,18 +194,18 @@ export default function FAQAccordion({
           {/* Columna Izquierda: Encabezado + Tarjeta de Soporte */}
           <div className="lg:col-span-5 flex flex-col justify-start lg:sticky lg:top-28 lg:self-start">
             {eyebrow && (
-              <span className="text-[11px] font-sans uppercase tracking-[0.25em] text-gold-700 mb-4 block font-semibold">
+              <span className="type-label text-gold-700 mb-3 block">
                 {eyebrow}
               </span>
             )}
             <h2
               id={`${id}-heading`}
-              className="font-display italic text-3xl sm:text-4xl lg:text-5xl text-text-primary leading-[1.2] font-normal"
+              className="type-h2 text-text-primary"
             >
               {title}
             </h2>
             {subtitle && (
-              <p className="mt-4 font-body text-base text-text-secondary leading-relaxed font-light">
+              <p className="mt-4 type-lead text-text-secondary max-w-[46ch]">
                 {subtitle}
               </p>
             )}
@@ -222,7 +224,7 @@ export default function FAQAccordion({
               <div className="flex flex-col gap-3">
                 {/* Canal 1: WhatsApp */}
                 <a
-                  href={siteConfig.contact.whatsapp}
+                  href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group flex items-center justify-between p-3.5 sm:p-4 rounded-xl bg-surface-page border border-border-default hover:border-gold-500/70 hover:shadow-xs transition-all duration-200"
@@ -281,8 +283,8 @@ export default function FAQAccordion({
               </div>
 
               <div className="pt-2 border-t border-border-default/50 text-center">
-                <span className="text-[11px] font-body text-text-secondary/80 font-light">
-                  Escríbenos y te responderemos  en pocas horas.
+                <span className="text-xs font-body text-text-secondary/80 font-light">
+                  Escríbenos y te responderemos en pocas horas.
                 </span>
               </div>
             </div>
@@ -318,14 +320,14 @@ export default function FAQAccordion({
                           className="group rounded-xl border border-border-default bg-surface-secondary/40 hover:bg-surface-secondary/70 data-open:bg-surface-secondary/85 data-open:border-gold-500/40 transition-colors duration-200 overflow-hidden"
                         >
                           <Accordion.Header className="w-full m-0 p-0">
-                            <Accordion.Trigger className="w-full flex items-center justify-between px-4 sm:px-5 py-3 sm:py-3.5 text-left cursor-pointer select-none gap-3 sm:gap-4">
-                              <span className="font-body font-semibold text-xs sm:text-[13px] text-text-primary leading-snug">
+                            <Accordion.Trigger className="w-full flex items-center justify-between px-4 sm:px-5 py-4 text-left cursor-pointer select-none gap-3 sm:gap-4 min-h-[52px]">
+                              <span className="font-body font-semibold text-sm sm:text-[15px] text-text-primary leading-snug">
                                 {item.question}
                               </span>
 
-                              <span className="flex items-center justify-center shrink-0 w-5 h-5 text-gold-600 transition-transform duration-300 group-data-open:rotate-45">
+                              <span className="flex items-center justify-center shrink-0 w-6 h-6 text-gold-600 transition-transform duration-300 group-data-open:rotate-45">
                                 <svg
-                                  className="w-3.5 h-3.5"
+                                  className="w-4 h-4"
                                   viewBox="0 0 16 16"
                                   fill="none"
                                   xmlns="http://www.w3.org/2000/svg"
@@ -340,7 +342,7 @@ export default function FAQAccordion({
 
                           <Accordion.Panel className="grid grid-rows-[0fr] data-open:grid-rows-[1fr] transition-[grid-template-rows] duration-300 ease-out">
                             <div className="overflow-hidden opacity-0 group-data-open:opacity-100 transition-opacity duration-300">
-                              <div className="px-4 sm:px-5 pb-4 pt-1 text-xs text-text-secondary leading-relaxed font-body font-light">
+                              <div className="px-4 sm:px-5 pb-5 pt-1 type-body text-text-secondary max-w-[58ch]">
                                 {item.answer}
                               </div>
                             </div>

@@ -18,7 +18,7 @@ const cormorantGaramond = Cormorant_Garamond({
 const montserrat = Montserrat({
   subsets: ["latin"],
   variable: "--font-body",
-  weight: ["300", "400", "500", "600"],
+  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -66,7 +66,7 @@ export default function RootLayout({
   const gtmId = process.env.NEXT_PUBLIC_GTM_ID;
 
   return (
-    <html lang="es" className={`${cormorantGaramond.variable} ${montserrat.variable}`} data-scroll-behavior="smooth">
+    <html lang="es" className={`${cormorantGaramond.variable} ${montserrat.variable} overflow-x-clip`} data-scroll-behavior="smooth">
       {gtmId ? <GoogleTagManager gtmId={gtmId} /> : null}
       <body className="antialiased overflow-x-clip">
         <SmoothScrollProvider>

@@ -62,6 +62,7 @@
   --color-surface-page: #ffffff;
   --color-surface-secondary: #faf9f7;
   --color-surface-tertiary: #f3f0ea;
+  --color-surface-lavender: #f4f1f8;
 
   /* Text */
   --color-text-primary: var(--color-plum-950);
