@@ -10,10 +10,10 @@ export const metadata: Metadata = buildPageMetadata({
     "Tu lugar está confirmado para la Iniciación en vivo. Sigue los 3 pasos esenciales para activar tu acceso a Circle y agendar los encuentros.",
   path: "/thank-you/iniciacion",
   image: {
-    url: "/og/iniciacion.jpg",
-    width: 1200,
-    height: 630,
-    alt: "Iniciación Akáshica — Akashic Records Community",
+    url: "/og/iniciacion-akashica.jpg",
+    width: 1280,
+    height: 720,
+    alt: "Iniciación Akáshica - Akashic Records Community",
   },
   noIndex: true,
 });

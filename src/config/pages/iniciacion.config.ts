@@ -25,9 +25,9 @@ export const iniciacionConfig: IniciacionPageConfig = {
       "Formación guiada en vivo de tres semanas para aprender a abrir, leer y cerrar tus propios Registros Akáshicos con método, discernimiento y autonomía. Próxima edición: enero 2027.",
     path: "/iniciacion",
     image: {
-      url: "/og/iniciacion.jpg",
-      width: 1200,
-      height: 630,
+      url: "/og/iniciacion-akashica.jpg",
+      width: 1280,
+      height: 720,
       alt: "Iniciación Akáshica: El Camino de Regreso a tu Alma - Akashic Records Community",
     },
   },

@@ -42,7 +42,7 @@ export const almaPresenteConfig: AlmaPresentePageConfig = {
       "Alma Presente: Comunidad de Acompañamiento Personal y Espiritual | Akashic Records Community",
     absoluteTitle: true,
     description:
-      "Membresía mensual de acompañamiento personal y espiritual que integra Registros Akáshicos, astrología, meditación y herramientas terapéuticas. Inicio oficial: 4 de enero de 2027.",
+      "Membresía de acompañamiento personal y espiritual que integra Registros Akáshicos, astrología, meditación y herramientas terapéuticas. Inicio oficial: 4 de enero de 2027.",
     path: "/alma-presente",
     image: {
       url: "/og/almaPresente.jpg",

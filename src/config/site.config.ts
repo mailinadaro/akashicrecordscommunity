@@ -101,7 +101,7 @@ export const siteConfig: SiteConfig = {
       process.env.NEXT_PUBLIC_SITE_URL ||
       "https://web.akashicrecordscommunity.com"
     ).replace(/\/$/, ""),
-    ogImage: "/og/iniciacion.jpg",
+    ogImage: "/og/iniciacion-akashica.jpg",
     keywords: [
       "Akashic Records Community",
       "Registros Akáshicos",

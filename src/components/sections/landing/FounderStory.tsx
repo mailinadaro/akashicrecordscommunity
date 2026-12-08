@@ -1,6 +1,5 @@
 import React from "react";
 import SplitContentSection from "@/components/sections/globales/SplitContentSection";
-import RichText from "@/components/ui/atoms/RichText";
 
 export interface FounderStoryProps {
   id?: string;
@@ -14,42 +13,52 @@ export interface FounderStoryProps {
 export default function FounderStory({
   id = "tamara",
   eyebrow = "Conoce a Tamara",
-  heading = "Una guía cercana en tu camino de regreso al alma.",
+  heading = "El camino que hoy comparto, también comenzó con una búsqueda",
   description,
   image = "/tamara/tamara3.JPG",
   className = "",
 }: FounderStoryProps) {
   const defaultDescription = (
     <div className="space-y-4 text-plum-600 type-body max-w-[56ch]">
-      <p>
-        <RichText
-          text="Los Registros Akáshicos **no son un conocimiento reservado para unos pocos**. Son la memoria viva de tu propia alma, un campo al que todos podemos acceder cuando aprendemos a aquietar la mente y sintonizar con el corazón."
-          strongClassName="font-semibold text-plum-950"
-        />
+      <p className="font-semibold text-plum-950 type-lead">
+        Soy Tamara, y quiero acompañarte en este camino de regreso a tu alma.
       </p>
+
       <p>
-        <RichText
-          text="A lo largo de los años he acompañado a cientos de personas a **trascender la duda y el miedo al error**, ofreciendo un método estructurado, amoroso y libre de dogmas para canalizar con **autonomía y discernimiento**."
-          strongClassName="font-semibold text-plum-950"
-        />
+        Mi encuentro con los Registros Akáshicos transformó la manera en que me
+        relaciono con mi mundo interior y con mi propio camino espiritual.
       </p>
-      <a
-        href="https://youtu.be/knu33taErhQ?si=LXvFijxRVMe-SFpa&t=27"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Ver video del testimonio de una participante"
-        className="block my-4"
-      >
-        <blockquote className="border-l-2 border-gold-500 pl-4 italic text-plum-950 font-display text-lg sm:text-xl leading-snug transition-colors duration-300 hover:text-gold-700">
-          &ldquo;Me ha gustado mucho la forma en que Tamara lleva el curso: suave, natural, orgánica, profunda y entendible para todos.&rdquo;
-        </blockquote>
-      </a>
+
       <p>
-        <RichText
-          text="Mi compromiso en esta iniciación es brindarte **herramientas claras, cuidado energético y contención comunitaria** para que esta conexión se vuelva una práctica diaria viva."
-          strongClassName="font-semibold text-plum-950"
-        />
+        A lo largo de mi recorrido, descubrí en esta herramienta una forma
+        profunda de explorar preguntas, reconocer mensajes y conectar con una
+        sabiduría que nos invita a mirar nuestra vida desde otra perspectiva.
       </p>
+
+      <p>
+        Hoy comparto este conocimiento para acompañar a otras personas que
+        sienten el llamado a explorar sus propios Registros.
+      </p>
+
+      <p>
+        Creo que aprender este camino requiere algo más que conocer una
+        oración: necesita tiempo, práctica, orientación y un espacio en el que
+        puedas experimentar sin exigencias ni expectativas.
+      </p>
+
+      <p>
+        Por eso creé esta iniciación: para ofrecerte un método claro,
+        acompañarte en tus primeros pasos y ayudarte a construir una experiencia
+        propia.
+      </p>
+
+      <blockquote className="my-5 border-l-2 border-gold-500 pl-4 font-display italic text-lg sm:text-xl text-plum-950 font-medium leading-snug">
+        No vengo a decirte qué debes encontrar en tus Registros. Estoy aquí para
+        enseñarte el camino y acompañarte mientras descubres tu propia
+        experiencia.
+      </blockquote>
+
+    
     </div>
   );
 
