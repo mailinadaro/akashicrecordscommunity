@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import { Sparkles } from "lucide-react";
 
 export interface MobilePricingPlanSwitcherProps {
+  readonly idPrefix?: string;
+  readonly desktopLayout?: "asymmetric" | "equal";
   readonly annualLabel: string;
   readonly annualPrice: string;
   readonly annualTag?: string;
@@ -14,6 +16,8 @@ export interface MobilePricingPlanSwitcherProps {
 }
 
 export default function MobilePricingPlanSwitcher({
+  idPrefix = "plan",
+  desktopLayout = "asymmetric",
   annualLabel,
   annualPrice,
   annualTag,
@@ -24,21 +28,34 @@ export default function MobilePricingPlanSwitcher({
 }: MobilePricingPlanSwitcherProps) {
   const [selectedPlan, setSelectedPlan] = useState<"annual" | "quarterly">("annual");
 
+  const gridClass =
+    desktopLayout === "equal"
+      ? "grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch"
+      : "grid grid-cols-1 lg:grid-cols-12 gap-8 items-start";
+
+  const quarterlyColClass =
+    desktopLayout === "equal"
+      ? "flex-col"
+      : "lg:col-span-5 lg:sticky lg:top-24";
+
+  const annualColClass =
+    desktopLayout === "equal" ? "flex-col" : "lg:col-span-7";
+
   return (
     <div data-investment-switcher className="w-full">
       {/* Selector segmentado exclusivo mobile/tablet (< 1024px) */}
       <div className="lg:hidden mb-6">
         <div
           role="tablist"
-          aria-label="Seleccionar modalidad de membresía"
+          aria-label="Seleccionar modalidad de inscripción"
           className="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-surface-page border border-border-default shadow-xs"
         >
           <button
             type="button"
             role="tab"
-            id="plan-tab-annual"
+            id={`${idPrefix}-tab-annual`}
             aria-selected={selectedPlan === "annual"}
-            aria-controls="plan-panel-annual"
+            aria-controls={`${idPrefix}-panel-annual`}
             onClick={() => setSelectedPlan("annual")}
             className={`min-h-[56px] px-3 py-2.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-center transition-all duration-200 cursor-pointer ${
               selectedPlan === "annual"
@@ -68,9 +85,9 @@ export default function MobilePricingPlanSwitcher({
           <button
             type="button"
             role="tab"
-            id="plan-tab-quarterly"
+            id={`${idPrefix}-tab-quarterly`}
             aria-selected={selectedPlan === "quarterly"}
-            aria-controls="plan-panel-quarterly"
+            aria-controls={`${idPrefix}-panel-quarterly`}
             onClick={() => setSelectedPlan("quarterly")}
             className={`min-h-[56px] px-3 py-2.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-center transition-all duration-200 cursor-pointer ${
               selectedPlan === "quarterly"
@@ -92,25 +109,37 @@ export default function MobilePricingPlanSwitcher({
         </div>
       </div>
 
-      {/* Grid asimétrico 5/7 en desktop; en mobile muestra el plan seleccionado */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      {/* Grid en desktop; en mobile muestra el plan seleccionado */}
+      <div className={gridClass}>
         <div
-          id="plan-panel-quarterly"
+          id={`${idPrefix}-panel-quarterly`}
           role="tabpanel"
-          aria-labelledby="plan-tab-quarterly"
-          className={`lg:col-span-5 lg:sticky lg:top-24 ${
-            selectedPlan === "quarterly" ? "block" : "hidden lg:block"
+          aria-labelledby={`${idPrefix}-tab-quarterly`}
+          className={`${quarterlyColClass} ${
+            selectedPlan === "quarterly"
+              ? desktopLayout === "equal"
+                ? "flex"
+                : "block"
+              : desktopLayout === "equal"
+                ? "hidden lg:flex"
+                : "hidden lg:block"
           }`}
         >
           {quarterlyCard}
         </div>
 
         <div
-          id="plan-panel-annual"
+          id={`${idPrefix}-panel-annual`}
           role="tabpanel"
-          aria-labelledby="plan-tab-annual"
-          className={`lg:col-span-7 ${
-            selectedPlan === "annual" ? "block" : "hidden lg:block"
+          aria-labelledby={`${idPrefix}-tab-annual`}
+          className={`${annualColClass} ${
+            selectedPlan === "annual"
+              ? desktopLayout === "equal"
+                ? "flex"
+                : "block"
+              : desktopLayout === "equal"
+                ? "hidden lg:flex"
+                : "hidden lg:block"
           }`}
         >
           {annualCard}

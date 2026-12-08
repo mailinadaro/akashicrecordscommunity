@@ -1,70 +1,19 @@
 import React from "react";
-import Link from "next/link";
-import { ArrowRight, Sparkles, Check } from "lucide-react";
-import { Button } from "@/components/ui/atoms/button";
+import Image from "next/image";
+import { Check, Minus, Sparkles } from "lucide-react";
 import RichText from "@/components/ui/atoms/RichText";
 import { TransformationKinematicWrapper } from "@/components/animations/TransformationKinematicWrapper";
 
 /* =========================================================================
-   DATOS DECLARATIVOS (ESPAÑOL NEUTRO PARA MÉXICO · APRENDIZAJES CONCRETOS)
-   ========================================================================= */
-
-interface LearningMilestone {
-  roman: string;
-  action: string;
-  title: string;
-  description: string;
-}
-
-const LEARNING_MILESTONES: LearningMilestone[] = [
-  {
-    roman: "I",
-    action: "Comprender",
-    title: "Qué son los Registros Akáshicos",
-    description: "Sus **fundamentos y propósito** dentro de tu camino personal.",
-  },
-  {
-    roman: "II",
-    action: "Prepararte",
-    title: "Abrir y cerrar tus Registros",
-    description: "**Método estructurado**, espacio sagrado y oración de apertura y cierre.",
-  },
-  {
-    roman: "III",
-    action: "Conectar",
-    title: "Vínculo con tus Maestros y Guías",
-    description: "Conexión cercana y consciente con **tu equipo espiritual y tu alma**.",
-  },
-  {
-    roman: "IV",
-    action: "Reconocer",
-    title: "Cómo recibes información",
-    description: "Identificar tus **canales de percepción** y disolver dudas mentales.",
-  },
-  {
-    roman: "V",
-    action: "Preguntar",
-    title: "Formular preguntas claras",
-    description: "Orientar tus lecturas hacia **decisiones y situaciones cotidianas**.",
-  },
-  {
-    roman: "VI",
-    action: "Leer",
-    title: "Realizar tus propias lecturas",
-    description: "Practicar e integrar el método con **autonomía y confianza**.",
-  },
-];
-
-/* =========================================================================
-   COMPONENTE PRINCIPAL (RSC: SERVER COMPONENT PURO CON WRAPPER CINEMÁTICO)
+   SECCIÓN 3A — DÍPTICO FOTOGRÁFICO ANTES / DESPUÉS (100% SERVER COMPONENT)
    ========================================================================= */
 
 export default function TransformationSection({
   id = "transformacion",
   className = "",
 }: {
-  id?: string;
-  className?: string;
+  readonly id?: string;
+  readonly className?: string;
 }) {
   return (
     <TransformationKinematicWrapper>
@@ -74,191 +23,120 @@ export default function TransformationSection({
         aria-labelledby="transformation-heading"
         className={`relative w-full bg-surface-page py-20 sm:py-24 lg:py-28 overflow-x-clip border-b border-border-default ${className}`}
       >
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-12">
+        <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-12">
+          {/* 1. ENCABEZADO EDITORIAL CENTRADO Y BREVE */}
           <div
-            data-transformation-layout
-            className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start"
+            data-diptych-header
+            className="max-w-3xl mx-auto text-center mb-10 sm:mb-12 lg:mb-14"
           >
-            {/* COLUMNA IZQUIERDA: STICKY SIDEBAR EDITORIAL (5 Columnas en Desktop) */}
-            <aside
-              data-transformation-sticky
-              className="lg:col-span-5 lg:sticky lg:top-24 flex flex-col justify-between z-20"
+            <h2
+              id="transformation-heading"
+              className="type-h2 text-plum-950 mb-4"
             >
-              <div>
-                <h2
-                  id="transformation-heading"
-                  className="type-h2 text-plum-950 mb-4"
-                >
-                  De la curiosidad a la experiencia: aprende a abrir tus propios Registros
-                </h2>
+              De la curiosidad a tu propia práctica
+            </h2>
 
-                <p className="type-lead text-plum-950/85 font-normal mb-4 max-w-[46ch]">
-                  <RichText
-                    text="**No necesitas un don especial ni saber canalizar.** Necesitas un método claro, guía y espacio para practicar."
-                    strongClassName="font-semibold text-plum-950"
-                  />
-                </p>
+            <p className="type-lead text-plum-600 max-w-[52ch] mx-auto">
+              <RichText
+                text="**No necesitas un don especial ni saber canalizar:** necesitas un método claro, guía y espacio para practicar."
+                strongClassName="font-semibold text-plum-950"
+              />
+            </p>
+          </div>
 
-                <p className="type-body text-plum-600 mb-7 max-w-[46ch]">
-                  Recorrerás un proceso progresivo para reconocer tus formas de percepción y ganar confianza en lo que recibes.
-                </p>
-              </div>
-
-              {/* Sello de acompañamiento */}
-              <div className="pt-5 border-t border-border-default">
-                <span className="type-label text-gold-700 block mb-2">
-                  Autonomía espiritual
-                </span>
-                <p className="type-body text-plum-600 max-w-[44ch]">
-                  <RichText
-                    text="Aprenderás a abrir y cerrar tus propios Registros para **consultar tu alma con total soberanía**."
-                    strongClassName="font-semibold text-plum-950"
-                  />
-                </p>
-              </div>
-            </aside>
-
-            {/* COLUMNA DERECHA: RIEL DE TRANSFORMACIÓN (7 Columnas en Desktop) */}
-            <div className="lg:col-span-7 flex flex-col gap-10 lg:gap-12 z-10">
-              {/* BLOQUE A: DÍPTICO ALQUÍMICO (Antes vs Después) */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                {/* LÁMINA 1: ANTES */}
+          {/* 2. DÍPTICO FOTOGRÁFICO 50/50 (Antes vs Después) */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+            {/* LÁMINA 1: ANTES */}
+            <article
+              data-diptych-before
+              className="rounded-3xl bg-surface-secondary border border-border-default overflow-hidden flex flex-col"
+            >
+              <div className="relative w-full h-48 sm:h-56 overflow-hidden bg-surface-tertiary">
+                <Image
+                  src="/comunidad/IMG_8419.jpg"
+                  alt="Manos explorando notas y papeles en un momento de búsqueda e introspección"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 48vw"
+                  className="object-cover object-center grayscale-[60%] contrast-[0.96] brightness-[0.95]"
+                />
                 <div
-                  data-diptych-before
-                  className="relative bg-surface-secondary border border-border-default p-6 sm:p-7 rounded-3xl flex flex-col justify-between gap-4"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-3 pb-2.5 border-b border-border-default">
-                      <span className="type-label text-plum-600">Antes</span>
-                      <span className="font-sans text-xs text-plum-600/80 font-medium">
-                        Punto de partida
-                      </span>
-                    </div>
-
-                    <h3 className="type-h3 text-plum-950/85 mb-3">
-                      Curiosidad e incertidumbre
-                    </h3>
-
-                    <blockquote className="p-3.5 rounded-2xl bg-surface-tertiary/75 border-l-2 border-plum-600/50 type-body italic text-plum-950/80 mb-3">
-                      «Quiero aprender, pero no sé cómo acceder ni reconocer lo que percibo.»
-                    </blockquote>
-
-                    <p className="type-body text-plum-600">
-                      Dependes de lecturas externas y aparecen dudas al intentar sintonizar por tu cuenta.
-                    </p>
-                  </div>
-                </div>
-
-                {/* LÁMINA 2: DESPUÉS */}
-                <div
-                  data-diptych-after
-                  className="relative bg-surface-page border-2 border-gold-400/70 p-6 sm:p-7 rounded-3xl shadow-lg shadow-plum-950/[0.06] flex flex-col justify-between gap-4"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-3 pb-2.5 border-b border-border-default">
-                      <span className="type-label text-gold-700 inline-flex items-center gap-1.5">
-                        <Sparkles className="w-3.5 h-3.5 text-gold-500" aria-hidden="true" />
-                        Después
-                      </span>
-                      <span className="font-sans text-xs text-gold-700 font-semibold">
-                        Resultado central
-                      </span>
-                    </div>
-
-                    <h3 className="type-h3 text-plum-950 mb-3">
-                      Autonomía y conexión propia
-                    </h3>
-
-                    <blockquote className="p-3.5 rounded-2xl bg-gold-500/10 border-l-2 border-gold-500 type-body italic text-plum-950 mb-3">
-                      «Conozco el método, abro mis Registros y realizo mis propias lecturas.»
-                    </blockquote>
-
-                    <p className="type-body text-plum-600 mb-3">
-                      <RichText
-                        text="Cuentas con **protocolos, oraciones sagradas y práctica real** para conectar cuando lo necesites."
-                        strongClassName="font-semibold text-plum-950"
-                      />
-                    </p>
-                  </div>
-
-                  <div className="flex items-center gap-2 text-xs font-sans text-gold-700 font-semibold pt-3 border-t border-border-default">
-                    <Check className="w-4 h-4 text-gold-500 shrink-0" aria-hidden="true" />
-                    <span>Método, claridad y soberanía personal</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* BLOQUE B: LOS 6 HITOS DE APRENDIZAJE */}
-              <div>
-                <div className="mb-5">
-                  <span className="type-label text-gold-700 block mb-1.5">
-                    Al finalizar las tres semanas
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-plum-950/75 via-plum-950/20 to-transparent"
+                />
+                <div className="absolute bottom-3.5 left-5 sm:left-7 right-5 flex items-center">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-surface-page/90 text-plum-950 border border-border-default backdrop-blur-xs px-3.5 py-1 text-[11px] font-sans uppercase tracking-[0.16em] font-semibold">
+                    <Minus className="w-3 h-3 stroke-[2.5]" aria-hidden="true" />
+                    <span>Antes</span>
                   </span>
-                  <h3 className="type-h3 text-plum-950">
-                    Habrás incorporado seis capacidades concretas
+                </div>
+              </div>
+
+              <div className="p-6 sm:p-8 flex flex-col justify-between gap-4 flex-1">
+                <div>
+                  <h3 className="type-h3 text-plum-950/85 mb-3">
+                    Curiosidad e incertidumbre
                   </h3>
+
+                  <blockquote className="p-4 rounded-2xl bg-surface-tertiary/80 border-l-2 border-plum-600/50 type-body italic text-plum-950/85 mb-4">
+                    «Quiero aprender, pero no sé cómo acceder ni reconocer lo que percibo.»
+                  </blockquote>
+
+                  <p className="type-body text-plum-600 max-w-[48ch]">
+                    Ya conoces el valor de una lectura akáshica y ahora quieres abrir tus propios Registros, explorar tu conexión y desarrollar tu práctica.
+                  </p>
                 </div>
+              </div>
+            </article>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {LEARNING_MILESTONES.map((milestone) => (
-                    <article
-                      key={milestone.roman}
-                      data-milestone-card
-                      className="relative bg-surface-secondary border border-border-default p-5 sm:p-6 rounded-3xl flex flex-col justify-between"
-                    >
-                      <div>
-                        <div className="flex items-baseline justify-between mb-2.5 pb-2 border-b border-border-default/70">
-                          <span
-                            data-milestone-numeral
-                            className="font-display italic text-2xl text-gold-700 font-normal"
-                          >
-                            {milestone.roman}.
-                          </span>
-                          <span className="type-label text-gold-700">
-                            {milestone.action}
-                          </span>
-                        </div>
-
-                        <h4 className="font-display italic text-lg sm:text-xl text-plum-950 font-medium leading-snug mb-1.5">
-                          {milestone.title}
-                        </h4>
-
-                        <p className="type-body text-plum-600">
-                          <RichText
-                            text={milestone.description}
-                            strongClassName="font-semibold text-plum-950"
-                          />
-                        </p>
-                      </div>
-                    </article>
-                  ))}
+            {/* LÁMINA 2: DESPUÉS */}
+            <article
+              data-diptych-after
+              className="rounded-3xl bg-surface-page border-2 border-gold-400/70 overflow-hidden shadow-lg shadow-plum-950/[0.06] flex flex-col"
+            >
+              <div className="relative w-full h-48 sm:h-56 overflow-hidden bg-surface-tertiary">
+                <Image
+                  src="/comunidad/IMG_8417.jpg"
+                  alt="Mujer escribiendo serenamente en su cuaderno personal en un espacio luminoso"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 48vw"
+                  className="object-cover object-[50%_22%]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-plum-950/75 via-plum-950/20 to-transparent"
+                />
+                <div className="absolute bottom-3.5 left-5 sm:left-7 right-5 flex items-center">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-500 text-plum-950 px-3.5 py-1 text-[11px] font-sans uppercase tracking-[0.16em] font-bold shadow-xs">
+                    <Sparkles className="w-3 h-3 stroke-[2.5]" aria-hidden="true" />
+                    <span>Después</span>
+                  </span>
                 </div>
               </div>
 
-              {/* CIERRE EDITORIAL CON ACCIÓN */}
-              <div
-                data-transformation-seal
-                className="rounded-3xl border border-gold-400/35 bg-surface-tertiary/70 py-7 px-6 sm:px-8 text-center"
-              >
-                <p className="type-h3 text-plum-950 mb-2">
-                  Descubre el camino paso a paso en los tres capítulos
-                </p>
-                <p className="type-body text-plum-600 max-w-[48ch] mx-auto mb-5">
-                  Avanzarás progresivamente, incorporando herramientas y llevándolas a tu propia experiencia.
-                </p>
+              <div className="p-6 sm:p-8 flex flex-col justify-between gap-5 flex-1">
+                <div>
+                  <h3 className="type-h3 text-plum-950 mb-3">
+                    Autonomía y conexión propia
+                  </h3>
 
-                <Link href="#itinerarios" className="inline-block">
-                  <Button
-                    variant="primary"
-                    size="default"
-                    className="rounded-full bg-plum-950 hover:bg-plum-950/90 text-white px-7 py-3 shadow-md shadow-plum-950/20 font-semibold uppercase tracking-[0.14em] flex items-center gap-2 group transition-all text-xs"
-                  >
-                    <span>Explorar capítulos</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                  </Button>
-                </Link>
+                  <blockquote className="p-4 rounded-2xl bg-gold-500/10 border-l-2 border-gold-500 type-body italic text-plum-950 mb-4">
+                    «Conozco el método, puedo abrir mis Registros y realizar mis primeras lecturas personales.»
+                  </blockquote>
+
+                  <p className="type-body text-plum-600 max-w-[48ch]">
+                    <RichText
+                      text="Cuentas con **un método claro, oraciones sagradas y herramientas de práctica** para comenzar a explorar tus propios Registros con confianza y autonomía."
+                      strongClassName="font-semibold text-plum-950"
+                    />
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2 text-xs font-sans text-gold-700 font-semibold pt-4 border-t border-border-default">
+                  <Check className="w-4 h-4 text-gold-500 shrink-0" aria-hidden="true" />
+                  <span>Método, claridad y confianza en tu propia experiencia.</span>
+                </div>
               </div>
-            </div>
+            </article>
           </div>
         </div>
       </section>

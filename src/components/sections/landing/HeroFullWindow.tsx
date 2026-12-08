@@ -37,7 +37,7 @@ export default function HeroFullWindow({
   subtitlePrimary = "Aprende a abrir y leer tus propios Registros Akáshicos en una experiencia guiada de 3 semanas.",
   subtitleSecondary = "Un recorrido de aprendizaje, conexión y práctica para descubrir cómo acceder a tus Registros, conectar con tus Maestros y Guías espirituales y animarte a realizar tus primeras lecturas personales.",
   subtitleTertiary,
-  datesBadge = "16, 23 y 30 de enero de 2027 · 10:00 a 13:30 h (horario de México)",
+  datesBadge = "SÁBADOS 16, 23 y 30 de enero de 2027",
   ctaLabel = "QUIERO INICIAR MI CAMINO",
   ctaHref = iniciacionConfig.checkout.standaloneUrl,
   ctaFootnote,

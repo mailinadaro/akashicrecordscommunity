@@ -4,14 +4,15 @@ import { iniciacionConfig } from "@/config/pages/iniciacion.config";
 import HeroFullWindow from "@/components/sections/landing/HeroFullWindow";
 import IdentificationIllustratedSection from "@/components/sections/landing/IdentificationIllustratedSection";
 import TransformationSection from "@/components/sections/landing/TransformationSection";
-import TimelineItinerary from "@/components/sections/landing/TimelineItinerary";
-import FounderStory from "@/components/sections/landing/FounderStory";
+import LearningOutcomesSection from "@/components/sections/landing/LearningOutcomesSection";
 import ItinerariesListing from "@/components/sections/landing/ItinerariesListing";
 import TwentyOneDaysPracticeSection from "@/components/sections/landing/TwentyOneDaysPracticeSection";
+import InitiationDeliverablesSection from "@/components/sections/landing/InitiationDeliverablesSection";
+import FounderStory from "@/components/sections/landing/FounderStory";
+import VideoTestimonials from "@/components/sections/landing/VideoTestimonials";
 import InvestmentSection from "@/components/sections/landing/InvestmentSection";
 import FAQAccordion from "@/components/sections/landing/FAQAccordion";
 import FinalCTA from "@/components/sections/landing/FinalCTA";
-import VideoTestimonials from "@/components/sections/landing/VideoTestimonials";
 
 export const metadata: Metadata = buildPageMetadata(iniciacionConfig.metadata);
 
@@ -20,6 +21,10 @@ export default function IniciacionPage() {
     <div className="w-full flex flex-col items-center justify-start">
       {/* 1. Hero Definitivo (Video Full Window) */}
       <HeroFullWindow
+        titleLogoSrc="/logos/IniciacionLogo-trimmed.png"
+        titleLogoAlt="Iniciación Akáshica"
+        titleLogoWidth={541}
+        titleLogoHeight={230}
         subtitlePrimary="Aprende a **abrir, leer y cerrar tus propios Registros Akáshicos** en una experiencia guiada en vivo de **3 semanas** con método y práctica real."
         subtitleSecondary=""
       />
@@ -27,17 +32,18 @@ export default function IniciacionPage() {
       {/* 2. Sección de Identificación Ilustrada: ¿Es para ti? */}
       <IdentificationIllustratedSection />
 
-      {/* 3. Sección de Transformación Concreta: De la curiosidad a la experiencia */}
+      {/* 3A. Sección de Transformación: Antes y Después (Díptico Fotográfico) */}
       <TransformationSection />
 
-      {/* 4. Sección de La Propuesta: Un proceso de tres semanas (Timeline Cinemático) */}
-      <TimelineItinerary />
+      {/* 3B. Las 6 Capacidades al finalizar la Iniciación */}
+      <LearningOutcomesSection />
 
-      {/* 5. Itineraries Listing (Capítulos I, II y III paso a paso) */}
+      {/* 4. Programa Paso a Paso en Fondo Plum (Capítulos I, II y III) */}
       <ItinerariesListing />
 
-      {/* 6. Los 21 Días de Práctica: Bitácora de Integración */}
-      <TwentyOneDaysPracticeSection />
+
+      {/* 6. Todo lo que Incluye: 8 Entregables (Escenario Sticky 2 Columnas) */}
+      <InitiationDeliverablesSection />
 
       {/* 7. Tamara — Founder Story */}
       <FounderStory />
@@ -53,7 +59,6 @@ export default function IniciacionPage() {
 
       {/* 11. Final CTA */}
       <FinalCTA secondaryButtonHref={iniciacionConfig.whatsappUrl} />
-
     </div>
   );
 }

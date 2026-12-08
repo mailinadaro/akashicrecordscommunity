@@ -17,6 +17,8 @@ interface ScrollytellingCanvasWrapperProps {
   frames?: string[];
   scrollHeight?: string;
   theme?: "dark" | "light";
+  desktopOnly?: boolean;
+  showLoadBadge?: boolean;
 }
 
 export function ScrollytellingCanvasWrapper({
@@ -26,14 +28,24 @@ export function ScrollytellingCanvasWrapper({
   frames = defaultFrames,
   scrollHeight = "h-[350vh]",
   theme = "dark",
+  desktopOnly = false,
+  showLoadBadge = false,
 }: ScrollytellingCanvasWrapperProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imagesRef = useRef<(HTMLImageElement | null)[]>([]);
   const [loadProgress, setLoadProgress] = useState(0);
 
-  // Precarga progresiva de los fotogramas
+  // Precarga progresiva de los fotogramas (omite en mobile si desktopOnly=true)
   useEffect(() => {
+    if (
+      desktopOnly &&
+      typeof window !== "undefined" &&
+      !window.matchMedia("(min-width: 768px)").matches
+    ) {
+      return;
+    }
+
     let isMounted = true;
     const totalFrames = frames.length;
     imagesRef.current = new Array(totalFrames).fill(null);
@@ -77,7 +89,7 @@ export function ScrollytellingCanvasWrapper({
     return () => {
       isMounted = false;
     };
-  }, [folder, frames]);
+  }, [folder, frames, desktopOnly]);
 
   // Función matemática de dibujo con object-fit: cover y DPR
   const drawFrame = (frameIndex: number) => {
@@ -156,10 +168,15 @@ export function ScrollytellingCanvasWrapper({
       mm.add(
         {
           reduceMotion: "(prefers-reduced-motion: reduce)",
-          all: "(min-width: 0px)",
+          active: desktopOnly ? "(min-width: 768px)" : "(min-width: 0px)",
         },
         (context) => {
-          const { reduceMotion } = context.conditions as { reduceMotion: boolean };
+          const { reduceMotion, active } = context.conditions as {
+            reduceMotion: boolean;
+            active: boolean;
+          };
+
+          if (!active) return;
 
           if (reduceMotion) {
             drawFrame(0);
@@ -193,20 +210,20 @@ export function ScrollytellingCanvasWrapper({
           const act3 = root.querySelector<HTMLElement>('[data-scrolly-act="3"]');
 
           if (act1 && act2 && act3) {
-            // Estados iniciales asegurados
+            // Estados iniciales asegurados (solo transform + opacity, sin blur GPU)
             gsap.set(act1, { opacity: 1, y: 0, autoAlpha: 1 });
-            gsap.set(act2, { opacity: 0, y: 25, autoAlpha: 0, filter: "blur(4px)" });
-            gsap.set(act3, { opacity: 0, y: 25, autoAlpha: 0, filter: "blur(4px)" });
+            gsap.set(act2, { opacity: 0, y: 20, autoAlpha: 0 });
+            gsap.set(act3, { opacity: 0, y: 20, autoAlpha: 0 });
 
-            // Acto 1: visible de 0 a 0.20, desvanece de 0.20 a 0.32
-            tl.to(act1, { y: -25, autoAlpha: 0, filter: "blur(4px)", duration: 0.12, ease: "power1.inOut" }, 0.20);
+            // Acto 1: visible de 0 a 0.22, desvanece de 0.22 a 0.32
+            tl.to(act1, { y: -20, autoAlpha: 0, duration: 0.10, ease: "power1.inOut" }, 0.22);
 
-            // Acto 2: entra de 0.25 a 0.37, visible hasta 0.58, desvanece de 0.58 a 0.68
-            tl.to(act2, { y: 0, autoAlpha: 1, filter: "blur(0px)", duration: 0.12, ease: "power1.inOut" }, 0.25);
-            tl.to(act2, { y: -25, autoAlpha: 0, filter: "blur(4px)", duration: 0.10, ease: "power1.inOut" }, 0.58);
+            // Acto 2: entra de 0.28 a 0.38, visible hasta 0.60, desvanece de 0.60 a 0.70
+            tl.to(act2, { y: 0, autoAlpha: 1, duration: 0.10, ease: "power1.inOut" }, 0.28);
+            tl.to(act2, { y: -20, autoAlpha: 0, duration: 0.10, ease: "power1.inOut" }, 0.60);
 
-            // Acto 3: entra de 0.62 a 0.74, se mantiene plenamente activo de 0.74 a 1.00
-            tl.to(act3, { y: 0, autoAlpha: 1, filter: "blur(0px)", duration: 0.12, ease: "power1.inOut" }, 0.62);
+            // Acto 3: entra de 0.66 a 0.76, se mantiene plenamente activo de 0.76 a 1.00
+            tl.to(act3, { y: 0, autoAlpha: 1, duration: 0.10, ease: "power1.inOut" }, 0.66);
           }
 
           // B. Modo Cinético Parallax Continuo (data-scrolly-kinetic)
@@ -413,15 +430,17 @@ export function ScrollytellingCanvasWrapper({
           }
         }
       );
+
+      return () => mm.revert();
     },
-    { scope: containerRef, dependencies: [frames, folder] }
+    { scope: containerRef, dependencies: [frames, folder, desktopOnly] }
   );
 
   return (
     <div ref={containerRef} className={`w-full relative ${className}`}>
       <div data-scrolly-track className={`w-full relative ${scrollHeight}`}>
         <div
-          className={`sticky top-0 left-0 w-full h-screen overflow-hidden flex items-center justify-center ${
+          className={`sticky top-0 left-0 w-full h-[100dvh] overflow-hidden flex items-center justify-center ${
             theme === "light" ? "bg-[#FAF7F1]" : "bg-[#150D1C]"
           }`}
         >
@@ -439,7 +458,7 @@ export function ScrollytellingCanvasWrapper({
             aria-hidden="true"
           />
 
-          {loadProgress < 100 && (
+          {showLoadBadge && loadProgress < 100 && (
             <div
               className={`absolute top-6 right-6 z-30 font-mono text-[10px] tracking-widest uppercase px-3 py-1 rounded-full backdrop-blur-md ${
                 theme === "light"

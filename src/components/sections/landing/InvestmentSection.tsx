@@ -3,6 +3,7 @@ import { Check, Lock, Sparkles, Clock, Calendar, Users, BookOpen } from "lucide-
 import { iniciacionConfig } from "@/config/pages/iniciacion.config";
 import PaymentMethodBadges from "@/components/ui/PaymentMethodBadges";
 import InvestmentKinematicWrapper from "@/components/animations/InvestmentKinematicWrapper";
+import MobilePricingPlanSwitcher from "@/components/sections/membresia/MobilePricingPlanSwitcher";
 
 export interface InvestmentSectionProps {
   id?: string;
@@ -17,43 +18,11 @@ export default function InvestmentSection({
   ctaHrefCard1 = iniciacionConfig.checkout.standaloneUrl,
   ctaHrefCard2 = iniciacionConfig.checkout.annualPassUrl,
 }: InvestmentSectionProps) {
-  return (
-    <section
-      id={id}
-      aria-labelledby={`${id}-heading`}
-      className={`relative w-full bg-surface-secondary text-text-primary py-20 sm:py-24 lg:py-28 overflow-x-clip border-t border-border-default ${className}`}
+  const standaloneCard = (
+    <article
+      data-investment-card="standard"
+      className="relative flex-1 flex flex-col justify-between rounded-3xl bg-surface-page border border-border-default p-6 sm:p-8 lg:p-9 transition-all duration-300 hover:shadow-lg hover:border-gold-500/40"
     >
-      <InvestmentKinematicWrapper>
-        <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          {/* 1. ENCABEZADO SUPERIOR CENTRADO */}
-          <div data-investment-header className="text-center max-w-3xl mx-auto mb-14 lg:mb-16">
-            <span className="type-label text-gold-700 mb-3 block">
-              Inscripciones abiertas · Cupos limitados
-            </span>
-
-            <h2
-              id={`${id}-heading`}
-              className="type-h2 text-plum-950 mb-3"
-            >
-              Tu camino comienza aquí
-            </h2>
-
-            <p className="type-label text-gold-700/90 tracking-[0.14em] mb-4">
-              16, 23 y 30 de enero de 2027 · 10:00 a 13:30 h (horario de México)
-            </p>
-
-            <p className="type-lead text-plum-600 max-w-[48ch] mx-auto">
-              Elige cómo deseas transitar tu proceso.
-            </p>
-          </div>
-
-          {/* 2. GRID DE 2 TARJETAS DE PRECIOS COMPARATIVAS */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-            {/* CARD 1: INICIACIÓN EN VIVO */}
-            <article
-              data-investment-card="standard"
-              className="relative flex flex-col justify-between rounded-3xl bg-surface-page border border-border-default p-6 sm:p-8 lg:p-9 transition-all duration-300 hover:shadow-lg hover:border-gold-500/40"
-            >
               <div>
                 <div className="mb-4">
                   <span className="inline-block px-3.5 py-1 rounded-full type-label text-plum-600 bg-surface-secondary border border-border-default">
@@ -199,48 +168,49 @@ export default function InvestmentSection({
                 </div>
               </div>
 
-              {/* CTA y Medios de Pago */}
-              <div
-                data-investment-footer
-                className="mt-auto pt-6 border-t border-border-default/70 flex flex-col gap-3 text-center"
-              >
-                <a
-                  href={ctaHrefCard1}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-4 px-5 rounded-full border-2 border-plum-950 text-plum-950 hover:bg-plum-950 hover:text-white font-sans text-xs font-bold uppercase tracking-[0.12em] transition-all duration-300 text-center cursor-pointer shadow-xs whitespace-normal"
-                >
-                  QUIERO INSCRIBIRME SOLO A LA INICIACIÓN
-                </a>
+      {/* CTA y Medios de Pago */}
+      <div
+        data-investment-footer
+        className="mt-auto pt-6 border-t border-border-default/70 flex flex-col gap-3 text-center"
+      >
+        <a
+          href={ctaHrefCard1}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="w-full py-4 px-5 rounded-full border-2 border-plum-950 text-plum-950 hover:bg-plum-950 hover:text-white font-sans text-xs font-bold uppercase tracking-[0.12em] transition-all duration-300 text-center cursor-pointer shadow-xs whitespace-normal"
+        >
+          QUIERO INSCRIBIRME SOLO A LA INICIACIÓN
+        </a>
 
-                <div className="flex flex-col items-center gap-1.5 pt-1">
-                  <span className="text-xs font-body text-plum-600 font-light flex items-start sm:items-center justify-center gap-1.5 leading-snug">
-                    <Lock className="w-3.5 h-3.5 text-gold-700 shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
-                    <span>Pago seguro vía Hotmart · Acceso a materiales el 11 de enero de 2027</span>
-                  </span>
-                  <PaymentMethodBadges variant="compact" align="center" />
-                </div>
-              </div>
-            </article>
+        <div className="flex flex-col items-center gap-1.5 pt-1">
+          <span className="text-xs font-body text-plum-600 font-light flex items-start sm:items-center justify-center gap-1.5 leading-snug">
+            <Lock className="w-3.5 h-3.5 text-gold-700 shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
+            <span>Pago seguro vía Hotmart · Acceso a materiales el 11 de enero de 2027</span>
+          </span>
+          <PaymentMethodBadges variant="compact" align="center" />
+        </div>
+      </div>
+    </article>
+  );
 
-            {/* CARD 2: PASE ANUAL ALMA PRESENTE (Hero Destacada) */}
-            <article
-              data-investment-card="hero"
-              className="relative flex flex-col justify-between rounded-3xl bg-gradient-to-b from-surface-secondary via-surface-page to-surface-secondary border-2 border-gold-500 p-6 sm:p-8 lg:p-9 shadow-xl shadow-gold-700/12 z-20 transition-all duration-300 hover:shadow-2xl"
-            >
-              {/* Badge superior flotante */}
-              <div
-                data-investment-badge
-                className="absolute -top-3.5 inset-x-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 z-30 flex justify-center"
-              >
-                <span className="inline-flex items-center justify-center gap-1.5 max-w-full px-4 py-1.5 rounded-full type-label text-plum-950 bg-gold-500 shadow-md text-center sm:whitespace-nowrap">
-                  <Sparkles className="w-3 h-3 text-plum-950 shrink-0" aria-hidden="true" />
-                  <span>Mejor inversión</span>
-                </span>
-              </div>
+  const annualPassCard = (
+    <article
+      data-investment-card="hero"
+      className="relative flex-1 flex flex-col justify-between rounded-3xl bg-gradient-to-b from-surface-secondary via-surface-page to-surface-secondary border-2 border-gold-500 p-6 sm:p-8 lg:p-9 shadow-xl shadow-gold-700/12 z-20 transition-all duration-300 hover:shadow-2xl"
+    >
+      {/* Badge superior */}
+      <div
+        data-investment-badge
+        className="mb-4 flex justify-center lg:mb-0 lg:absolute lg:-top-3.5 lg:inset-x-6 z-30"
+      >
+        <span className="inline-flex items-center justify-center gap-1.5 max-w-full px-4 py-1.5 rounded-full type-label text-plum-950 bg-gold-500 shadow-md text-center lg:whitespace-nowrap">
+          <Sparkles className="w-3 h-3 text-plum-950 shrink-0" aria-hidden="true" />
+          <span>Mejor inversión</span>
+        </span>
+      </div>
 
-              <div>
-                <div className="mb-4 pt-3 sm:pt-1">
+      <div>
+        <div className="mb-4 lg:pt-2">
                   <span className="inline-block px-3.5 py-1 rounded-full type-label text-gold-700 tracking-[0.14em] bg-gold-500/15 border border-gold-400/35">
                     Iniciación en vivo + Membresía anual 2027
                   </span>
@@ -410,16 +380,59 @@ export default function InvestmentSection({
                   QUIERO EL PASE ANUAL CON LA INICIACIÓN DE REGALO
                 </a>
 
-                <div className="flex flex-col items-center gap-1.5 pt-1">
-                  <span className="text-xs font-body text-plum-950/85 font-normal flex items-start sm:items-center justify-center gap-1.5 leading-snug">
-                    <Lock className="w-3.5 h-3.5 text-gold-700 shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
-                    <span>Pago seguro vía Hotmart · Facturación anual garantizada</span>
-                  </span>
-                  <PaymentMethodBadges variant="compact" align="center" />
-                </div>
-              </div>
-            </article>
+        <div className="flex flex-col items-center gap-1.5 pt-1">
+          <span className="text-xs font-body text-plum-950/85 font-normal flex items-start sm:items-center justify-center gap-1.5 leading-snug">
+            <Lock className="w-3.5 h-3.5 text-gold-700 shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
+            <span>Pago seguro vía Hotmart · Facturación anual garantizada</span>
+          </span>
+          <PaymentMethodBadges variant="compact" align="center" />
+        </div>
+      </div>
+    </article>
+  );
+
+  return (
+    <section
+      id={id}
+      aria-labelledby={`${id}-heading`}
+      className={`relative w-full bg-surface-secondary text-text-primary py-20 sm:py-24 lg:py-28 overflow-x-clip border-t border-border-default ${className}`}
+    >
+      <InvestmentKinematicWrapper>
+        <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          {/* 1. ENCABEZADO SUPERIOR CENTRADO */}
+          <div data-investment-header className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 lg:mb-16">
+            <span className="type-label text-gold-700 mb-3 block">
+              Inscripciones abiertas · Cupos limitados
+            </span>
+
+            <h2
+              id={`${id}-heading`}
+              className="type-h2 text-plum-950 mb-3"
+            >
+              Tu camino comienza aquí
+            </h2>
+
+            <p className="type-label text-gold-700/90 tracking-[0.14em] mb-4">
+              16, 23 y 30 de enero de 2027 · 10:00 a 13:30 h (horario de México)
+            </p>
+
+            <p className="type-lead text-plum-600 max-w-[48ch] mx-auto">
+              Elige cómo deseas transitar tu proceso.
+            </p>
           </div>
+
+          {/* 2. SELECTOR TÁCTIL EN MOBILE + GRID 2 COLUMNAS EN DESKTOP */}
+          <MobilePricingPlanSwitcher
+            idPrefix="iniciacion-plan"
+            desktopLayout="equal"
+            annualLabel="Pase Anual"
+            annualPrice="$324 USD"
+            annualTag="Mejor inversión"
+            quarterlyLabel="Solo Iniciación"
+            quarterlyPrice="$150 USD"
+            quarterlyCard={standaloneCard}
+            annualCard={annualPassCard}
+          />
         </div>
       </InvestmentKinematicWrapper>
     </section>

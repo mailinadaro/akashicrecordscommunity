@@ -10,8 +10,8 @@ if (typeof window !== "undefined") {
 }
 
 interface IdentificationKinematicWrapperProps {
-  children: React.ReactNode;
-  className?: string;
+  readonly children: React.ReactNode;
+  readonly className?: string;
 }
 
 export function IdentificationKinematicWrapper({
@@ -25,13 +25,19 @@ export function IdentificationKinematicWrapper({
       const root = containerRef.current;
       if (!root) return;
 
-      const section = root.querySelector("[data-identification-section]") as HTMLElement | null;
-      const track = root.querySelector("[data-identification-track]") as HTMLElement | null;
-      const viewport = root.querySelector("[data-identification-viewport]") as HTMLElement | null;
-      const cards = gsap.utils.toArray<HTMLElement>("[data-identification-card]", root);
-      const engravings = gsap.utils.toArray<HTMLElement>("[data-parallax-engraving]", root);
-      const seal = root.querySelector("[data-identification-seal]") as HTMLElement | null;
-      const header = root.querySelector("[data-identification-header]") as HTMLElement | null;
+      const section = root.querySelector<HTMLElement>(
+        "[data-identification-section]"
+      );
+      const track = root.querySelector<HTMLElement>(
+        "[data-identification-track]"
+      );
+      const viewport = root.querySelector<HTMLElement>(
+        "[data-identification-viewport]"
+      );
+      const cards = gsap.utils.toArray<HTMLElement>(
+        "[data-identification-card]",
+        root
+      );
 
       if (!section || !track || !cards.length) return;
 
@@ -51,79 +57,51 @@ export function IdentificationKinematicWrapper({
           };
 
           if (reduceMotion) {
-            gsap.set([track, ...cards, ...engravings], { clearProps: "all" });
+            gsap.set([track, ...cards], { clearProps: "all" });
             return;
           }
 
           if (isDesktop && viewport) {
-            // Calcular la distancia total horizontal que debe recorrer el riel
             const getScrollDistance = () => {
               const trackWidth = track.scrollWidth;
               const viewportWidth = window.innerWidth;
-              return Math.max(0, trackWidth - viewportWidth + 120);
+              return Math.max(0, trackWidth - viewportWidth);
             };
 
-            const scrollDistance = getScrollDistance();
-
-            // Timeline horizontal con pinning del viewport
             const tl = gsap.timeline({
               defaults: { ease: "none" },
               scrollTrigger: {
                 trigger: section,
                 start: "top top",
-                end: () => `+=${Math.max(window.innerHeight * 1.8, scrollDistance)}`,
+                end: () =>
+                  `+=${Math.max(window.innerHeight * 1.45, getScrollDistance())}`,
                 pin: true,
-                scrub: 1.1,
+                scrub: 1,
                 anticipatePin: 1,
                 invalidateOnRefresh: true,
               },
             });
 
-            // 1. Desplazamiento horizontal del riel continuo
             tl.to(track, {
               x: () => -getScrollDistance(),
               ease: "none",
             });
-
-            // 2. Parallax independiente en los grabados flotantes dentro de las láminas
-            engravings.forEach((engraving, idx) => {
-              tl.to(
-                engraving,
-                {
-                  x: idx % 2 === 0 ? -35 : 35,
-                  rotate: idx % 2 === 0 ? -4 : 4,
-                  ease: "none",
-                },
-                0
-              );
-            });
-
-            // 3. Sello de cierre al final del recorrido
-            if (seal) {
-              tl.fromTo(
-                seal,
-                { opacity: 0.6, scale: 0.95 },
-                { opacity: 1, scale: 1, ease: "power2.out", duration: 0.3 },
-                "> -0.4"
-              );
-            }
           }
 
           if (!isDesktop) {
-            // En móvil: Animación de entrada suave con ScrollTrigger escalonado
             cards.forEach((card) => {
               gsap.fromTo(
                 card,
-                { y: 30, opacity: 0.8 },
+                { y: 24, opacity: 0.85 },
                 {
                   y: 0,
                   opacity: 1,
-                  duration: 0.6,
+                  duration: 0.55,
                   ease: "power2.out",
                   scrollTrigger: {
                     trigger: card,
-                    start: "top 85%",
-                    toggleActions: "play none none reverse",
+                    start: "top 88%",
+                    once: true,
                   },
                 }
               );
@@ -131,6 +109,8 @@ export function IdentificationKinematicWrapper({
           }
         }
       );
+
+      return () => mm.revert();
     },
     { scope: containerRef }
   );

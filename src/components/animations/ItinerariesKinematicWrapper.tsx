@@ -10,8 +10,8 @@ if (typeof window !== "undefined") {
 }
 
 interface ItinerariesKinematicWrapperProps {
-  children: React.ReactNode;
-  className?: string;
+  readonly children: React.ReactNode;
+  readonly className?: string;
 }
 
 export default function ItinerariesKinematicWrapper({
@@ -33,46 +33,12 @@ export default function ItinerariesKinematicWrapper({
       const mm = gsap.matchMedia();
 
       mm.add("(min-width: 1024px)", () => {
-        const cards = gsap.utils.toArray<HTMLElement>("[data-itinerary-card]", root);
-        const labels = gsap.utils.toArray<HTMLElement>("[data-season-label]", root);
+        const cards = gsap.utils.toArray<HTMLElement>(
+          "[data-itinerary-card]",
+          root
+        );
 
-        const updateSeasonActive = (activeKey: string) => {
-          labels.forEach((el) => {
-            const key = el.getAttribute("data-season-label");
-            const isActive = key === activeKey;
-            gsap.to(el, {
-              opacity: isActive ? 1 : 0.35,
-              x: isActive ? 8 : 0,
-              duration: 0.3,
-              overwrite: "auto",
-            });
-            const titleEl = el.querySelector<HTMLElement>("[data-season-title]");
-            if (titleEl) {
-              gsap.to(titleEl, {
-                color: isActive ? "#331e45" : "#735d8b",
-                fontWeight: isActive ? "600" : "400",
-                duration: 0.3,
-                overwrite: "auto",
-              });
-            }
-          });
-        };
-
-        // Sincronización del sidebar mediante ScrollTrigger en cada tarjeta al 50% del viewport
-        cards.forEach((card, index) => {
-          const seasonKey = card.getAttribute("data-season-key");
-          if (!seasonKey) return;
-
-          ScrollTrigger.create({
-            trigger: card,
-            start: index === 0 ? "top 80%" : "top 50%",
-            end: "bottom 50%",
-            onEnter: () => updateSeasonActive(seasonKey),
-            onEnterBack: () => updateSeasonActive(seasonKey),
-          });
-        });
-
-        // Fade out total de los textos cuando la tarjeta siguiente comienza a solaparla
+        // Fade out progresivo de la capa de contenido cuando entra la siguiente tarjeta sticky
         cards.forEach((card, index) => {
           const nextCard = cards[index + 1];
           if (!nextCard) return;
@@ -82,7 +48,7 @@ export default function ItinerariesKinematicWrapper({
 
           gsap.to(textLayer.children, {
             opacity: 0,
-            y: -30,
+            y: -24,
             ease: "none",
             scrollTrigger: {
               trigger: nextCard,

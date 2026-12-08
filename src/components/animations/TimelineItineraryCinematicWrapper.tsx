@@ -114,13 +114,13 @@ export function TimelineItineraryCinematicWrapper({
               );
             }
 
-            // Atenuación del texto del día que queda superado
+            // Atenuación suave del texto de la etapa superada (legible pero en segundo plano)
             if (textItem) {
               tl.fromTo(
                 textItem,
                 { opacity: 1 },
                 {
-                  opacity: 0.25,
+                  opacity: 0.38,
                   duration: durationPerStep,
                 },
                 startTime
