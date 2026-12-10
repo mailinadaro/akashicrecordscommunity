@@ -12,14 +12,21 @@ import {
   type KitCalendarioActionResult,
   type KitCalendarioField,
   type KitCalendarioInput,
-  type KitCalendarioParsed,
 } from "@/lib/schemas/kit-calendario";
+import {
+  kitWorkbookSchema,
+  type KitWorkbookActionResult,
+  type KitWorkbookField,
+  type KitWorkbookInput,
+} from "@/lib/schemas/kit-workbook";
 import { siteConfig } from "@/config/site.config";
 
 const KIT_API_BASE = "https://api.kit.com/v4";
 const DEFAULT_KIT_NEWSLETTER_FORM_ID = "10217695";
 const DEFAULT_KIT_CALENDARIO_FORM_ID = "10313811";
 const DEFAULT_KIT_CALENDARIO_TAG_ID = "27192514";
+const DEFAULT_KIT_WORKBOOK_FORM_ID = "10315045";
+const DEFAULT_KIT_WORKBOOK_TAG_ID = "27198651";
 const KIT_TIMEOUT_MS = 10_000;
 
 /**
@@ -30,6 +37,10 @@ const inFlightRequests = new Map<string, Promise<KitNewsletterActionResult>>();
 const inFlightCalendarioRequests = new Map<
   string,
   Promise<KitCalendarioActionResult>
+>();
+const inFlightWorkbookRequests = new Map<
+  string,
+  Promise<KitWorkbookActionResult>
 >();
 
 interface KitSubscriberResponse {
@@ -272,16 +283,42 @@ export async function subscribeToKitNewsletter(
   return requestPromise;
 }
 
-function extractCalendarioFieldErrors(
+type LeadMagnetField = "firstName" | "email";
+
+interface LeadMagnetSubmissionData {
+  readonly firstName: string;
+  readonly email: string;
+  readonly origenCaptacion: string;
+}
+
+interface LeadMagnetActionResult {
+  success: boolean;
+  subscriberName?: string;
+  subscriberEmail?: string;
+  message?: string;
+  fieldErrors?: Partial<Record<LeadMagnetField, string>>;
+}
+
+interface LeadMagnetKitOptions {
+  readonly logLabel: string;
+  readonly referrerPath: string;
+  readonly formFailureMessage: string;
+  readonly apiKey: string;
+  readonly formId: string;
+  readonly tagId: string;
+  readonly sequenceId?: string;
+}
+
+function extractLeadMagnetFieldErrors<TField extends LeadMagnetField>(
   issues: ReadonlyArray<{ path: PropertyKey[]; message: string }>
-): Partial<Record<KitCalendarioField, string>> {
-  const fieldErrors: Partial<Record<KitCalendarioField, string>> = {};
-  const validFields = new Set<KitCalendarioField>(["firstName", "email"]);
+): Partial<Record<TField, string>> {
+  const fieldErrors: Partial<Record<TField, string>> = {};
+  const validFields = new Set<LeadMagnetField>(["firstName", "email"]);
 
   for (const issue of issues) {
     const key = issue.path[0];
-    if (typeof key === "string" && validFields.has(key as KitCalendarioField)) {
-      const field = key as KitCalendarioField;
+    if (typeof key === "string" && validFields.has(key as LeadMagnetField)) {
+      const field = key as TField;
       if (!fieldErrors[field]) {
         fieldErrors[field] = issue.message;
       }
@@ -291,13 +328,20 @@ function extractCalendarioFieldErrors(
   return fieldErrors;
 }
 
-async function upsertAndSubscribeCalendarioInKit(
-  data: KitCalendarioParsed,
-  apiKey: string,
-  formId: string,
-  tagId: string,
-  sequenceId?: string
-): Promise<KitCalendarioActionResult> {
+async function upsertAndSubscribeLeadMagnetInKit(
+  data: LeadMagnetSubmissionData,
+  options: LeadMagnetKitOptions
+): Promise<LeadMagnetActionResult> {
+  const {
+    logLabel,
+    referrerPath,
+    formFailureMessage,
+    apiKey,
+    formId,
+    tagId,
+    sequenceId,
+  } = options;
+
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), KIT_TIMEOUT_MS);
 
@@ -354,7 +398,7 @@ async function upsertAndSubscribeCalendarioInKit(
       }
 
       console.error(
-        `[Kit:Calendario] Subscriber upsert failed with HTTP ${upsertResponse.status}`
+        `[Kit:${logLabel}] Subscriber upsert failed with HTTP ${upsertResponse.status}`
       );
       return {
         success: false,
@@ -366,9 +410,9 @@ async function upsertAndSubscribeCalendarioInKit(
     const upsertJson =
       await parseJsonSafe<KitSubscriberResponse>(upsertResponse);
     const subscriberId = upsertJson?.subscriber?.id;
-    const referrer = `${siteConfig.seo.siteUrl}/lead-magnet/calendario`;
+    const referrer = `${siteConfig.seo.siteUrl}${referrerPath}`;
 
-    // 2. Associate subscriber with the Calendario Mensual Kit form (triggers Incentive Email)
+    // 2. Associate subscriber with the Kit form (triggers Incentive Email)
     if (formId) {
       const formEndpoint = subscriberId
         ? `${KIT_API_BASE}/forms/${encodeURIComponent(formId)}/subscribers/${subscriberId}`
@@ -396,17 +440,16 @@ async function upsertAndSubscribeCalendarioInKit(
         }
 
         console.error(
-          `[Kit:Calendario] Form subscription failed for form ${formId} with HTTP ${formResponse.status}`
+          `[Kit:${logLabel}] Form subscription failed for form ${formId} with HTTP ${formResponse.status}`
         );
         return {
           success: false,
-          message:
-            "No pudimos enviarte el calendario en este momento. Intenta nuevamente.",
+          message: formFailureMessage,
         };
       }
     }
 
-    // 3. Apply evergreen tag LEAD_MAGNET_CALENDARIO (non-blocking if form succeeded)
+    // 3. Apply lead-magnet tag (non-blocking if form succeeded)
     if (tagId) {
       const tagEndpoint = subscriberId
         ? `${KIT_API_BASE}/tags/${encodeURIComponent(tagId)}/subscribers/${subscriberId}`
@@ -424,12 +467,12 @@ async function upsertAndSubscribeCalendarioInKit(
 
       if (!tagResponse.ok) {
         console.warn(
-          `[Kit:Calendario] Tagging failed for tag ${tagId} with HTTP ${tagResponse.status}`
+          `[Kit:${logLabel}] Tagging failed for tag ${tagId} with HTTP ${tagResponse.status}`
         );
       }
     }
 
-    // 4. Optional sequence enrollment if KIT_CALENDARIO_SEQUENCE_ID is configured
+    // 4. Optional sequence enrollment if configured
     if (sequenceId) {
       const seqEndpoint = subscriberId
         ? `${KIT_API_BASE}/sequences/${encodeURIComponent(sequenceId)}/subscribers/${subscriberId}`
@@ -447,7 +490,7 @@ async function upsertAndSubscribeCalendarioInKit(
 
       if (!seqResponse.ok) {
         console.warn(
-          `[Kit:Calendario] Sequence enrollment failed for sequence ${sequenceId} with HTTP ${seqResponse.status}`
+          `[Kit:${logLabel}] Sequence enrollment failed for sequence ${sequenceId} with HTTP ${seqResponse.status}`
         );
       }
     }
@@ -461,8 +504,8 @@ async function upsertAndSubscribeCalendarioInKit(
     const isAbort = error instanceof Error && error.name === "AbortError";
     console.error(
       isAbort
-        ? "[Kit:Calendario] Request timed out"
-        : "[Kit:Calendario] Network error during calendar subscription"
+        ? `[Kit:${logLabel}] Request timed out`
+        : `[Kit:${logLabel}] Network error during lead-magnet subscription`
     );
     return {
       success: false,
@@ -485,7 +528,9 @@ export async function subscribeToKitCalendario(
   const parsed = kitCalendarioSchema.safeParse(rawInput);
 
   if (!parsed.success) {
-    const fieldErrors = extractCalendarioFieldErrors(parsed.error.issues);
+    const fieldErrors = extractLeadMagnetFieldErrors<KitCalendarioField>(
+      parsed.error.issues
+    );
     const firstMessage =
       parsed.error.issues[0]?.message ??
       "Por favor completa tu nombre y correo electrónico.";
@@ -528,16 +573,90 @@ export async function subscribeToKitCalendario(
     return existingRequest;
   }
 
-  const requestPromise = upsertAndSubscribeCalendarioInKit(
-    parsed.data,
+  const requestPromise = upsertAndSubscribeLeadMagnetInKit(parsed.data, {
+    logLabel: "Calendario",
+    referrerPath: "/lead-magnet/calendario",
+    formFailureMessage:
+      "No pudimos enviarte el calendario en este momento. Intenta nuevamente.",
     apiKey,
     formId,
     tagId,
-    sequenceId
-  ).finally(() => {
+    sequenceId,
+  }).finally(() => {
     inFlightCalendarioRequests.delete(dedupeKey);
   });
 
   inFlightCalendarioRequests.set(dedupeKey, requestPromise);
+  return requestPromise;
+}
+
+/**
+ * Registers or updates a subscriber in Kit API v4, associates them with the
+ * Workbook 2026-2027 form (ID 10315045), and applies the LEAD_MAGNET_WORKBOOK tag (ID 27198651).
+ */
+export async function subscribeToKitWorkbook(
+  rawInput: KitWorkbookInput
+): Promise<KitWorkbookActionResult> {
+  const parsed = kitWorkbookSchema.safeParse(rawInput);
+
+  if (!parsed.success) {
+    const fieldErrors = extractLeadMagnetFieldErrors<KitWorkbookField>(
+      parsed.error.issues
+    );
+    const firstMessage =
+      parsed.error.issues[0]?.message ??
+      "Por favor completa tu nombre y correo electrónico.";
+    return {
+      success: false,
+      message: firstMessage,
+      fieldErrors,
+    };
+  }
+
+  // Honeypot anti-spam check: silently accept without calling Kit.
+  if (parsed.data.honeypot && parsed.data.honeypot.trim().length > 0) {
+    return {
+      success: true,
+      subscriberName: parsed.data.firstName,
+      subscriberEmail: parsed.data.email,
+    };
+  }
+
+  const apiKey = process.env.KIT_API_KEY?.trim();
+  if (!apiKey) {
+    console.error("[Kit:Workbook] Missing KIT_API_KEY environment variable");
+    return {
+      success: false,
+      message:
+        "El servicio de descarga no está disponible temporalmente. Intenta más tarde.",
+    };
+  }
+
+  const formId =
+    process.env.KIT_WORKBOOK_FORM_ID?.trim() || DEFAULT_KIT_WORKBOOK_FORM_ID;
+  const tagId =
+    process.env.KIT_WORKBOOK_TAG_ID?.trim() || DEFAULT_KIT_WORKBOOK_TAG_ID;
+  const sequenceId = process.env.KIT_WORKBOOK_SEQUENCE_ID?.trim() || undefined;
+
+  const dedupeKey = `${parsed.data.email}::${formId}::${tagId}`;
+  const existingRequest = inFlightWorkbookRequests.get(dedupeKey);
+  if (existingRequest) {
+    return existingRequest;
+  }
+
+  const requestPromise = upsertAndSubscribeLeadMagnetInKit(parsed.data, {
+    logLabel: "Workbook",
+    referrerPath: "/lead-magnet/workbook",
+    formFailureMessage:
+      "No pudimos enviarte el workbook en este momento. Intenta nuevamente.",
+    apiKey,
+    formId,
+    tagId,
+    sequenceId,
+  }).finally(() => {
+    inFlightWorkbookRequests.delete(dedupeKey);
+  });
+
+  inFlightWorkbookRequests.set(dedupeKey, requestPromise);
   return requestPromise;
 }
