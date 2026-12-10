@@ -8,6 +8,7 @@ export interface SupportFooterProps {
   whatsappUrl?: string;
   email?: string;
   supportHours?: string;
+  showCopyright?: boolean;
   className?: string;
 }
 
@@ -17,6 +18,7 @@ export default function SupportFooter({
   whatsappUrl,
   email = siteConfig.contact.email,
   supportHours = "Lunes a Viernes de 9:00 a 18:00 h (México) · Respuesta promedio en menos de 2 horas",
+  showCopyright = true,
   className = "",
 }: SupportFooterProps) {
   return (
@@ -49,19 +51,25 @@ export default function SupportFooter({
         </div>
 
         {/* Horarios de atención y aviso */}
-        <div className="inline-flex items-center justify-center gap-2 text-xs font-body text-plum-500 mb-8 px-4 py-1.5 rounded-full bg-surface-secondary/60 border border-border-default/60">
+        <div
+          className={`inline-flex items-center justify-center gap-2 text-xs font-body text-plum-500 ${
+            showCopyright ? "mb-8" : ""
+          } px-4 py-1.5 rounded-full bg-surface-secondary/60 border border-border-default/60`}
+        >
           <Clock className="w-3.5 h-3.5 text-gold-600" aria-hidden="true" />
           <span>{supportHours}</span>
         </div>
 
         {/* Copyright y firma amorosa */}
-        <div className="pt-6 border-t border-border-default/50 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-body text-plum-500 text-center sm:text-left">
-          <p>© {new Date().getFullYear()} {siteConfig.brand.name}. Todos los derechos reservados.</p>
-          <p className="flex items-center justify-center gap-1.5">
-            <span>Sostenido con amor por el equipo de Tamara Ciriza</span>
-            <Heart className="w-3 h-3 text-gold-600 fill-gold-600" aria-hidden="true" />
-          </p>
-        </div>
+        {showCopyright && (
+          <div className="pt-6 border-t border-border-default/50 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-body text-plum-500 text-center sm:text-left">
+            <p>© {new Date().getFullYear()} {siteConfig.brand.name}. Todos los derechos reservados.</p>
+            <p className="flex items-center justify-center gap-1.5">
+              <span>Sostenido con amor por el equipo de Tamara Ciriza</span>
+              <Heart className="w-3 h-3 text-gold-600 fill-gold-600" aria-hidden="true" />
+            </p>
+          </div>
+        )}
       </div>
     </footer>
   );

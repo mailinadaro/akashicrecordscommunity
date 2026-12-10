@@ -7,10 +7,19 @@ import {
   type KitNewsletterInput,
   type KitNewsletterParsed,
 } from "@/lib/schemas/kit-newsletter";
+import {
+  kitCalendarioSchema,
+  type KitCalendarioActionResult,
+  type KitCalendarioField,
+  type KitCalendarioInput,
+  type KitCalendarioParsed,
+} from "@/lib/schemas/kit-calendario";
 import { siteConfig } from "@/config/site.config";
 
 const KIT_API_BASE = "https://api.kit.com/v4";
 const DEFAULT_KIT_NEWSLETTER_FORM_ID = "10217695";
+const DEFAULT_KIT_CALENDARIO_FORM_ID = "10313811";
+const DEFAULT_KIT_CALENDARIO_TAG_ID = "27192514";
 const KIT_TIMEOUT_MS = 10_000;
 
 /**
@@ -18,6 +27,10 @@ const KIT_TIMEOUT_MS = 10_000;
  * so rapid double-submits do not issue redundant Kit API requests.
  */
 const inFlightRequests = new Map<string, Promise<KitNewsletterActionResult>>();
+const inFlightCalendarioRequests = new Map<
+  string,
+  Promise<KitCalendarioActionResult>
+>();
 
 interface KitSubscriberResponse {
   subscriber?: {
@@ -256,5 +269,275 @@ export async function subscribeToKitNewsletter(
   });
 
   inFlightRequests.set(dedupeKey, requestPromise);
+  return requestPromise;
+}
+
+function extractCalendarioFieldErrors(
+  issues: ReadonlyArray<{ path: PropertyKey[]; message: string }>
+): Partial<Record<KitCalendarioField, string>> {
+  const fieldErrors: Partial<Record<KitCalendarioField, string>> = {};
+  const validFields = new Set<KitCalendarioField>(["firstName", "email"]);
+
+  for (const issue of issues) {
+    const key = issue.path[0];
+    if (typeof key === "string" && validFields.has(key as KitCalendarioField)) {
+      const field = key as KitCalendarioField;
+      if (!fieldErrors[field]) {
+        fieldErrors[field] = issue.message;
+      }
+    }
+  }
+
+  return fieldErrors;
+}
+
+async function upsertAndSubscribeCalendarioInKit(
+  data: KitCalendarioParsed,
+  apiKey: string,
+  formId: string,
+  tagId: string,
+  sequenceId?: string
+): Promise<KitCalendarioActionResult> {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), KIT_TIMEOUT_MS);
+
+  const headers: HeadersInit = {
+    "X-Kit-Api-Key": apiKey,
+    "Content-Type": "application/json",
+    Accept: "application/json",
+  };
+
+  try {
+    // 1. Upsert subscriber with name and origen_captacion custom field
+    const upsertResponse = await fetch(`${KIT_API_BASE}/subscribers`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        email_address: data.email,
+        first_name: data.firstName,
+        state: "active",
+        fields: {
+          origen_captacion: data.origenCaptacion,
+        },
+      }),
+      cache: "no-store",
+      signal: controller.signal,
+    });
+
+    if (!upsertResponse.ok) {
+      const errorBody = await parseJsonSafe<KitErrorBody>(upsertResponse);
+      const joinedErrors = (errorBody?.errors ?? []).join(" ").toLowerCase();
+
+      if (upsertResponse.status === 422) {
+        if (joinedErrors.includes("email")) {
+          const emailMsg =
+            "Por favor verifica que tu correo electrónico sea válido.";
+          return {
+            success: false,
+            message: emailMsg,
+            fieldErrors: { email: emailMsg },
+          };
+        }
+        return {
+          success: false,
+          message:
+            "No pudimos validar tus datos. Revísalos e intenta nuevamente.",
+        };
+      }
+
+      if (upsertResponse.status === 429) {
+        return {
+          success: false,
+          message:
+            "Estamos recibiendo muchas solicitudes en este momento. Espera unos segundos e intenta nuevamente.",
+        };
+      }
+
+      console.error(
+        `[Kit:Calendario] Subscriber upsert failed with HTTP ${upsertResponse.status}`
+      );
+      return {
+        success: false,
+        message:
+          "No pudimos completar tu registro en este momento. Por favor intenta nuevamente.",
+      };
+    }
+
+    const upsertJson =
+      await parseJsonSafe<KitSubscriberResponse>(upsertResponse);
+    const subscriberId = upsertJson?.subscriber?.id;
+    const referrer = `${siteConfig.seo.siteUrl}/lead-magnet/calendario`;
+
+    // 2. Associate subscriber with the Calendario Mensual Kit form (triggers Incentive Email)
+    if (formId) {
+      const formEndpoint = subscriberId
+        ? `${KIT_API_BASE}/forms/${encodeURIComponent(formId)}/subscribers/${subscriberId}`
+        : `${KIT_API_BASE}/forms/${encodeURIComponent(formId)}/subscribers`;
+
+      const formBody = subscriberId
+        ? { referrer }
+        : { email_address: data.email, referrer };
+
+      const formResponse = await fetch(formEndpoint, {
+        method: "POST",
+        headers,
+        body: JSON.stringify(formBody),
+        cache: "no-store",
+        signal: controller.signal,
+      });
+
+      if (!formResponse.ok) {
+        if (formResponse.status === 429) {
+          return {
+            success: false,
+            message:
+              "Estamos recibiendo muchas solicitudes en este momento. Espera unos segundos e intenta nuevamente.",
+          };
+        }
+
+        console.error(
+          `[Kit:Calendario] Form subscription failed for form ${formId} with HTTP ${formResponse.status}`
+        );
+        return {
+          success: false,
+          message:
+            "No pudimos enviarte el calendario en este momento. Intenta nuevamente.",
+        };
+      }
+    }
+
+    // 3. Apply evergreen tag LEAD_MAGNET_CALENDARIO (non-blocking if form succeeded)
+    if (tagId) {
+      const tagEndpoint = subscriberId
+        ? `${KIT_API_BASE}/tags/${encodeURIComponent(tagId)}/subscribers/${subscriberId}`
+        : `${KIT_API_BASE}/tags/${encodeURIComponent(tagId)}/subscribers`;
+
+      const tagBody = subscriberId ? {} : { email_address: data.email };
+
+      const tagResponse = await fetch(tagEndpoint, {
+        method: "POST",
+        headers,
+        body: JSON.stringify(tagBody),
+        cache: "no-store",
+        signal: controller.signal,
+      });
+
+      if (!tagResponse.ok) {
+        console.warn(
+          `[Kit:Calendario] Tagging failed for tag ${tagId} with HTTP ${tagResponse.status}`
+        );
+      }
+    }
+
+    // 4. Optional sequence enrollment if KIT_CALENDARIO_SEQUENCE_ID is configured
+    if (sequenceId) {
+      const seqEndpoint = subscriberId
+        ? `${KIT_API_BASE}/sequences/${encodeURIComponent(sequenceId)}/subscribers/${subscriberId}`
+        : `${KIT_API_BASE}/sequences/${encodeURIComponent(sequenceId)}/subscribers`;
+
+      const seqBody = subscriberId ? {} : { email_address: data.email };
+
+      const seqResponse = await fetch(seqEndpoint, {
+        method: "POST",
+        headers,
+        body: JSON.stringify(seqBody),
+        cache: "no-store",
+        signal: controller.signal,
+      });
+
+      if (!seqResponse.ok) {
+        console.warn(
+          `[Kit:Calendario] Sequence enrollment failed for sequence ${sequenceId} with HTTP ${seqResponse.status}`
+        );
+      }
+    }
+
+    return {
+      success: true,
+      subscriberName: data.firstName,
+      subscriberEmail: data.email,
+    };
+  } catch (error) {
+    const isAbort = error instanceof Error && error.name === "AbortError";
+    console.error(
+      isAbort
+        ? "[Kit:Calendario] Request timed out"
+        : "[Kit:Calendario] Network error during calendar subscription"
+    );
+    return {
+      success: false,
+      message:
+        "Ocurrió un error de conexión al enviar tu solicitud. Intenta nuevamente.",
+    };
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
+
+/**
+ * Registers or updates a subscriber in Kit API v4, associates them with the
+ * evergreen Monthly Transits Calendar form (triggering the delivery email),
+ * and applies the LEAD_MAGNET_CALENDARIO tag.
+ */
+export async function subscribeToKitCalendario(
+  rawInput: KitCalendarioInput
+): Promise<KitCalendarioActionResult> {
+  const parsed = kitCalendarioSchema.safeParse(rawInput);
+
+  if (!parsed.success) {
+    const fieldErrors = extractCalendarioFieldErrors(parsed.error.issues);
+    const firstMessage =
+      parsed.error.issues[0]?.message ??
+      "Por favor completa tu nombre y correo electrónico.";
+    return {
+      success: false,
+      message: firstMessage,
+      fieldErrors,
+    };
+  }
+
+  // Honeypot anti-spam check: silently accept without calling Kit.
+  if (parsed.data.honeypot && parsed.data.honeypot.trim().length > 0) {
+    return {
+      success: true,
+      subscriberName: parsed.data.firstName,
+      subscriberEmail: parsed.data.email,
+    };
+  }
+
+  const apiKey = process.env.KIT_API_KEY?.trim();
+  if (!apiKey) {
+    console.error("[Kit:Calendario] Missing KIT_API_KEY environment variable");
+    return {
+      success: false,
+      message:
+        "El servicio de descarga no está disponible temporalmente. Intenta más tarde.",
+    };
+  }
+
+  const formId =
+    process.env.KIT_CALENDARIO_FORM_ID?.trim() ||
+    DEFAULT_KIT_CALENDARIO_FORM_ID;
+  const tagId =
+    process.env.KIT_CALENDARIO_TAG_ID?.trim() || DEFAULT_KIT_CALENDARIO_TAG_ID;
+  const sequenceId = process.env.KIT_CALENDARIO_SEQUENCE_ID?.trim() || undefined;
+
+  const dedupeKey = `${parsed.data.email}::${formId}::${tagId}`;
+  const existingRequest = inFlightCalendarioRequests.get(dedupeKey);
+  if (existingRequest) {
+    return existingRequest;
+  }
+
+  const requestPromise = upsertAndSubscribeCalendarioInKit(
+    parsed.data,
+    apiKey,
+    formId,
+    tagId,
+    sequenceId
+  ).finally(() => {
+    inFlightCalendarioRequests.delete(dedupeKey);
+  });
+
+  inFlightCalendarioRequests.set(dedupeKey, requestPromise);
   return requestPromise;
 }

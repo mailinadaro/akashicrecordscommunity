@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { AlertCircle, ArrowRight, CheckCircle2 } from "lucide-react";
+import { AlertCircle, ArrowRight } from "lucide-react";
 import { subscribeToKitNewsletter } from "@/app/actions/kit";
 import {
   COUNTRY_OPTIONS,
@@ -18,20 +19,22 @@ import { newsletterConfig } from "@/config/pages/newsletter.config";
 
 export interface KitNewsletterFormProps {
   readonly origenCaptacion?: string;
+  readonly redirectTo?: string;
 }
 
 export default function KitNewsletterForm({
   origenCaptacion = DEFAULT_NEWSLETTER_ORIGIN,
+  redirectTo = newsletterConfig.thankYouPath,
 }: KitNewsletterFormProps = {}) {
+  const router = useRouter();
+  const hasSucceededRef = useRef(false);
   const [serverError, setServerError] = useState<string | null>(null);
-  const [confirmedName, setConfirmedName] = useState<string | null>(null);
-  const [confirmedEmail, setConfirmedEmail] = useState<string | null>(null);
+  const [isRedirecting, setIsRedirecting] = useState(false);
 
   const {
     register,
     handleSubmit,
     setError,
-    reset,
     watch,
     formState: { errors, isSubmitting },
   } = useForm<KitNewsletterInput, unknown, KitNewsletterParsed>({
@@ -52,7 +55,11 @@ export default function KitNewsletterForm({
       ? "Ej: +39 320 123 4567"
       : "Tu número móvil";
 
+  const isBusy = isSubmitting || isRedirecting;
+
   const onSubmit = async (data: KitNewsletterParsed) => {
+    if (hasSucceededRef.current) return;
+
     setServerError(null);
 
     try {
@@ -83,59 +90,27 @@ export default function KitNewsletterForm({
         return;
       }
 
-      setConfirmedName(result.subscriberName || data.firstName);
-      setConfirmedEmail(data.email);
+      hasSucceededRef.current = true;
+      setIsRedirecting(true);
+
+      const params = new URLSearchParams();
+      const subscriberName = (result.subscriberName || data.firstName).trim();
+      if (subscriberName) {
+        params.set("nombre", subscriberName);
+      }
+      if (data.email.trim()) {
+        params.set("email", data.email.trim());
+      }
+
+      const queryString = params.toString();
+      const targetUrl = queryString ? `${redirectTo}?${queryString}` : redirectTo;
+      router.push(targetUrl);
     } catch {
       setServerError(
         "Ocurrió un error de conexión al enviar tu suscripción. Intenta nuevamente."
       );
     }
   };
-
-  const handleReset = () => {
-    setConfirmedName(null);
-    setConfirmedEmail(null);
-    setServerError(null);
-    reset();
-  };
-
-  if (confirmedName) {
-    return (
-      <div
-        role="status"
-        aria-live="polite"
-        className="flex flex-col items-center text-center gap-4 py-4 sm:py-6"
-      >
-        <div className="w-12 h-12 rounded-full bg-gold-500/15 border border-gold-400/40 flex items-center justify-center text-gold-300">
-          <CheckCircle2 className="w-6 h-6" strokeWidth={1.7} aria-hidden="true" />
-        </div>
-
-        <div className="space-y-2 max-w-md">
-          <h3 className="font-display italic text-2xl sm:text-3xl text-white leading-[1.15] pb-1">
-            {newsletterConfig.form.successTitlePrefix}, {confirmedName}
-          </h3>
-          <p className="font-body text-sm sm:text-[15px] text-white/90 leading-relaxed">
-            {newsletterConfig.form.successDescription}
-          </p>
-          {confirmedEmail && (
-            <p className="font-body text-xs sm:text-sm text-gold-200 leading-relaxed pt-1">
-              Enviamos los próximos mensajes a{" "}
-              <strong className="font-semibold text-white">{confirmedEmail}</strong>.{" "}
-              {newsletterConfig.form.successCheckInboxNote}
-            </p>
-          )}
-        </div>
-
-        <button
-          type="button"
-          onClick={handleReset}
-          className="mt-2 inline-flex items-center justify-center rounded-xl border border-gold-400/35 px-4 py-2.5 text-xs font-medium text-gold-200 hover:border-gold-300 hover:text-white transition-colors cursor-pointer"
-        >
-          {newsletterConfig.form.resetLabel}
-        </button>
-      </div>
-    );
-  }
 
   return (
     <div className="w-full">
@@ -292,13 +267,15 @@ export default function KitNewsletterForm({
         <div className="pt-2">
           <button
             type="submit"
-            disabled={isSubmitting}
+            disabled={isBusy}
             className="w-full h-12 sm:h-[52px] group inline-flex items-center justify-center gap-2 rounded-xl bg-gold-500 hover:bg-gold-400 px-6 font-body text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-plum-950 shadow-lg shadow-black/30 transition-all duration-200 active:scale-[0.98] disabled:opacity-60 cursor-pointer whitespace-nowrap"
           >
             <span>
-              {isSubmitting
-                ? newsletterConfig.form.submittingLabel
-                : newsletterConfig.form.submitLabel}
+              {isRedirecting
+                ? newsletterConfig.form.redirectingLabel
+                : isSubmitting
+                  ? newsletterConfig.form.submittingLabel
+                  : newsletterConfig.form.submitLabel}
             </span>
             <ArrowRight
               className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
