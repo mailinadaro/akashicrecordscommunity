@@ -14,7 +14,7 @@ Completa estos valores en el panel web de Circle para cada uno de los 3 paywalls
 | **Member Tag (Workflow/Automación)** | `Membresía Anual` | `Membresía Trimestral` | `Iniciación Akáshica 2027` |
 | **Post-purchase → Custom Redirect URL** | `https://web.akashicrecordscommunity.com/thank-you/alma-presente/anual` | `https://web.akashicrecordscommunity.com/thank-you/alma-presente/trimestral` | `https://web.akashicrecordscommunity.com/thank-you/iniciacion` |
 | **Checkout URL pública (conectada en la web)** | `https://akashic-records-community.circle.so/checkout/alma-presente` | `https://akashic-records-community.circle.so/checkout/membresia-trimestral` | `https://akashic-records-community.circle.so/checkout/iniciacion-akashica` |
-| **Post-purchase → Thank you email** | Email 1 (más abajo) | Email 2 (más abajo) | Email 3 (más abajo) |
+| **Post-purchase → Thank you email** | Email 1 (más abajo) · Botón: `Accede a la plataforma` | Email 2 (más abajo) · Botón: `Accede a la plataforma` | Email 3 (más abajo) · Botón: `Accede a la plataforma` |
 | **Revisión de precio antes de publicar** | Verificar `$324 USD` vs `$340 USD` (hoy en `/alma-presente` figura `$324 USD`) | `$99 USD / cada 3 meses` (coincide) | `$150 USD pago único` (coincide) |
 
 > **Nota sobre seguridad en diciembre:** los 2 Access Groups (`181218` y `181221`) están vinculados únicamente a sus respectivas salas privadas de bienvenida (`Bienvenida · Alma Presente` y `Bienvenida · Iniciación Akáshica`), mientras todos los espacios de contenidos en construcción permanecen secretos. Quien compre el Plan Anual verá ambas salas de bienvenida; quien compre Trimestral solo la de Alma Presente; quien compre Iniciación solo la de Iniciación.
@@ -59,10 +59,11 @@ TUS FECHAS CLAVE DE ENERO 2027
 
 ---
 
-PARA NO PERDERTE EL AVISO DE APERTURA
+PARA NO PERDERTE NADA Y PREPARAR TU ACCESO
 
-• Guarda este correo oficial en tus contactos: hola@akashicrecordscommunity.com
-• Recuerda el correo con el que hiciste tu compra: será exactamente el mismo con el que entrarás a nuestra plataforma exclusiva (Circle) el 1 de enero.
+• Descarga desde hoy la app "Circle Communities" en Google Play Store (Android) o App Store (iPhone): allí tendrás alojados todos los contenidos, grabaciones y recursos de la comunidad a partir del 1 de enero.
+• Si haces clic en el botón "Accede a la plataforma" de este correo, por ahora verás tu sala de bienvenida; el 1 de enero se habilitarán automáticamente todas tus áreas completas con este mismo correo electrónico.
+• Guarda nuestro remitente oficial en tus contactos: hola@akashicrecordscommunity.com
 • Si tienes cualquier consulta o necesitas actualizar tu correo de acceso, escríbenos a hola@akashicrecordscommunity.com y nuestro equipo te ayudará a la brevedad.
 
 Gracias por regalarte un año entero de presencia, escucha y acompañamiento. Nos espera un 2027 muy especial en comunidad.
@@ -107,10 +108,11 @@ TUS FECHAS CLAVE DE ENERO 2027
 
 ---
 
-PARA NO PERDERTE EL AVISO DE APERTURA
+PARA NO PERDERTE NADA Y PREPARAR TU ACCESO
 
-• Guarda este correo oficial en tus contactos: hola@akashicrecordscommunity.com
-• Recuerda el correo con el que realizaste tu inscripción: será exactamente el mismo con el que ingresarás a nuestra plataforma exclusiva (Circle) el 1 de enero.
+• Descarga desde hoy la app "Circle Communities" en Google Play Store (Android) o App Store (iPhone): allí tendrás alojados todos los contenidos, grabaciones y recursos de la comunidad a partir del 1 de enero.
+• Si haces clic en el botón "Accede a la plataforma" de este correo, por ahora verás tu sala de bienvenida; el 1 de enero se habilitarán automáticamente todas tus áreas completas con este mismo correo electrónico.
+• Guarda nuestro remitente oficial en tus contactos: hola@akashicrecordscommunity.com
 • Si tienes alguna duda o necesitas asistencia técnica, escríbenos directamente a hola@akashicrecordscommunity.com.
 
 Qué alegría recibirte en esta nueva etapa. Este espacio existe para acompañarte a volver a ti cada mes con calma y claridad.
@@ -159,8 +161,10 @@ Si por alguna razón no puedes asistir en vivo a alguna jornada, todas las clase
 
 ---
 
-PARA NO PERDERTE NADA
+PARA NO PERDERTE NADA Y PREPARAR TU ACCESO
 
+• Descarga desde hoy la app "Circle Communities" en Google Play Store (Android) o App Store (iPhone): allí tendrás alojados tu manual, meditaciones, grabaciones y todos los materiales de la iniciación a partir del 1 de enero.
+• Si haces clic en el botón "Accede a la plataforma" de este correo, por ahora verás tu sala de bienvenida; el 1 de enero se habilitarán automáticamente todos los materiales con este mismo correo electrónico.
 • Agrega hola@akashicrecordscommunity.com a tus contactos seguros para recibir el aviso del 1 de enero sin demoras.
 • Recuerda que cuentas con un crédito a favor de $150 USD si decides continuar en el Pase Anual de Alma Presente antes del 31 de enero de 2027.
 • Si tienes cualquier consulta sobre tu inscripción o correo de acceso, escríbenos a hola@akashicrecordscommunity.com.

@@ -7,8 +7,8 @@ export interface PaymentMethodBadgesProps {
 }
 
 /**
- * High-fidelity vector logos for official payment methods
- * Visa, Mastercard, AMEX, PayPal, Mercado Pago, OXXO, SPEI.
+ * Vector payment badges aligned with active Stripe/Circle payment methods:
+ * Visa, Mastercard, AMEX, Apple Pay, and Google Pay.
  */
 function VisaLogo({ className = "h-3.5 w-auto" }: { className?: string }) {
   return (
@@ -67,108 +67,29 @@ function AmexLogo({ className = "h-3.5 w-auto" }: { className?: string }) {
   );
 }
 
-function PaypalLogo({ className = "h-3.5 w-auto" }: { className?: string }) {
+function ApplePayBadge({ compact }: { readonly compact: boolean }) {
   return (
-    <svg
-      viewBox="0 0 36 20"
-      className={className}
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      role="img"
-      aria-label="PayPal"
+    <span
+      className={`font-sans font-semibold tracking-tight text-plum-950 leading-none select-none ${
+        compact ? "text-[10px]" : "text-[11px]"
+      }`}
+      aria-label="Apple Pay"
     >
-      <path
-        d="M13.2 3.5H7.5c-.5 0-.9.4-1 .9L4 16.8c-.1.3.2.6.5.6h2.9l.8-5c.1-.4.4-.7.9-.7h1.8c3.2 0 5.4-1.5 6-4.6.3-1.4 0-2.4-.7-3-.9-.8-2.3-1.1-4-1.1z"
-        fill="#003087"
-      />
-      <path
-        d="M18.8 8.8c-.5 2.8-2.6 4.2-5.4 4.2h-1.8c-.4 0-.7.3-.8.7l-.9 5.5c-.1.3.2.6.5.6h3.2c.4 0 .8-.3.9-.7l.7-4.3c.1-.4.4-.7.9-.7h1.2c2.6 0 4.6-1.1 5.2-3.8.3-1.2.1-2.2-.5-2.8-.2-.3-.5-.5-.8-.7.2.5.1 1.1-.3 1.7z"
-        fill="#0079C1"
-      />
-    </svg>
+      Apple Pay
+    </span>
   );
 }
 
-function MercadoPagoLogo({ className = "h-3.5 w-auto" }: { className?: string }) {
+function GooglePayBadge({ compact }: { readonly compact: boolean }) {
   return (
-    <svg
-      viewBox="0 0 38 20"
-      className={className}
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      role="img"
-      aria-label="Mercado Pago"
+    <span
+      className={`font-sans font-semibold tracking-tight text-plum-950 leading-none select-none ${
+        compact ? "text-[10px]" : "text-[11px]"
+      }`}
+      aria-label="Google Pay"
     >
-      <rect width="38" height="20" rx="3" fill="#009EE3" />
-      {/* Handshake icon stylized */}
-      <path
-        d="M12 9.5c.8-.8 2.1-.8 2.9 0l1.3 1.3 3.6-3.6c.8-.8 2.1-.8 2.9 0l3.3 3.3c.8.8.8 2.1 0 2.9l-4.5 4.5c-.8.8-2.1.8-2.9 0l-1.3-1.3-1.3 1.3c-.8.8-2.1.8-2.9 0L9 13.9c-.8-.8-.8-2.1 0-2.9L12 9.5z"
-        fill="#FFFFFF"
-      />
-      <circle cx="14" cy="11.5" r="1.2" fill="#009EE3" />
-      <circle cx="24" cy="11.5" r="1.2" fill="#009EE3" />
-    </svg>
-  );
-}
-
-function OxxoLogo({ className = "h-3.5 w-auto" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 40 18"
-      className={className}
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      role="img"
-      aria-label="OXXO"
-    >
-      <rect width="40" height="18" rx="3" fill="#E21836" />
-      <rect x="2" y="7" width="36" height="4" fill="#F9A01B" />
-      <text
-        x="20"
-        y="13"
-        fill="#FFFFFF"
-        fontFamily="sans-serif"
-        fontWeight="900"
-        fontSize="10"
-        letterSpacing="0.8"
-        textAnchor="middle"
-      >
-        OXXO
-      </text>
-    </svg>
-  );
-}
-
-function SpeiLogo({ className = "h-3.5 w-auto" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 38 18"
-      className={className}
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      role="img"
-      aria-label="SPEI"
-    >
-      <rect width="38" height="18" rx="3" fill="#1B365D" />
-      <text
-        x="19"
-        y="12.5"
-        fill="#FFFFFF"
-        fontFamily="sans-serif"
-        fontWeight="800"
-        fontSize="8.5"
-        letterSpacing="0.6"
-        textAnchor="middle"
-      >
-        SPEI
-      </text>
-      <path
-        d="M6 14.5c4-1.2 9-1.2 13 0"
-        stroke="#00C48C"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-      />
-    </svg>
+      Google Pay
+    </span>
   );
 }
 
@@ -190,73 +111,49 @@ export default function PaymentMethodBadges({
         className={`flex items-center flex-wrap gap-1.5 ${alignClass} ${className}`}
         aria-label="Métodos de pago admitidos"
       >
-        {/* Visa */}
-        <div className="h-6 px-1.5 py-0.5 rounded bg-white border border-border-default/60 shadow-2xs flex items-center justify-center hover:border-gold-500/50 transition-colors">
+        <div className="h-6 px-1.5 py-0.5 rounded bg-surface-page border border-border-default/60 shadow-2xs flex items-center justify-center hover:border-gold-500/50 transition-colors">
           <VisaLogo className="h-3 w-auto" />
         </div>
-        {/* Mastercard */}
-        <div className="h-6 px-1.5 py-0.5 rounded bg-white border border-border-default/60 shadow-2xs flex items-center justify-center hover:border-gold-500/50 transition-colors">
+        <div className="h-6 px-1.5 py-0.5 rounded bg-surface-page border border-border-default/60 shadow-2xs flex items-center justify-center hover:border-gold-500/50 transition-colors">
           <MastercardLogo className="h-3.5 w-auto" />
         </div>
-        {/* AMEX */}
-        <div className="h-6 px-1.5 py-0.5 rounded bg-white border border-border-default/60 shadow-2xs flex items-center justify-center hover:border-gold-500/50 transition-colors">
+        <div className="h-6 px-1.5 py-0.5 rounded bg-surface-page border border-border-default/60 shadow-2xs flex items-center justify-center hover:border-gold-500/50 transition-colors">
           <AmexLogo className="h-3.5 w-auto" />
         </div>
-        {/* PayPal */}
-        <div className="h-6 px-1.5 py-0.5 rounded bg-white border border-border-default/60 shadow-2xs flex items-center justify-center hover:border-gold-500/50 transition-colors">
-          <PaypalLogo className="h-3.5 w-auto" />
+        <div className="h-6 px-2 py-0.5 rounded bg-surface-page border border-border-default/60 shadow-2xs flex items-center justify-center hover:border-gold-500/50 transition-colors">
+          <ApplePayBadge compact={true} />
         </div>
-        {/* Mercado Pago */}
-        <div className="h-6 px-1.5 py-0.5 rounded bg-white border border-border-default/60 shadow-2xs flex items-center justify-center hover:border-gold-500/50 transition-colors">
-          <MercadoPagoLogo className="h-3.5 w-auto" />
-        </div>
-        {/* OXXO */}
-        <div className="h-6 px-1.5 py-0.5 rounded bg-white border border-border-default/60 shadow-2xs flex items-center justify-center hover:border-gold-500/50 transition-colors">
-          <OxxoLogo className="h-3 w-auto" />
-        </div>
-        {/* SPEI */}
-        <div className="h-6 px-1.5 py-0.5 rounded bg-white border border-border-default/60 shadow-2xs flex items-center justify-center hover:border-gold-500/50 transition-colors">
-          <SpeiLogo className="h-3 w-auto" />
+        <div className="h-6 px-2 py-0.5 rounded bg-surface-page border border-border-default/60 shadow-2xs flex items-center justify-center hover:border-gold-500/50 transition-colors">
+          <GooglePayBadge compact={true} />
         </div>
       </div>
     );
   }
 
-  // Full / showcase variant (for trust footer card)
   return (
     <div className={`flex flex-col gap-2 ${className}`}>
-      <div className={`flex items-center flex-wrap gap-2 ${alignClass}`}>
-        {/* Visa */}
-        <div className="h-7 px-2 py-1 rounded-md bg-white border border-border-default/70 shadow-2xs flex items-center justify-center gap-1 hover:border-gold-500 transition-colors">
+      <div
+        className={`flex items-center flex-wrap gap-2 ${alignClass}`}
+        aria-label="Métodos de pago admitidos"
+      >
+        <div className="h-7 px-2 py-1 rounded-md bg-surface-page border border-border-default/70 shadow-2xs flex items-center justify-center gap-1 hover:border-gold-500 transition-colors">
           <VisaLogo className="h-3.5 w-auto" />
         </div>
-        {/* Mastercard */}
-        <div className="h-7 px-2 py-1 rounded-md bg-white border border-border-default/70 shadow-2xs flex items-center justify-center gap-1 hover:border-gold-500 transition-colors">
+        <div className="h-7 px-2 py-1 rounded-md bg-surface-page border border-border-default/70 shadow-2xs flex items-center justify-center gap-1 hover:border-gold-500 transition-colors">
           <MastercardLogo className="h-4 w-auto" />
         </div>
-        {/* AMEX */}
-        <div className="h-7 px-2 py-1 rounded-md bg-white border border-border-default/70 shadow-2xs flex items-center justify-center gap-1 hover:border-gold-500 transition-colors">
-          <AmexLogo className="h-4 w-auto" />
+        <div className="h-7 px-2 py-1 rounded-md bg-surface-page border border-border-default/70 shadow-2xs flex items-center justify-center gap-1 hover:border-gold-500 transition-colors">
+          <AmexLogo className="h-3.5 w-auto" />
         </div>
-        {/* PayPal */}
-        <div className="h-7 px-2 py-1 rounded-md bg-white border border-border-default/70 shadow-2xs flex items-center justify-center gap-1 hover:border-gold-500 transition-colors">
-          <PaypalLogo className="h-4 w-auto" />
+        <div className="h-7 px-2.5 py-1 rounded-md bg-surface-page border border-border-default/70 shadow-2xs flex items-center justify-center hover:border-gold-500 transition-colors">
+          <ApplePayBadge compact={false} />
         </div>
-        {/* Mercado Pago */}
-        <div className="h-7 px-2 py-1 rounded-md bg-white border border-border-default/70 shadow-2xs flex items-center justify-center gap-1 hover:border-gold-500 transition-colors">
-          <MercadoPagoLogo className="h-4 w-auto" />
-        </div>
-        {/* OXXO */}
-        <div className="h-7 px-2 py-1 rounded-md bg-white border border-border-default/70 shadow-2xs flex items-center justify-center gap-1 hover:border-gold-500 transition-colors">
-          <OxxoLogo className="h-3.5 w-auto" />
-        </div>
-        {/* SPEI */}
-        <div className="h-7 px-2 py-1 rounded-md bg-white border border-border-default/70 shadow-2xs flex items-center justify-center gap-1 hover:border-gold-500 transition-colors">
-          <SpeiLogo className="h-3.5 w-auto" />
+        <div className="h-7 px-2.5 py-1 rounded-md bg-surface-page border border-border-default/70 shadow-2xs flex items-center justify-center hover:border-gold-500 transition-colors">
+          <GooglePayBadge compact={false} />
         </div>
       </div>
-      <p className="text-[11px] font-body text-plum-600/80 font-light">
-        Tarjetas internacionales y métodos locales en efectivo y transferencia bancaria directa.
+      <p className="text-[11px] font-body text-text-secondary font-light">
+        Tarjetas internacionales de crédito y débito, Apple Pay y Google Pay.
       </p>
     </div>
   );
