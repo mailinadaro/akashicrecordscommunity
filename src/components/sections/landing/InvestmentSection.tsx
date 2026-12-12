@@ -82,7 +82,7 @@ export default function InvestmentSection({
                           <Check className="w-2.5 h-2.5 stroke-[2.5]" aria-hidden="true" />
                         </span>
                         <span className="type-body text-plum-600">
-                          <strong className="font-semibold text-plum-950">Grabaciones en Circle durante 3 meses</strong> desde el 11 de enero de 2027.
+                          <strong className="font-semibold text-plum-950">Grabaciones en Circle durante 3 meses</strong> desde el 1 de enero de 2027.
                         </span>
                       </li>
                     </ul>
@@ -152,7 +152,7 @@ export default function InvestmentSection({
                           <Check className="w-2.5 h-2.5 stroke-[2.5]" aria-hidden="true" />
                         </span>
                         <span className="type-body text-plum-600">
-                          Acceso al <strong className="font-semibold text-plum-950">espacio comunitario en Circle</strong> por 3 meses (desde el 11 de enero de 2027).
+                          Acceso al <strong className="font-semibold text-plum-950">espacio comunitario en Circle</strong> por 3 meses (desde el 1 de enero de 2027).
                         </span>
                       </li>
                     </ul>
@@ -185,7 +185,7 @@ export default function InvestmentSection({
         <div className="flex flex-col items-center gap-1.5 pt-1">
           <span className="text-xs font-body text-plum-600 font-light flex items-start sm:items-center justify-center gap-1.5 leading-snug">
             <Lock className="w-3.5 h-3.5 text-gold-700 shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
-            <span>Pago seguro vía Hotmart · Acceso a materiales el 11 de enero de 2027</span>
+            <span>Pago seguro a través de Circle · Acceso a materiales el 1 de enero de 2027</span>
           </span>
           <PaymentMethodBadges variant="compact" align="center" />
         </div>
@@ -383,7 +383,7 @@ export default function InvestmentSection({
         <div className="flex flex-col items-center gap-1.5 pt-1">
           <span className="text-xs font-body text-plum-950/85 font-normal flex items-start sm:items-center justify-center gap-1.5 leading-snug">
             <Lock className="w-3.5 h-3.5 text-gold-700 shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
-            <span>Pago seguro vía Hotmart · Facturación anual garantizada</span>
+            <span>Pago seguro a través de Circle · Facturación anual garantizada</span>
           </span>
           <PaymentMethodBadges variant="compact" align="center" />
         </div>

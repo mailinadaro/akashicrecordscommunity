@@ -67,7 +67,7 @@ export default function LiveProductThankYou({
           {/* Header de Confirmación Editorial */}
           <HeaderConfirmation
             kicker="¡Tu lugar está confirmado!"
-            title="Bienvenida a tu Iniciación Akáshica: El Camino de Regreso a tu Alma"
+            title="Bienvenido a tu Iniciación Akáshica: El Camino de Regreso a tu Alma"
             paragraphs={[
               "Elegiste abrir un nuevo espacio de exploración y conexión con tu mundo interior.",
               "Durante las próximas tres semanas vamos a recorrer juntas un camino de aprendizaje y práctica para que puedas conocer los Registros Akáshicos, aprender a acceder a ellos y realizar tus primeras lecturas personales.",

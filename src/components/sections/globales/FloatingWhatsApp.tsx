@@ -35,12 +35,14 @@ export default function FloatingWhatsApp({
 }: FloatingWhatsAppProps) {
   const pathname = usePathname();
 
-  // Aislamiento del Portal administrativo y Opt-in / Thank You de Entre Dos Ciclos
+  // Aislamiento del Portal administrativo y páginas post-compra con comunidad WhatsApp propia
   if (
     pathname?.startsWith("/portal") ||
     pathname?.startsWith("/entre-ciclos") ||
     pathname?.startsWith("/entre-dos-ciclos") ||
-    pathname?.startsWith("/thank-you/entre-dos-ciclos")
+    pathname?.startsWith("/thank-you/entre-dos-ciclos") ||
+    pathname?.startsWith("/thank-you/alma-presente") ||
+    pathname?.startsWith("/thank-you/iniciacion")
   ) {
     return null;
   }

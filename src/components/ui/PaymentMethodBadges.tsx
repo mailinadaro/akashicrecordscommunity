@@ -8,7 +8,7 @@ export interface PaymentMethodBadgesProps {
 
 /**
  * High-fidelity vector logos for official payment methods
- * Supported by Hotmart: Visa, Mastercard, AMEX, PayPal, Mercado Pago, OXXO, SPEI.
+ * Visa, Mastercard, AMEX, PayPal, Mercado Pago, OXXO, SPEI.
  */
 function VisaLogo({ className = "h-3.5 w-auto" }: { className?: string }) {
   return (
@@ -188,7 +188,7 @@ export default function PaymentMethodBadges({
     return (
       <div
         className={`flex items-center flex-wrap gap-1.5 ${alignClass} ${className}`}
-        aria-label="Métodos de pago admitidos por Hotmart"
+        aria-label="Métodos de pago admitidos"
       >
         {/* Visa */}
         <div className="h-6 px-1.5 py-0.5 rounded bg-white border border-border-default/60 shadow-2xs flex items-center justify-center hover:border-gold-500/50 transition-colors">

@@ -98,14 +98,14 @@ const DEFAULT_FAQS: FAQItem[] = [
     category: "Formato, horarios y materiales",
     question: "¿Cómo accedo a Circle y qué voy a encontrar allí?",
     answer:
-      "El acceso a Circle y los materiales se habilita a partir del **11 de enero de 2027** (no hay acceso inmediato tras la compra). Ese día recibirás tus credenciales por correo para acceder a los enlaces de Zoom, grabaciones, descargables y foros.",
+      "El acceso a Circle y los materiales se habilita a partir del **1 de enero de 2027** (no hay acceso inmediato tras la compra). Al confirmar tu inscripción te sumas a nuestro grupo de WhatsApp, y el 1 de enero recibirás el aviso oficial para acceder a los enlaces de Zoom, grabaciones, descargables y foros.",
   },
   {
     id: "faq-11",
     category: "Formato, horarios y materiales",
     question: "¿Durante cuánto tiempo tengo acceso a los contenidos y grabaciones?",
     answer:
-      "Si adquieres solo la Iniciación Akáshica, el acceso en Circle dura **3 meses a partir del 11 de enero de 2027**. Con el **Pase Anual Alma Presente**, las grabaciones de la iniciación quedan disponibles **sin fecha de vencimiento** junto con tus 12 meses de comunidad activa.",
+      "Si adquieres solo la Iniciación Akáshica, el acceso en Circle dura **3 meses a partir del 1 de enero de 2027**. Con el **Pase Anual Alma Presente**, las grabaciones de la iniciación quedan disponibles **sin fecha de vencimiento** junto con tus 12 meses de comunidad activa.",
   },
   {
     id: "faq-12",
@@ -133,14 +133,14 @@ const DEFAULT_FAQS: FAQItem[] = [
     category: "Continuidad, inscripción y condiciones",
     question: "¿Qué medios de pago están disponibles?",
     answer:
-      "Las inscripciones se gestionan a través de **Hotmart**. Al ingresar al enlace de pago verás automáticamente las **opciones disponibles en tu país** (tarjetas de crédito, débito y medios locales).",
+      "Las inscripciones se gestionan de forma segura a través de nuestra plataforma en **Circle**. Al ingresar al enlace de pago verás automáticamente las **opciones disponibles en tu país** (tarjetas de crédito, débito y medios habilitados).",
   },
   {
     id: "faq-14",
     category: "Continuidad, inscripción y condiciones",
     question: "¿Existe política de reembolso o garantía?",
     answer:
-      "Tu compra está respaldada por la **garantía estándar de 7 días corridos** desde la transacción, gestionada directamente a través de Hotmart conforme a sus términos de servicio.",
+      `Tu compra está respaldada por nuestra **garantía estándar de 7 días corridos** desde la transacción. Si necesitas asistencia o solicitar una revisión dentro de ese plazo, escríbenos directamente a **${siteConfig.contact.email}**.`,
   },
   {
     id: "faq-15",

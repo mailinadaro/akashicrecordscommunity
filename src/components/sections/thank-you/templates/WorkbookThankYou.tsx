@@ -123,7 +123,7 @@ export default function WorkbookThankYou({
                   {cleanEmail && (
                     <p className="font-body text-xs sm:text-sm text-plum-950 leading-relaxed">
                       {confirmation.inboxNotePrefix}{" "}
-                      <strong className="font-semibold break-all">
+                      <strong className="font-semibold [overflow-wrap:anywhere]">
                         {cleanEmail}
                       </strong>
                       .

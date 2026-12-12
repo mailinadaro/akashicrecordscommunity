@@ -186,7 +186,7 @@ export const newsletterConfig: NewsletterPageConfig = {
   thankYou: {
     slug: "/thank-you/newsletter",
     metadata: {
-      title: "Bienvenida al Newsletter | Akashic Records Community",
+      title: "Bienvenido al Newsletter | Akashic Records Community",
       absoluteTitle: true,
       description:
         "Tu suscripción al newsletter de Akashic Records Community está confirmada. Descubre también Alma Presente, nuestra membresía de acompañamiento personal y espiritual.",
@@ -195,7 +195,7 @@ export const newsletterConfig: NewsletterPageConfig = {
         url: "/og/almaPresente.jpg",
         width: 1280,
         height: 720,
-        alt: "Bienvenida al Newsletter y Membresía Alma Presente de Akashic Records Community",
+        alt: "Bienvenido al Newsletter y Membresía Alma Presente de Akashic Records Community",
       },
       noIndex: true,
     },

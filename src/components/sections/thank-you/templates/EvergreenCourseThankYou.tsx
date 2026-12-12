@@ -22,7 +22,7 @@ export default function EvergreenCourseThankYou({
       {/* 1. Header de Confirmación */}
       <HeaderConfirmation
         kicker="¡Acceso Inmediato Concedido!"
-        title="Bienvenida al Curso de Registros Akáshicos"
+        title="Bienvenido al Curso de Registros Akáshicos"
         subtitle="Tu cuenta ha sido creada exitosamente. Ya puedes acceder a todas las lecciones grabadas y comenzar tu formación a tu ritmo."
         userEmail={userEmail}
         orderNumber={orderNumber}

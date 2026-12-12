@@ -2,16 +2,19 @@ import React from "react";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import LiveProductThankYou from "@/components/sections/thank-you/templates/IniciacionThankYou";
+import PostPurchaseRevealWrapper from "@/components/animations/PostPurchaseRevealWrapper";
+import CirclePresaleThankYou from "@/components/sections/thank-you/templates/CirclePresaleThankYou";
 import WebinarThankYou from "@/components/sections/thank-you/templates/WebinarThankYou";
 import LeadMagnetThankYou from "@/components/sections/thank-you/templates/LeadMagnetThankYou";
 import EvergreenCourseThankYou from "@/components/sections/thank-you/templates/EvergreenCourseThankYou";
-import MembershipThankYou from "@/components/sections/thank-you/templates/MembershipThankYou";
 import EntreDosCiclosThankYou from "@/components/sections/thank-you/templates/EntreDosCiclosThankYou";
 
 interface ThankYouPageProps {
   searchParams: Promise<{
     type?: string;
+    plan?: string;
+    name?: string;
+    nombre?: string;
     email?: string;
     order?: string;
   }>;
@@ -39,12 +42,12 @@ const METADATA_BY_TYPE: Record<string, { title: string; description: string }> =
       "Tu recurso gratuito ya está listo. Revisa tu bandeja de entrada y comenzá tu sintonización hoy mismo.",
   },
   evergreen: {
-    title: "¡Bienvenida a la Plataforma!",
+    title: "¡Bienvenido a la Plataforma!",
     description:
       "Tus credenciales de acceso al curso online están habilitadas. Comenzá tu recorrido a tu propio ritmo.",
   },
   membership: {
-    title: "¡Bienvenida a Alma Presente! — Pase Anual",
+    title: "¡Bienvenido a Alma Presente! — Pase Anual",
     description:
       "Tu membresía anual está activa. Ingresá a la comunidad, explora los rituales mensuales y participa de los encuentros.",
   },
@@ -75,7 +78,9 @@ export async function generateMetadata({ searchParams }: ThankYouPageProps): Pro
 }
 
 export default async function ThankYouPage({ searchParams }: ThankYouPageProps) {
-  const { type, email, order } = await searchParams;
+  const { type, plan, name, nombre, email, order } = await searchParams;
+  const userName = name || nombre;
+  const normalizedPlan = plan?.trim().toLowerCase();
 
   switch (type) {
     case "webinar":
@@ -84,13 +89,38 @@ export default async function ThankYouPage({ searchParams }: ThankYouPageProps) 
       return <LeadMagnetThankYou userEmail={email} />;
     case "evergreen":
       return <EvergreenCourseThankYou userEmail={email} orderNumber={order} />;
-    case "membership":
-      return <MembershipThankYou userEmail={email} orderNumber={order} />;
+    case "membership": {
+      const variant =
+        normalizedPlan === "anual" || normalizedPlan === "annual"
+          ? "anual"
+          : normalizedPlan === "trimestral" || normalizedPlan === "quarterly"
+            ? "trimestral"
+            : "general";
+      return (
+        <PostPurchaseRevealWrapper>
+          <CirclePresaleThankYou
+            variant={variant}
+            userName={userName}
+            userEmail={email}
+            orderNumber={order}
+          />
+        </PostPurchaseRevealWrapper>
+      );
+    }
     case "entre-dos-ciclos":
       return <EntreDosCiclosThankYou userEmail={email} />;
     case "live":
     case "iniciacion":
-      return <LiveProductThankYou userEmail={email} orderNumber={order} />;
+      return (
+        <PostPurchaseRevealWrapper>
+          <CirclePresaleThankYou
+            variant="iniciacion"
+            userName={userName}
+            userEmail={email}
+            orderNumber={order}
+          />
+        </PostPurchaseRevealWrapper>
+      );
     default:
       redirect("https://www.akashicrecordscommunity.com");
   }

@@ -23,7 +23,7 @@ export default function MembershipThankYou({
       {/* 1. Header de Confirmación */}
       <HeaderConfirmation
         kicker="¡Membresía Anual Activa!"
-        title="Bienvenida al Pase Anual Círculo Akáshico"
+        title="Bienvenido al Pase Anual Círculo Akáshico"
         subtitle="Todo tu 2027 acompañada resuelto. Tu iniciación intensiva de enero está 100% bonificada y tu santuario activo."
         userEmail={userEmail}
         orderNumber={orderNumber}

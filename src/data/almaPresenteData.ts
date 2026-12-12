@@ -628,7 +628,7 @@ export function buildPricingData(
         : "Esta modalidad incluye el **curso grabado de iniciación** y todo el acompañamiento mensual durante tus 3 meses activos.",
       ctaLabel: "QUIERO SUMARME A LA MEMBRESÍA TRIMESTRAL",
       securityNote:
-        "Pago seguro a través de Hotmart. Consulta los medios de pago disponibles en tu país.",
+        "Pago seguro a través de Circle. Consulta los medios de pago disponibles en tu país.",
     },
     annual: {
       floatingBadge: isLiveCampaign
@@ -700,7 +700,7 @@ export function buildPricingData(
         ? "QUIERO EL PASE ANUAL CON INICIACIÓN EN VIVO"
         : "QUIERO SUMARME A LA MEMBRESÍA ANUAL",
       securityNote:
-        "Pago seguro a través de Hotmart. Consulta los medios de pago y las opciones disponibles en tu país.",
+        "Pago seguro a través de Circle. Consulta los medios de pago disponibles en tu país.",
     },
   };
 }
@@ -793,8 +793,8 @@ export function buildMembershipFaqs(
       category: "Acceso a Circle, pagos y condiciones",
       question: "¿Cómo accedo a Circle una vez que realizo mi inscripción?",
       paragraphs: [
-        "Una vez confirmada tu inscripción en Hotmart, recibirás **un correo electrónico con las instrucciones** para activar tu perfil en Circle, nuestro espacio privado de comunidad y contenidos.",
-        "Podrás acceder desde tu **computadora o desde la aplicación móvil de Circle**.",
+        "Una vez confirmada tu inscripción en Circle, recibirás **un correo electrónico de bienvenida** con el acceso a nuestra comunidad de WhatsApp y todos los detalles de inicio. El **acceso completo a las áreas de miembros en Circle se habilita a partir del 1 de enero de 2027**.",
+        "Desde esa fecha podrás ingresar desde tu **computadora o desde la aplicación móvil de Circle** con el mismo correo con el que realizaste tu compra.",
       ],
     },
     {
@@ -802,7 +802,7 @@ export function buildMembershipFaqs(
       category: "Acceso a Circle, pagos y condiciones",
       question: "¿Qué medios de pago están disponibles?",
       paragraphs: [
-        "Los pagos se gestionan a través de **Hotmart**. Al ingresar al enlace de inscripción del plan que elijas, podrás consultar los **medios de pago, las monedas y las opciones de financiación** disponibles según tu país.",
+        "Los pagos se gestionan de forma segura a través de nuestra plataforma en **Circle**. Al ingresar al enlace de inscripción del plan que elijas, podrás consultar los **medios de pago y las opciones disponibles** según tu país.",
       ],
     },
     {

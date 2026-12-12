@@ -1,37 +1,37 @@
 import React from "react";
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import LiveProductThankYou from "@/components/sections/thank-you/templates/IniciacionThankYou";
+import { iniciacionConfig } from "@/config/pages/iniciacion.config";
+import PostPurchaseRevealWrapper from "@/components/animations/PostPurchaseRevealWrapper";
+import CirclePresaleThankYou from "@/components/sections/thank-you/templates/CirclePresaleThankYou";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "Bienvenida a tu Iniciación Akáshica: El Camino de Regreso a tu Alma",
-  absoluteTitle: true,
-  description:
-    "Tu lugar está confirmado para la Iniciación en vivo. Sigue los 3 pasos esenciales para activar tu acceso a Circle y agendar los encuentros.",
-  path: "/thank-you/iniciacion",
-  image: {
-    url: "/og/iniciacion-akashica.jpg",
-    width: 1280,
-    height: 720,
-    alt: "Iniciación Akáshica - Akashic Records Community",
-  },
-  noIndex: true,
-});
+export const metadata: Metadata = buildPageMetadata(
+  iniciacionConfig.onboarding.thankYouMetadata
+);
 
-interface IniciacionPageProps {
-  searchParams?: Promise<{
-    email?: string;
-    order?: string;
+interface ThankYouIniciacionPageProps {
+  readonly searchParams?: Promise<{
+    readonly name?: string;
+    readonly nombre?: string;
+    readonly email?: string;
+    readonly order?: string;
   }>;
 }
 
-export default async function ThankYouIniciacionPage({ searchParams }: IniciacionPageProps) {
+export default async function ThankYouIniciacionPage({
+  searchParams,
+}: ThankYouIniciacionPageProps) {
   const resolved = searchParams ? await searchParams : undefined;
+  const userName = resolved?.name || resolved?.nombre;
 
   return (
-    <LiveProductThankYou
-      userEmail={resolved?.email || "alumna@ejemplo.com"}
-      orderNumber={resolved?.order || "HP-8941203"}
-    />
+    <PostPurchaseRevealWrapper>
+      <CirclePresaleThankYou
+        variant="iniciacion"
+        userName={userName}
+        userEmail={resolved?.email}
+        orderNumber={resolved?.order}
+      />
+    </PostPurchaseRevealWrapper>
   );
 }
