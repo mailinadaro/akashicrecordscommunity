@@ -83,9 +83,9 @@ export const iniciacionConfig: IniciacionPageConfig = {
       buildCalendarEventLinks({
         id: "circle-apertura-iniciacion-20270101",
         badge: "Apertura de plataforma",
-        title: "Apertura de Circle · Iniciación Akáshica",
+        title: "Apertura de nuestra plataforma exclusiva (Circle) · Iniciación Akáshica",
         description:
-          "Hoy se habilita tu acceso completo en Circle con los materiales preparatorios de la Iniciación Akáshica. Revisa tu correo electrónico oficial (hola@akashicrecordscommunity.com) y la comunidad de WhatsApp.",
+          "Hoy se habilita tu acceso completo en nuestra plataforma exclusiva (Circle) con los materiales preparatorios de la Iniciación Akáshica. Revisa tu correo electrónico oficial (hola@akashicrecordscommunity.com) y el grupo de WhatsApp.",
         dateLabel: "Viernes 1 de enero de 2027",
         timeLabel: "10:00 h (horario de México)",
         location: "Circle (web y app móvil)",

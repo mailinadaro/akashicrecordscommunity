@@ -148,8 +148,8 @@ function getVariantContent(variant: CirclePresaleVariant): VariantContent {
   const baseChecklist: readonly string[] = [
     "Revisa tu bandeja de entrada (y carpetas Spam o Promociones) para guardar tu comprobante de compra y tu correo de bienvenida.",
     `Agrega ${siteConfig.contact.email} a tus contactos seguros para recibir sin demoras el aviso de apertura el 1 de enero.`,
-    "Recuerda el correo con el que realizaste tu compra: será exactamente el mismo con el que ingresarás a Circle web y a la app móvil.",
-    "Prepara una libreta dedicada para acompañarte desde los primeros encuentros de enero.",
+    "Recuerda el correo con el que realizaste tu compra: será exactamente el mismo con el que ingresarás a nuestra plataforma exclusiva en Circle (desde web o app móvil).",
+    "Prepara una libreta dedicada para los ejercicios previos en WhatsApp y los primeros encuentros de enero.",
   ];
 
   if (variant === "anual") {
@@ -159,19 +159,19 @@ function getVariantContent(variant: CirclePresaleVariant): VariantContent {
       titlePrefix: "Bienvenido a tu año en Alma Presente,",
       fallbackTitle: "Bienvenido a tu año en Alma Presente",
       subtitle:
-        "Tu lugar está confirmado por 12 meses, incluyendo tu Iniciación Akáshica en Vivo de enero. Estamos terminando de preparar las áreas de miembros en Circle para abrir las puertas el 1 de enero de 2027.",
+        "Tu lugar está confirmado por 12 meses, incluyendo tu Iniciación Akáshica en Vivo de enero. El acceso completo a nuestra plataforma exclusiva de comunidad y contenidos (Circle) se habilitará el 1 de enero de 2027.",
       whatsappTitle: "Tu primer paso hoy: únete a la comunidad de WhatsApp",
       whatsappDescription:
-        "Mientras llega el 1 de enero, este será nuestro punto de encuentro para darte la bienvenida, compartir avisos importantes y entregarte el acceso directo el día de la apertura.",
+        "Mientras llega el 1 de enero, en este grupo iremos compartiendo ejercicios previos para ir calentando motores para la membresía y la iniciación, además de darte el aviso el día de la apertura.",
       whatsappCtaLabel: "UNIRME A LA COMUNIDAD DE WHATSAPP",
       whatsappUrl: apOnboarding.whatsappCommunityUrl,
       heroImageSrc: "/tamara/tamara9.jpg",
       heroImageAlt: "Tamara Ciriza, fundadora de Alma Presente y Akashic Records Community",
       heroImagePosition: "50% 18%",
-      openingCardTitle: "Acceso completo a Circle",
+      openingCardTitle: "Nuestra plataforma exclusiva (Circle)",
       openingCardDate: apOnboarding.circleAccessDateLabel,
       openingCardNote:
-        "Estamos cuidando cada detalle de tus áreas de miembros. No necesitas realizar ningún pago adicional ni crear otra cuenta.",
+        "Allí vivirán tus encuentros, grabaciones y recursos. Tu acceso se habilitará automáticamente el 1 de enero con el mismo correo de tu compra, sin pagos adicionales ni otra cuenta.",
       timelineHeading: "Qué sucederá de aquí a enero",
       timelineIntro:
         "Tu compra ya está registrada de forma segura. Este es el recorrido simple y ordenado para vivir el inicio de tu año en comunidad:",
@@ -179,17 +179,17 @@ function getVariantContent(variant: CirclePresaleVariant): VariantContent {
         {
           stepNumber: "01",
           dateLabel: "Hoy",
-          title: "Confirmación y bienvenida en WhatsApp",
+          title: "Ejercicios previos en WhatsApp",
           description:
-            "Ingresa ahora a la comunidad de WhatsApp de Alma Presente y también al grupo exclusivo de tu Iniciación en Vivo que encuentras justo debajo.",
+            "Ingresa ahora a la comunidad de WhatsApp de Alma Presente (donde iremos compartiendo ejercicios previos para calentar motores) y al grupo de tu Iniciación en Vivo.",
           surfaceClass: "bg-surface-page border-border-default",
         },
         {
           stepNumber: "02",
           dateLabel: "1 de enero de 2027",
-          title: "Apertura de tus áreas en Circle",
+          title: "Habilitación de nuestra plataforma exclusiva (Circle)",
           description:
-            "Te enviaremos un correo oficial habilitando todos tus espacios de Membresía e Iniciación en Circle, desde computadora o aplicación móvil.",
+            "Te enviaremos un correo oficial habilitando todos tus espacios de Membresía e Iniciación en Circle, nuestra plataforma privada accesible desde web o app móvil.",
           surfaceClass: "bg-surface-tertiary/85 border-gold-400/35",
         },
         {
@@ -205,29 +205,29 @@ function getVariantContent(variant: CirclePresaleVariant): VariantContent {
         heading: "Tu bonus incluido: Iniciación Akáshica en Vivo",
         datesLine: "Sábados 16, 23 y 30 de enero de 2027 · 10:00 a 13:00 h (México) · Zoom",
         description:
-          "Al elegir el Plan Anual tienes bonificada tu participación en las tres jornadas en vivo con Tamara. Para recibir los enlaces de Zoom y consignas específicas de esas clases, únete también al grupo exclusivo de Iniciación:",
+          "Al elegir el Plan Anual tienes bonificada tu participación en las tres jornadas en vivo con Tamara. Súmate también al grupo exclusivo de Iniciación para recibir ejercicios previos, consignas y los enlaces de Zoom:",
         highlights: [
-          "3 encuentros en vivo por Zoom con Tamara Ciriza y grabaciones en Circle.",
+          "3 encuentros en vivo por Zoom con Tamara Ciriza y grabaciones en nuestra plataforma exclusiva (Circle).",
           "Manual digital El ABC Akáshico y bitácora de acompañamiento de 21 días.",
           "Meditaciones guiadas y Masterclass Era de Acuario disponibles desde el 1 de enero.",
         ],
         whatsappUrl: apOnboarding.iniciacionWhatsappCommunityUrl,
         whatsappCtaLabel: "UNIRME AL GRUPO DE INICIACIÓN",
         whatsappHelper:
-          "Grupo operativo exclusivo para avisos y enlaces de Zoom de las jornadas del 16, 23 y 30 de enero.",
+          "Grupo exclusivo para ir calentando motores con ejercicios previos y recibir los enlaces de Zoom del 16, 23 y 30 de enero.",
       },
       checklistHeading: "Cuatro detalles prácticos para tu tranquilidad",
       checklistItems: baseChecklist,
       calendarHeading: "Agenda tus fechas clave",
       calendarIntro:
-        "Bloquea desde hoy la apertura de Circle, el inicio oficial de Alma Presente y la primera jornada en vivo de tu Iniciación.",
+        "Bloquea desde hoy la apertura de nuestra plataforma exclusiva (Circle), el inicio oficial de Alma Presente y la primera jornada en vivo de tu Iniciación.",
       calendarEvents: [
         apOnboarding.calendarEvents.circleOpening,
         apOnboarding.calendarEvents.officialStart,
         apOnboarding.calendarEvents.annualInitiationDay1,
       ],
       closingQuote:
-        "Gracias por regalarte un año entero de presencia, escucha y acompañamiento. Nos espera un 2027 profundo y muy luminoso juntas.",
+        "Gracias por regalarte un año entero de presencia, escucha y acompañamiento. Nos espera un 2027 profundo y muy luminoso en comunidad.",
       closingNote: "Tamara Ciriza, fundadora de Akashic Records Community",
     };
   }
@@ -239,19 +239,19 @@ function getVariantContent(variant: CirclePresaleVariant): VariantContent {
       titlePrefix: "Bienvenido a Alma Presente,",
       fallbackTitle: "Bienvenido a Alma Presente",
       subtitle:
-        "Tu Membresía Trimestral está confirmada. Estamos terminando de preparar cada espacio dentro de Circle para habilitar tu acceso completo el 1 de enero de 2027.",
+        "Tu Membresía Trimestral está confirmada. El acceso completo a nuestra plataforma exclusiva de comunidad y contenidos (Circle) se habilitará el 1 de enero de 2027.",
       whatsappTitle: "Tu primer paso hoy: únete a la comunidad de WhatsApp",
       whatsappDescription:
-        "Mientras llega el 1 de enero, te acompañamos desde nuestra comunidad privada de WhatsApp con avisos de apertura y todo lo necesario para comenzar con calma.",
+        "Mientras llega el 1 de enero, en este grupo iremos compartiendo ejercicios previos para ir calentando motores para la membresía y te avisaremos en cuanto abramos la plataforma.",
       whatsappCtaLabel: "UNIRME A LA COMUNIDAD DE WHATSAPP",
       whatsappUrl: apOnboarding.whatsappCommunityUrl,
       heroImageSrc: "/tamara/tamara9.jpg",
       heroImageAlt: "Tamara Ciriza, fundadora de Alma Presente y Akashic Records Community",
       heroImagePosition: "50% 18%",
-      openingCardTitle: "Acceso completo a Circle",
+      openingCardTitle: "Nuestra plataforma exclusiva (Circle)",
       openingCardDate: apOnboarding.circleAccessDateLabel,
       openingCardNote:
-        "Estamos construyendo tus áreas de miembros con detalle. El 1 de enero se habilitarán automáticamente con el mismo correo de tu compra.",
+        "Allí encontrarás tus encuentros, grabaciones y recursos. Tu acceso se habilitará automáticamente ese día con el mismo correo de tu compra.",
       timelineHeading: "Qué sucederá de aquí a enero",
       timelineIntro:
         "Tu lugar ya está asegurado. Estos son los tres momentos clave para vivir tus primeros meses en Alma Presente:",
@@ -259,17 +259,17 @@ function getVariantContent(variant: CirclePresaleVariant): VariantContent {
         {
           stepNumber: "01",
           dateLabel: "Hoy",
-          title: "Confirmación y bienvenida en WhatsApp",
+          title: "Ejercicios previos en WhatsApp",
           description:
-            "Sumarte a la comunidad de WhatsApp te garantiza recibir la bienvenida previa y el enlace directo en cuanto abramos Circle.",
+            "Súmate a la comunidad de WhatsApp de Alma Presente, donde compartiremos ejercicios previos para calentar motores y el aviso directo el día de la apertura.",
           surfaceClass: "bg-surface-page border-border-default",
         },
         {
           stepNumber: "02",
           dateLabel: "1 de enero de 2027",
-          title: "Apertura de Circle y curso grabado",
+          title: "Habilitación de nuestra plataforma exclusiva (Circle)",
           description:
-            "Se habilita tu acceso completo en Circle (web y app móvil), incluyendo el curso grabado de Iniciación a los Registros Akáshicos a tu ritmo.",
+            "Se habilita tu acceso completo en Circle (web y app móvil), incluyendo el curso grabado de Iniciación a los Registros Akáshicos para recorrer a tu ritmo.",
           surfaceClass: "bg-surface-tertiary/85 border-gold-400/35",
         },
         {
@@ -285,7 +285,7 @@ function getVariantContent(variant: CirclePresaleVariant): VariantContent {
       checklistItems: baseChecklist,
       calendarHeading: "Agenda tus fechas clave",
       calendarIntro:
-        "Reserva en tu calendario la apertura de Circle y el inicio oficial de Alma Presente para comenzar el año acompañada.",
+        "Reserva en tu calendario la apertura de nuestra plataforma exclusiva (Circle) y el inicio oficial de Alma Presente.",
       calendarEvents: [
         apOnboarding.calendarEvents.circleOpening,
         apOnboarding.calendarEvents.officialStart,
@@ -303,37 +303,37 @@ function getVariantContent(variant: CirclePresaleVariant): VariantContent {
       titlePrefix: "Bienvenido a tu Iniciación Akáshica,",
       fallbackTitle: "Bienvenido a tu Iniciación Akáshica",
       subtitle:
-        "Tu lugar para las tres jornadas en vivo de enero está confirmado. Estamos preparando tu área de alumna en Circle, cuyo acceso completo se habilitará el 1 de enero de 2027.",
+        "Tu lugar para las tres jornadas en vivo de enero está confirmado. El acceso completo a nuestra plataforma exclusiva de formación y comunidad (Circle) se habilitará el 1 de enero de 2027.",
       whatsappTitle: "Tu primer paso hoy: únete al grupo de WhatsApp de Iniciación",
       whatsappDescription:
-        "Mientras llega el 1 de enero, este grupo será el canal oficial para compartir novedades previas, avisos de apertura en Circle y los recordatorios de tus encuentros por Zoom.",
+        "Mientras llega el 1 de enero, en este grupo iremos compartiendo ejercicios previos para ir calentando motores para la iniciación, además de los avisos de apertura y los enlaces de Zoom.",
       whatsappCtaLabel: "UNIRME AL GRUPO DE WHATSAPP",
       whatsappUrl: iniOnboarding.whatsappCommunityUrl,
       heroImageSrc: "/tamara/tamara10.jpg",
       heroImageAlt: "Tamara Ciriza guiando un encuentro de Iniciación Akáshica",
       heroImagePosition: "50% 22%",
-      openingCardTitle: "Acceso a materiales en Circle",
+      openingCardTitle: "Nuestra plataforma exclusiva (Circle)",
       openingCardDate: iniOnboarding.circleAccessDateLabel,
       openingCardNote:
-        "El 1 de enero recibirás el aviso oficial para ingresar a Circle y descargar tu manual El ABC Akáshico y materiales preparatorios.",
+        "Allí encontrarás tu manual El ABC Akáshico, meditaciones, grabaciones y enlaces de Zoom. Tu acceso se habilitará ese día con el mismo correo de tu compra.",
       timelineHeading: "Tu recorrido de preparación hacia enero",
       timelineIntro:
-        "Todo está organizado paso a paso para que llegues serena y lista a nuestra primera jornada en vivo:",
+        "Todo está organizado paso a paso para que llegues con calma y preparación a nuestra primera jornada en vivo:",
       milestones: [
         {
           stepNumber: "01",
           dateLabel: "Hoy",
-          title: "Ingreso al grupo de WhatsApp",
+          title: "Ejercicios previos en WhatsApp",
           description:
-            "Únete al grupo privado de Iniciación Akáshica para recibir la bienvenida previa y todos los avisos importantes antes de comenzar.",
+            "Únete al grupo privado de Iniciación Akáshica para ir calentando motores con ejercicios previos y recibir todos los avisos antes de comenzar.",
           surfaceClass: "bg-surface-page border-border-default",
         },
         {
           stepNumber: "02",
           dateLabel: "1 de enero de 2027",
-          title: "Habilitación de tu aula en Circle",
+          title: "Habilitación de nuestra plataforma exclusiva (Circle)",
           description:
-            "Abrimos tu espacio privado en Circle con el manual digital El ABC Akáshico, meditaciones preparatorias, bitácora y detalles de Zoom.",
+            "Se habilita tu espacio privado en Circle con el manual digital El ABC Akáshico, meditaciones preparatorias, bitácora y detalles de Zoom.",
           surfaceClass: "bg-surface-tertiary/85 border-gold-400/35",
         },
         {
@@ -341,7 +341,7 @@ function getVariantContent(variant: CirclePresaleVariant): VariantContent {
           dateLabel: "16, 23 y 30 de enero",
           title: "Tres sábados de formación en vivo",
           description:
-            "Nos encontramos por Zoom de 10:00 a 13:30 h (horario de México). Si no puedes asistir a alguna jornada, la grabación queda disponible en Circle.",
+            "Nos encontramos por Zoom de 10:00 a 13:30 h (horario de México). Si no puedes asistir a alguna jornada, la grabación queda disponible en nuestra plataforma exclusiva (Circle).",
           surfaceClass: "bg-surface-lavender/80 border-plum-600/20",
         },
       ],
@@ -359,7 +359,7 @@ function getVariantContent(variant: CirclePresaleVariant): VariantContent {
       checklistItems: baseChecklist,
       calendarHeading: "Agenda la apertura y tus encuentros en vivo",
       calendarIntro:
-        "Guarda desde hoy en tu calendario la apertura de Circle y las tres jornadas en vivo de enero.",
+        "Guarda desde hoy en tu calendario la apertura de nuestra plataforma exclusiva (Circle) y las tres jornadas en vivo de enero.",
       calendarEvents: iniOnboarding.calendarEvents,
       closingQuote:
         "Elegiste abrir un espacio sagrado de escucha con tu alma. Será un honor acompañarte paso a paso en esta iniciación.",
@@ -373,37 +373,37 @@ function getVariantContent(variant: CirclePresaleVariant): VariantContent {
     titlePrefix: "Bienvenido a Alma Presente,",
     fallbackTitle: "Bienvenido a Alma Presente",
     subtitle:
-      "Tu lugar en nuestra comunidad está confirmado. Estamos preparando las áreas de miembros en Circle para habilitar el acceso completo el 1 de enero de 2027.",
+      "Tu lugar en nuestra comunidad está confirmado. El acceso completo a nuestra plataforma exclusiva de comunidad y contenidos (Circle) se habilitará el 1 de enero de 2027.",
     whatsappTitle: "Tu primer paso hoy: únete a la comunidad de WhatsApp",
     whatsappDescription:
-      "Mientras abrimos las puertas de Circle el 1 de enero, este será nuestro punto de encuentro para recibirte y compartir los avisos de apertura.",
+      "Mientras llega el 1 de enero, en este grupo iremos compartiendo ejercicios previos para ir calentando motores para la membresía y te avisaremos el día de la apertura.",
     whatsappCtaLabel: "UNIRME A LA COMUNIDAD DE WHATSAPP",
     whatsappUrl: apOnboarding.whatsappCommunityUrl,
     heroImageSrc: "/tamara/tamara9.jpg",
     heroImageAlt: "Tamara Ciriza, fundadora de Alma Presente y Akashic Records Community",
     heroImagePosition: "50% 18%",
-    openingCardTitle: "Acceso completo a Circle",
+    openingCardTitle: "Nuestra plataforma exclusiva (Circle)",
     openingCardDate: apOnboarding.circleAccessDateLabel,
     openingCardNote:
-      "El 1 de enero recibirás el aviso oficial de apertura en el mismo correo electrónico con el que realizaste tu inscripción.",
+      "Allí vivirán tus encuentros, grabaciones y recursos. El 1 de enero recibirás el aviso oficial en el mismo correo de tu compra.",
     timelineHeading: "Qué sucederá de aquí a enero",
     timelineIntro:
-      "Tu compra está confirmada. Estos son los tres momentos clave hasta comenzar juntas el 2027:",
+      "Tu compra está confirmada. Estos son los tres momentos clave hasta comenzar el 2027 en comunidad:",
     milestones: [
       {
         stepNumber: "01",
         dateLabel: "Hoy",
-        title: "Confirmación y bienvenida en WhatsApp",
+        title: "Ejercicios previos en WhatsApp",
         description:
-          "Únete hoy mismo a la comunidad privada de WhatsApp de Alma Presente para recibir los avisos previos y estar conectada desde el día uno.",
+          "Únete hoy mismo a la comunidad privada de WhatsApp de Alma Presente para recibir ejercicios previos, calentar motores y estar al tanto de la apertura.",
         surfaceClass: "bg-surface-page border-border-default",
       },
       {
         stepNumber: "02",
         dateLabel: "1 de enero de 2027",
-        title: "Apertura de tus áreas en Circle",
+        title: "Habilitación de nuestra plataforma exclusiva (Circle)",
         description:
-          "Habilitamos tu acceso completo en Circle (web y app móvil) con todos tus espacios de comunidad, grabaciones y recursos.",
+          "Se habilita tu acceso completo en Circle (web y app móvil) con todos tus espacios de comunidad, grabaciones y recursos.",
         surfaceClass: "bg-surface-tertiary/85 border-gold-400/35",
       },
       {
@@ -419,7 +419,7 @@ function getVariantContent(variant: CirclePresaleVariant): VariantContent {
     checklistItems: baseChecklist,
     calendarHeading: "Agenda tus fechas clave",
     calendarIntro:
-      "Reserva desde hoy en tu calendario la apertura de Circle y el inicio oficial de la comunidad.",
+      "Reserva desde hoy en tu calendario la apertura de nuestra plataforma exclusiva (Circle) y el inicio oficial de la comunidad.",
     calendarEvents: [
       apOnboarding.calendarEvents.circleOpening,
       apOnboarding.calendarEvents.officialStart,

@@ -35,7 +35,7 @@ Hola,
 
 ¡Qué alegría recibirte! Tu inscripción al Plan Anual de Alma Presente ya está 100% confirmada, incluyendo tu participación bonificada en la Iniciación Akáshica en Vivo de enero.
 
-En este momento estamos terminando de preparar con todo cuidado nuestras áreas de miembros dentro de Circle, la plataforma privada donde vivirá nuestra comunidad. Por eso, tu acceso completo a Circle se habilitará a partir del 1 de enero de 2027 (no necesitas realizar ningún pago adicional ni crear otra cuenta).
+El acceso completo a nuestra plataforma exclusiva de comunidad y contenidos (Circle) se habilitará el 1 de enero de 2027. Ese día podrás ingresar automáticamente con este mismo correo electrónico (no necesitas realizar ningún pago adicional ni crear otra cuenta).
 
 ---
 
@@ -43,29 +43,29 @@ PASO 1 (HOY): ÚNETE A NUESTRAS DOS COMUNIDADES DE WHATSAPP
 
 1. Comunidad principal de Membresía Alma Presente (tu casa durante todo el año):
 https://chat.whatsapp.com/GarAoYBy9sD5CtlyKZP4ib
-Aquí compartiremos la bienvenida previa, avisos importantes de diciembre y el enlace directo el día de la apertura de Circle.
+Mientras llega el 1 de enero, aquí iremos compartiendo ejercicios previos para ir calentando motores para la membresía, además del aviso directo el día que habilitemos la plataforma exclusiva.
 
 2. Grupo exclusivo de tu Iniciación Akáshica en Vivo (bonus incluido en tu Plan Anual):
 https://chat.whatsapp.com/Fzvzkpt4rGJLbLmzsZ239x
-Este grupo será el canal operativo para enviarte los enlaces de Zoom, recordatorios y consignas de tus tres jornadas en vivo de enero.
+En este grupo iremos calentando motores con ejercicios previos para tu iniciación y recibirás los enlaces de Zoom y consignas de tus tres jornadas en vivo de enero.
 
 ---
 
 TUS FECHAS CLAVE DE ENERO 2027
 
-• 1 de enero de 2027: Habilitación oficial de tus áreas de Membresía e Iniciación en Circle (acceso web y app móvil con el mismo correo con el que realizaste tu compra).
+• 1 de enero de 2027: Habilitación oficial de tus áreas de Membresía e Iniciación en Circle, nuestra plataforma exclusiva (acceso desde computadora o app móvil con el mismo correo de tu compra).
 • 4 de enero de 2027: Inicio oficial de la programación mensual de Alma Presente (Update Akáshico privado, meditaciones semanales los jueves, workbook mensual y Círculo de Integración).
-• 16, 23 y 30 de enero de 2027 (10:00 a 13:00 h, horario de México): Tus tres jornadas en vivo por Zoom de la Iniciación Akáshica con Tamara Ciriza. Todas quedan grabadas en Circle.
+• 16, 23 y 30 de enero de 2027 (10:00 a 13:00 h, horario de México): Tus tres jornadas en vivo por Zoom de la Iniciación Akáshica con Tamara Ciriza. Todas quedan grabadas en nuestra plataforma exclusiva (Circle).
 
 ---
 
 PARA NO PERDERTE EL AVISO DE APERTURA
 
 • Guarda este correo oficial en tus contactos: hola@akashicrecordscommunity.com
-• Recuerda el correo con el que hiciste tu compra: será exactamente el mismo con el que entrarás a Circle el 1 de enero.
+• Recuerda el correo con el que hiciste tu compra: será exactamente el mismo con el que entrarás a nuestra plataforma exclusiva (Circle) el 1 de enero.
 • Si tienes cualquier consulta o necesitas actualizar tu correo de acceso, escríbenos a hola@akashicrecordscommunity.com y nuestro equipo te ayudará a la brevedad.
 
-Gracias por regalarte un año entero de presencia, escucha y acompañamiento. Nos espera un 2027 muy especial juntas.
+Gracias por regalarte un año entero de presencia, escucha y acompañamiento. Nos espera un 2027 muy especial en comunidad.
 
 Con cariño,
 Tamara Ciriza y el equipo de Akashic Records Community
@@ -78,7 +78,7 @@ Tamara Ciriza y el equipo de Akashic Records Community
 **Dónde pegarlo:** Circle → Paywalls → **Membresía Trimestral (`192693`)** → pestaña **Post-purchase** → **Thank you email**.
 
 **Asunto sugerido:**
-`¡Bienvenido a Alma Presente! Únete a WhatsApp mientras abrimos Circle el 1 de enero`
+`¡Bienvenido a Alma Presente! Súmate a WhatsApp mientras habilitamos nuestra plataforma el 1 de enero`
 
 **Cuerpo del correo (copiar y pegar):**
 
@@ -87,7 +87,7 @@ Hola,
 
 ¡Bienvenido a Alma Presente! Tu inscripción a la Membresía Trimestral ya está 100% confirmada.
 
-En este momento estamos terminando de preparar con todo cuidado las áreas de miembros dentro de Circle, nuestra plataforma privada de comunidad y contenidos. Por eso, tu acceso completo a Circle se habilitará a partir del 1 de enero de 2027 (no necesitas realizar ningún pago adicional ni crear otra cuenta).
+El acceso completo a nuestra plataforma exclusiva de comunidad y contenidos (Circle) se habilitará el 1 de enero de 2027. Ese día podrás ingresar automáticamente con este mismo correo electrónico (no necesitas realizar ningún pago adicional ni crear otra cuenta).
 
 ---
 
@@ -96,13 +96,13 @@ PASO 1 (HOY): ÚNETE A LA COMUNIDAD DE WHATSAPP
 Mientras llega el 1 de enero, súmate hoy mismo a nuestra comunidad privada de WhatsApp de Alma Presente:
 https://chat.whatsapp.com/GarAoYBy9sD5CtlyKZP4ib
 
-Aquí te daremos la bienvenida, compartiremos los avisos previos de diciembre y te enviaremos el enlace directo en cuanto habilitemos los espacios en Circle.
+En este grupo iremos compartiendo ejercicios previos para ir calentando motores para la membresía, además de enviarte el aviso directo en cuanto habilitemos nuestra plataforma exclusiva.
 
 ---
 
 TUS FECHAS CLAVE DE ENERO 2027
 
-• 1 de enero de 2027: Habilitación de tu acceso completo en Circle (web y app móvil), incluyendo el curso grabado de Iniciación a los Registros Akáshicos para recorrer a tu ritmo.
+• 1 de enero de 2027: Habilitación de tu acceso completo en nuestra plataforma exclusiva (Circle, desde web y app móvil), incluyendo el curso grabado de Iniciación a los Registros Akáshicos para recorrer a tu ritmo.
 • 4 de enero de 2027: Inicio oficial de la programación mensual de Alma Presente (Update Akáshico privado en vivo, meditaciones semanales todos los jueves, workbook descargable y Círculo de Integración).
 
 ---
@@ -110,7 +110,7 @@ TUS FECHAS CLAVE DE ENERO 2027
 PARA NO PERDERTE EL AVISO DE APERTURA
 
 • Guarda este correo oficial en tus contactos: hola@akashicrecordscommunity.com
-• Recuerda el correo con el que realizaste tu inscripción: será exactamente el mismo con el que ingresarás a Circle el 1 de enero.
+• Recuerda el correo con el que realizaste tu inscripción: será exactamente el mismo con el que ingresarás a nuestra plataforma exclusiva (Circle) el 1 de enero.
 • Si tienes alguna duda o necesitas asistencia técnica, escríbenos directamente a hola@akashicrecordscommunity.com.
 
 Qué alegría recibirte en esta nueva etapa. Este espacio existe para acompañarte a volver a ti cada mes con calma y claridad.
@@ -135,7 +135,7 @@ Hola,
 
 ¡Bienvenido a tu Iniciación Akáshica! Tu inscripción a las tres jornadas en vivo de enero 2027 ya está 100% confirmada.
 
-Estamos terminando de preparar tu aula privada y materiales dentro de Circle, nuestra plataforma de formación. Por eso, tu acceso completo a Circle (donde encontrarás el manual digital El ABC Akáshico, meditaciones preparatorias, bitácora y grabaciones) se habilitará a partir del 1 de enero de 2027.
+El acceso completo a nuestra plataforma exclusiva de formación y comunidad (Circle, donde encontrarás el manual digital El ABC Akáshico, meditaciones preparatorias, bitácora y grabaciones) se habilitará el 1 de enero de 2027. Ese día podrás ingresar automáticamente con este mismo correo electrónico.
 
 ---
 
@@ -144,18 +144,18 @@ PASO 1 (HOY): ÚNETE AL GRUPO DE WHATSAPP DE INICIACIÓN
 Mientras llega el 1 de enero, ingresa ahora mismo al grupo privado de WhatsApp de tu Iniciación Akáshica:
 https://chat.whatsapp.com/Fzvzkpt4rGJLbLmzsZ239x
 
-A través de este grupo compartiremos la bienvenida previa, el aviso de apertura de Circle y los recordatorios con los enlaces de Zoom para cada encuentro.
+En este grupo iremos compartiendo ejercicios previos para ir calentando motores para la iniciación, el aviso de apertura de nuestra plataforma exclusiva y los recordatorios con los enlaces de Zoom para cada encuentro.
 
 ---
 
 AGENDA TUS FECHAS CLAVE DE ENERO 2027
 
-• 1 de enero de 2027: Apertura de tu aula privada en Circle con todos los materiales preparatorios (acceso web y app móvil con el mismo correo de tu compra).
+• 1 de enero de 2027: Habilitación de tu espacio en nuestra plataforma exclusiva (Circle, web y app móvil) con todos los materiales preparatorios.
 • Sábado 16 de enero de 2027 (10:00 a 13:30 h, México): Jornada 1 · Recordar y Conectar (en vivo por Zoom).
 • Sábado 23 de enero de 2027 (10:00 a 13:30 h, México): Jornada 2 · Escuchar y Calibrar (en vivo por Zoom).
 • Sábado 30 de enero de 2027 (10:00 a 13:30 h, México): Jornada 3 · Integrar y Sostener (en vivo por Zoom).
 
-Si por alguna razón no puedes asistir en vivo a alguna jornada, todas las clases quedan grabadas y disponibles en Circle dentro de las 24 horas siguientes.
+Si por alguna razón no puedes asistir en vivo a alguna jornada, todas las clases quedan grabadas y disponibles en nuestra plataforma exclusiva (Circle) dentro de las 24 horas siguientes.
 
 ---
 

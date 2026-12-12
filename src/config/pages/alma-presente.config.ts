@@ -152,9 +152,9 @@ export const almaPresenteConfig: AlmaPresentePageConfig = {
       circleOpening: buildCalendarEventLinks({
         id: "circle-apertura-alma-presente-20270101",
         badge: "Apertura de plataforma",
-        title: "Apertura de Circle · Membresía Alma Presente",
+        title: "Apertura de nuestra plataforma exclusiva (Circle) · Alma Presente",
         description:
-          "Hoy se habilita tu acceso completo a la comunidad privada Alma Presente en Circle. Revisa tu bandeja de entrada (remitente oficial: hola@akashicrecordscommunity.com) y la comunidad de WhatsApp.",
+          "Hoy se habilita tu acceso completo a nuestra plataforma exclusiva de comunidad y contenidos en Circle. Revisa tu bandeja de entrada (remitente oficial: hola@akashicrecordscommunity.com) y la comunidad de WhatsApp.",
         dateLabel: "Viernes 1 de enero de 2027",
         timeLabel: "10:00 h (horario de México)",
         location: "Circle (web y app móvil)",
