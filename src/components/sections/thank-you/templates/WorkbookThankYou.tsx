@@ -11,6 +11,7 @@ import {
 import { workbookLeadMagnetConfig } from "@/config/pages/workbook-lead-magnet.config";
 import { siteConfig } from "@/config/site.config";
 import SupportFooter from "@/components/sections/thank-you/common/SupportFooter";
+import WorkbookMockupStack from "@/components/sections/lead-magnet/WorkbookMockupStack";
 
 export interface WorkbookThankYouProps {
   readonly subscriberName?: string;
@@ -43,6 +44,7 @@ export default function WorkbookThankYou({
 }: WorkbookThankYouProps) {
   const { currentEdition, thankYou } = workbookLeadMagnetConfig;
   const { confirmation, membershipBridge, support } = thankYou;
+  const [bienvenidaPage, , ejercicioUnoPage] = currentEdition.previewPages;
 
   const cleanName = sanitizeDisplayName(subscriberName);
   const cleanEmail = sanitizeDisplayEmail(subscriberEmail);
@@ -146,17 +148,18 @@ export default function WorkbookThankYou({
             </div>
           </div>
 
-          {/* Tarjeta del Workbook (descarga directa si isPdfReady es true, o confirmación editorial de envío por email) */}
+          {/* Tarjeta del Workbook con mockup real de portada y primeras páginas */}
           <div className="cal-hero-item lg:col-span-5">
             <div className="rounded-2xl border border-gold-400/40 bg-surface-page overflow-hidden shadow-[0_22px_56px_rgba(51,30,69,0.09)] flex flex-col">
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-tertiary">
-                <Image
-                  src={currentEdition.heroImageSrc}
-                  alt={currentEdition.heroImageAlt}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 440px"
-                  className="object-cover object-center"
+              <div className="w-full border-b border-border-default/70 bg-gradient-to-b from-surface-tertiary/85 via-surface-tertiary/45 to-surface-page px-5 pt-6 pb-5">
+                <WorkbookMockupStack
+                  coverSrc={currentEdition.previewCoverSrc}
+                  coverAlt={currentEdition.previewCoverAlt}
+                  coverWidth={currentEdition.previewCoverWidth}
+                  coverHeight={currentEdition.previewCoverHeight}
+                  leftPeekPage={bienvenidaPage}
+                  rightPeekPage={ejercicioUnoPage}
+                  variant="compact"
                 />
               </div>
 
@@ -165,13 +168,17 @@ export default function WorkbookThankYou({
                   {confirmation.emailDeliveryTitle}
                 </h2>
 
-                <p className="inline-flex items-center justify-center gap-1.5 font-body text-xs text-plum-600 mb-4">
+                <p className="inline-flex items-center justify-center gap-1.5 font-body text-xs text-plum-600 mb-1">
                   <FileText
                     className="w-3.5 h-3.5 text-gold-700 shrink-0"
                     strokeWidth={1.8}
                     aria-hidden="true"
                   />
                   <span>{currentEdition.fileFormatSummary}</span>
+                </p>
+
+                <p className="font-body text-[11px] text-plum-600/80 mb-5 break-all">
+                  {currentEdition.downloadFileName}
                 </p>
 
                 {currentEdition.isPdfReady ? (

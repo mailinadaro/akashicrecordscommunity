@@ -4,13 +4,39 @@ import {
   brevoOptinSchema,
   type BrevoOptinActionResult,
   type BrevoOptinField,
+  type BrevoOptinFunnel,
   type BrevoOptinInput,
   type BrevoOptinParsed,
 } from "@/lib/schemas/brevo-optin";
 
 const BREVO_CONTACTS_ENDPOINT = "https://api.brevo.com/v3/contacts";
 const BREVO_EVENT_LIST_ID = 79;
+const DEFAULT_BREVO_REPLAY_LIST_ID = 86;
 const BREVO_TIMEOUT_MS = 10_000;
+
+function resolveBrevoListIds(funnel: BrevoOptinFunnel): number[] {
+  if (funnel !== "replay") {
+    return [BREVO_EVENT_LIST_ID];
+  }
+
+  const envReplayId = Number.parseInt(
+    process.env.BREVO_REPLAY_LIST_ID?.trim() ?? "",
+    10
+  );
+  const replayListId =
+    Number.isInteger(envReplayId) && envReplayId > 0
+      ? envReplayId
+      : DEFAULT_BREVO_REPLAY_LIST_ID;
+
+  return replayListId === BREVO_EVENT_LIST_ID
+    ? [BREVO_EVENT_LIST_ID]
+    : [BREVO_EVENT_LIST_ID, replayListId];
+}
+
+function extractFirstName(fullName: string): string {
+  const firstToken = fullName.trim().split(/\s+/)[0] ?? "";
+  return firstToken.slice(0, 48);
+}
 
 /**
  * Deduplicates concurrent identical submissions in the same Node process
@@ -84,6 +110,7 @@ async function parseBrevoErrorBody(
 async function sendBrevoContactRequest(
   email: string,
   attributes: BrevoUpsertAttributes,
+  listIds: readonly number[],
   apiKey: string,
   signal: AbortSignal
 ): Promise<Response> {
@@ -92,7 +119,7 @@ async function sendBrevoContactRequest(
   const payload = {
     email,
     attributes,
-    listIds: [BREVO_EVENT_LIST_ID],
+    listIds,
     updateEnabled: true,
   };
 
@@ -115,6 +142,8 @@ async function upsertBrevoContact(
 ): Promise<BrevoOptinActionResult> {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), BREVO_TIMEOUT_MS);
+  const listIds = resolveBrevoListIds(data.funnel);
+  const firstName = extractFirstName(data.fullName);
 
   try {
     const baseAttributes: BrevoUpsertAttributes = {
@@ -130,12 +159,13 @@ async function upsertBrevoContact(
     const response = await sendBrevoContactRequest(
       data.email,
       baseAttributes,
+      listIds,
       apiKey,
       controller.signal
     );
 
     if (response.status === 201 || response.status === 204 || response.ok) {
-      return { success: true };
+      return { success: true, subscriberName: firstName };
     }
 
     const errorBody = await parseBrevoErrorBody(response);
@@ -149,7 +179,7 @@ async function upsertBrevoContact(
           normalizedMessage.includes("whatsapp"));
 
       // If this WhatsApp already belongs to another email contact in Brevo,
-      // still register the new email in List 79 so the lead receives access.
+      // still register the new email in the target lists so the lead receives access.
       if (isDuplicateWhatsapp) {
         console.warn(
           "[Brevo] Duplicate WHATSAPP identifier detected; retrying upsert without WHATSAPP"
@@ -165,6 +195,7 @@ async function upsertBrevoContact(
         const retryResponse = await sendBrevoContactRequest(
           data.email,
           attributesWithoutWhatsapp,
+          listIds,
           apiKey,
           controller.signal
         );
@@ -173,7 +204,7 @@ async function upsertBrevoContact(
           retryResponse.status === 204 ||
           retryResponse.ok
         ) {
-          return { success: true };
+          return { success: true, subscriberName: firstName };
         }
       }
 
@@ -269,7 +300,10 @@ export async function registerContactInBrevo(
 
   // Honeypot anti-spam check: silently accept without calling Brevo.
   if (parsed.data.honeypot && parsed.data.honeypot.trim().length > 0) {
-    return { success: true };
+    return {
+      success: true,
+      subscriberName: extractFirstName(parsed.data.fullName),
+    };
   }
 
   const apiKey = process.env.BREVO_AKASHIC_API_KEY?.trim();
@@ -282,7 +316,7 @@ export async function registerContactInBrevo(
     };
   }
 
-  const dedupeKey = `${parsed.data.email}::${parsed.data.evento}`;
+  const dedupeKey = `${parsed.data.email}::${parsed.data.funnel}::${parsed.data.evento}`;
   const existingRequest = inFlightRequests.get(dedupeKey);
   if (existingRequest) {
     return existingRequest;

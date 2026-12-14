@@ -16,6 +16,17 @@ export interface WorkbookJourneyTip {
   readonly description: string;
 }
 
+export interface WorkbookPreviewPage {
+  readonly id: string;
+  readonly pageNumber: string;
+  readonly title: string;
+  readonly caption: string;
+  readonly src: string;
+  readonly alt: string;
+  readonly width: number;
+  readonly height: number;
+}
+
 export interface WorkbookMembershipPillar {
   readonly id: string;
   readonly title: string;
@@ -47,11 +58,21 @@ export interface WorkbookLeadMagnetConfig {
     readonly heroImageAlt: string;
     readonly secondaryImageSrc: string;
     readonly secondaryImageAlt: string;
+    readonly previewCoverSrc: string;
+    readonly previewCoverAlt: string;
+    readonly previewCoverWidth: number;
+    readonly previewCoverHeight: number;
+    readonly previewPages: readonly WorkbookPreviewPage[];
   };
   readonly metadata: PageMetadataInput;
   readonly hero: {
     readonly title: string;
     readonly subtitle: string;
+  };
+  readonly insidePreview: {
+    readonly heading: string;
+    readonly intro: string;
+    readonly pages: readonly WorkbookPreviewPage[];
   };
   readonly form: {
     readonly nameLabel: string;
@@ -117,11 +138,10 @@ export interface WorkbookLeadMagnetConfig {
 }
 
 /**
- * Configuration for the 2026 Integration & 2027 Visualization Workbook funnel.
+ * Configuration for the "Workbook Entre Dos Ciclos: Cerrar 2026 · Habitar 2027" lead-magnet funnel.
  *
- * When the final PDF from Tamara is ready:
- * 1. Save it at `public/lead-magnets/workbook-integracion-2026-2027.pdf`
- * 2. Flip `currentEdition.isPdfReady` to `true` (and optionally update `pageCount` / `heroImageSrc`)
+ * PDF asset: `public/lead-magnets/WORKBOOK 2026-2027.pdf` (15 pages, 11 exercises:
+ * 5 to close 2026, 5 to open 2027, and 1 monthly check-in practice + closing letter).
  */
 export const workbookLeadMagnetConfig: WorkbookLeadMagnetConfig = {
   kit: {
@@ -133,95 +153,171 @@ export const workbookLeadMagnetConfig: WorkbookLeadMagnetConfig = {
   },
   thankYouPath: "/thank-you/workbook",
   currentEdition: {
-    isPdfReady: false,
-    cycleLabel: "Integración 2026 · Visión 2027",
-    editionBadge: "Guía imprimible · Cierre 2026 y Visión 2027",
-    pageCount: 30,
-    exerciseCount: 12,
-    filePath: "/lead-magnets/workbook-integracion-2026-2027.pdf",
-    downloadFileName: "Workbook-Integracion-2026-Visualizacion-2027-Akashic.pdf",
-    fileFormatSummary: "PDF A4 · 12 ejercicios y plantillas imprimibles",
-    heroImageSrc: "/membresia/bitacora-editorial.jpg",
+    isPdfReady: true,
+    cycleLabel: "Cerrar 2026 · Habitar 2027",
+    editionBadge: "Workbook Entre Dos Ciclos · Guía imprimible",
+    pageCount: 15,
+    exerciseCount: 11,
+    filePath: "/lead-magnets/WORKBOOK%202026-2027.pdf",
+    downloadFileName: "Workbook-Entre-Dos-Ciclos-2026-2027.pdf",
+    fileFormatSummary: "PDF A4 · 15 páginas · 11 ejercicios imprimibles",
+    heroImageSrc: "/lead-magnets/workbook-preview-portada.jpg",
     heroImageAlt:
-      "Cuaderno abierto con pluma dorada sobre tela de lino claro para el Workbook de Integración 2026 y Visualización 2027",
-    secondaryImageSrc: "/membresia/manual-abc-editorial.jpg",
+      "Portada original del Workbook Entre Dos Ciclos: Cerrar 2026 y Habitar 2027 de Akashic Records Community",
+    secondaryImageSrc: "/lead-magnets/workbook-preview-bienvenida.jpg",
     secondaryImageAlt:
-      "Espacio cálido de escritura consciente y reflexión de fin de año",
+      "Página de bienvenida del Workbook Entre Dos Ciclos con el recorrido de 11 ejercicios",
+    previewCoverSrc: "/lead-magnets/workbook-preview-portada.jpg",
+    previewCoverAlt:
+      "Portada original del Workbook Entre Dos Ciclos: Cerrar 2026 · Habitar 2027 con ilustración de ballena y luna",
+    previewCoverWidth: 819,
+    previewCoverHeight: 1158,
+    previewPages: [
+      {
+        id: "bienvenida",
+        pageNumber: "Pág. 02",
+        title: "Bienvenida",
+        caption: "El mapa de los 11 ejercicios en tres momentos.",
+        src: "/lead-magnets/workbook-preview-bienvenida.jpg",
+        alt: "Página 2 del Workbook Entre Dos Ciclos: Bienvenida y estructura de los 11 ejercicios",
+        width: 819,
+        height: 1158,
+      },
+      {
+        id: "como-usar",
+        pageNumber: "Pág. 03",
+        title: "Cómo usar este workbook",
+        caption: "Las cuatro claves para habitar el cuaderno sin exigencia.",
+        src: "/lead-magnets/workbook-preview-como-usar.jpg",
+        alt: "Página 3 del Workbook Entre Dos Ciclos: Cómo usar este workbook — Reflexiona, Escribe, Siente, Integra",
+        width: 819,
+        height: 1158,
+      },
+      {
+        id: "ejercicio-01",
+        pageNumber: "Pág. 04",
+        title: "01 · La cartografía de mi año",
+        caption: "Primera plantilla imprimible para recordar 2026 trimestre a trimestre.",
+        src: "/lead-magnets/workbook-preview-ejercicio-01.jpg",
+        alt: "Página 4 del Workbook Entre Dos Ciclos: Ejercicio 01 La cartografía de mi año",
+        width: 819,
+        height: 1158,
+      },
+    ],
   },
   metadata: {
-    title: "Workbook de Integración 2026 y Visualización 2027 Gratis",
+    title: "Workbook Entre Dos Ciclos: Cerrar 2026 y Habitar 2027 Gratis",
     description:
-      "Descarga gratis el Workbook de Cierre de Año de Akashic Records Community: 12 ejercicios y plantillas imprimibles para integrar 2026, ordenar prioridades y visualizar 2027.",
+      "Descarga gratis el Workbook Entre Dos Ciclos de Akashic Records Community: 11 ejercicios imprimibles (5 para cerrar 2026, 5 para abrir 2027 y 1 práctica mensual) para honrar lo vivido y darle dirección a tu año.",
     path: "/lead-magnet/workbook",
     image: {
-      url: "/membresia/bitacora-editorial.jpg",
-      width: 1200,
-      height: 1500,
-      alt: "Workbook de Integración 2026 y Visualización 2027 de Akashic Records Community",
+      url: "/lead-magnets/workbook-preview-portada.jpg",
+      width: 819,
+      height: 1158,
+      alt: "Workbook Entre Dos Ciclos: Cerrar 2026 y Habitar 2027 de Akashic Records Community",
     },
   },
   hero: {
-    title: "Workbook de Integración 2026 y Visión 2027",
+    title: "Workbook para Cerrar 2026 y Habitar 2027",
     subtitle:
-      "12 ejercicios y plantillas imprimibles para cerrar tu 2026 con gratitud, ordenar tus prioridades y visualizar tu 2027.",
+      "11 ejercicios simples y profundos en PDF imprimible: 5 para cerrar 2026, 5 para abrir 2027 y 1 práctica mensual para acompañarte todo el año.",
+  },
+  insidePreview: {
+    heading: "Un vistazo por dentro antes de descargarlo",
+    intro:
+      "Estas son las primeras páginas reales del cuaderno: 15 hojas en formato A4 ilustradas y listas para imprimir o completar a tu ritmo.",
+    pages: [
+      {
+        id: "bienvenida",
+        pageNumber: "Pág. 02",
+        title: "Bienvenida",
+        caption: "El mapa completo de los 11 ejercicios en tres momentos.",
+        src: "/lead-magnets/workbook-preview-bienvenida.jpg",
+        alt: "Página 2 del Workbook Entre Dos Ciclos: Bienvenida y estructura de los 11 ejercicios",
+        width: 819,
+        height: 1158,
+      },
+      {
+        id: "como-usar",
+        pageNumber: "Pág. 03",
+        title: "Cómo usar este workbook",
+        caption: "Las cuatro claves para habitar cada práctica sin exigencia.",
+        src: "/lead-magnets/workbook-preview-como-usar.jpg",
+        alt: "Página 3 del Workbook Entre Dos Ciclos: Cómo usar este workbook — Reflexiona, Escribe, Siente, Integra",
+        width: 819,
+        height: 1158,
+      },
+      {
+        id: "ejercicio-01",
+        pageNumber: "Pág. 04",
+        title: "01 · La cartografía de mi año",
+        caption: "Primera plantilla imprimible para recordar 2026 trimestre a trimestre.",
+        src: "/lead-magnets/workbook-preview-ejercicio-01.jpg",
+        alt: "Página 4 del Workbook Entre Dos Ciclos: Ejercicio 01 La cartografía de mi año",
+        width: 819,
+        height: 1158,
+      },
+    ],
   },
   form: {
     nameLabel: "Tu nombre",
     namePlaceholder: "Escribe tu nombre",
     emailLabel: "Tu mejor correo electrónico",
     emailPlaceholder: "ejemplo@correo.com",
-    submitLabel: "Recibir el workbook gratis",
-    submittingLabel: "Registrando tu acceso...",
-    redirectingLabel: "Abriendo tu confirmación...",
+    submitLabel: "Descargar el workbook gratis",
+    submittingLabel: "Preparando tu descarga...",
+    redirectingLabel: "Abriendo tu descarga...",
     footnote:
-      "Acceso gratuito por correo con las plantillas listas para imprimir o completar a mano. Cero spam.",
+      "Descarga directa en PDF al completar tu registro, más una copia de respaldo en tu correo. Cero spam.",
   },
   journeyPhases: {
-    heading: "Un recorrido en tres momentos para cerrar y sembrar",
+    heading: "11 ejercicios en tres momentos para cerrar y habitar tu año",
     intro:
-      "Organizamos los 12 ejercicios en tres etapas claras para que avances sin prisa y lleves cada reflexión a decisiones reales.",
+      "No se trata de evaluar tu rendimiento ni de exigirte más, sino de reconocer lo vivido con honestidad y ternura, soltar lo que ya no va y darle dirección a lo que sí quieres cultivar.",
     phases: [
       {
-        id: "integrar-2026",
+        id: "cerrar-2026",
         phaseNumber: "01",
-        title: "Integrar y cerrar 2026",
+        title: "Cerrar 2026 · Hacer espacio",
         summary:
-          "Mira el año vivido con honestidad y ternura para reconocer lo aprendido y soltar lo que ya cumplió su ciclo.",
+          "5 ejercicios para recordar, agradecer, destilar la sabiduría del año y despedir con conciencia lo que cumplió su ciclo.",
         exercises: [
-          "Escritura automática de diciembre",
-          "Logros y aprendizajes mes a mes",
-          "Rueda de la Vida en 8 áreas",
-          "Diario de gratitud y reflexiones de cierre",
+          "01 · La cartografía de mi año",
+          "02 · El inventario invisible",
+          "03 · Lo que me sostuvo",
+          "04 · Destilar la experiencia",
+          "05 · Una despedida consciente",
         ],
         engravingSrc: "/grabados antiguos/vector mano y pluma.png",
         engravingAlt: "Grabado antiguo de mano escribiendo con pluma",
       },
       {
-        id: "ordenar-prioridades",
+        id: "abrir-2027",
         phaseNumber: "02",
-        title: "Ordenar prioridades y hábitos",
+        title: "Abrir 2027 · Darle dirección a la vida",
         summary:
-          "Pasa de la intuición a la acción serena filtrando qué metas merecen tu energía y cómo sostenerlas semana a semana.",
+          "5 ejercicios para escuchar qué necesita tu vida, revisar lealtades inconscientes, elegir tu brújula interior y ordenar tus prioridades.",
         exercises: [
-          "Matriz de impacto y esfuerzo",
-          "Prioridad en mis acciones",
-          "Filtrando mis objetivos desde el propósito",
-          "Habit Tracker anual visual",
+          "06 · ¿Qué necesita mi vida de mí?",
+          "07 · Las lealtades que quiero revisar",
+          "08 · Mi brújula interior",
+          "09 · Mi mapa de vida 2027",
+          "10 · Hacerle espacio a lo importante",
         ],
         engravingSrc: "/grabados antiguos/vector papiro.png",
         engravingAlt: "Grabado antiguo de papiro y manuscrito",
       },
       {
-        id: "sembrar-2027",
+        id: "volver-al-centro-2027",
         phaseNumber: "03",
-        title: "Sembrar y visualizar 2027",
+        title: "Volver al centro durante todo 2027",
         summary:
-          "Consagra tu intención del nuevo ciclo integrando tus cuatro elementos y dejando una carta sellada para tu yo futuro.",
+          "1 práctica mensual de 15 minutos, junto a una carta final de Tamara, para permanecer cerca de ti y ajustar el rumbo mes a mes.",
         exercises: [
-          "Ritual de inicio de año con vela y papel",
-          "Equilibrando Tierra, Aire, Agua y Fuego",
-          "Intenciones concretas por elemento",
-          "Carta a tu yo futuro para abrir al cierre",
+          "11 · Mi encuentro mensual conmigo (15 minutos)",
+          "Pausa para revisar qué te nutrió, qué te pesa y tu congruencia",
+          "Un gesto concreto de amor hacia ti para el próximo mes",
+          "Carta de cierre de Tamara: «Que no se nos olvide vivir»",
         ],
         engravingSrc: "/grabados antiguos/vector astrolabio.png",
         engravingAlt: "Grabado antiguo de astrolabio",
@@ -229,65 +325,71 @@ export const workbookLeadMagnetConfig: WorkbookLeadMagnetConfig = {
     ],
   },
   practiceGuide: {
-    heading: "Cómo habitar este cuaderno a tu propio ritmo",
+    heading: "Cómo usar este workbook a tu propio ritmo",
     quote:
-      "Los procesos del alma son espiralados: nunca volvemos a pasar por el mismo lugar, aunque así parezca, estamos en una octava superior.",
+      "Que el próximo año nos encuentre presentes y que, entre todas las cosas que queremos hacer con nuestra vida, no nos olvidemos de vivirla.",
     authorName: "Tamara Ciriza",
     authorRole: "Creadora y Directora de Akashic Records Community",
     portraitSrc: "/tamara/tamara_cutout_adapted.png",
     portraitAlt: "Retrato de Tamara Ciriza, directora de Akashic Records Community",
     tips: [
       {
-        id: "tomate-tu-tiempo",
-        title: "Tómate tu tiempo",
+        id: "reflexiona",
+        title: "Reflexiona",
         description:
-          "No hay prisa ni fechas rígidas. Agenda pequeños momentos de silencio para volver al cuaderno cuando lo sientas.",
+          "Con honestidad y sin juicio. Este cuaderno no busca medir tu rendimiento, sino ofrecerte un espacio de encuentro contigo.",
       },
       {
-        id: "se-autentico",
-        title: "Sé auténtico",
+        id: "escribe",
+        title: "Escribe",
         description:
-          "No existen respuestas correctas o incorrectas. Escribe desde la honestidad más simple contigo.",
+          "Lo que surja, aunque no tengas todas las respuestas. Puedes hacerlo en uno o varios días, en silencio, con un té o una vela encendida.",
       },
       {
-        id: "celebra-el-proceso",
-        title: "Celebra el proceso",
+        id: "siente",
+        title: "Siente",
         description:
-          "Cada paso reconocido cuenta como avance. Honra lo recorrido antes de proyectar lo nuevo.",
+          "Lo que tu cuerpo y tu intuición te muestran, escuchando con pausa qué te pide tu vida en este nuevo ciclo.",
+      },
+      {
+        id: "integra",
+        title: "Integra",
+        description:
+          "A tu propio ritmo, volviendo a este material cada mes y siempre que lo necesites. Tomarte el tiempo también es parte del camino.",
       },
     ],
   },
   closingCta: {
-    heading: "Empieza hoy tu ritual de cierre y visión",
-    body: "Deja tu nombre y correo para recibir el Workbook de Integración 2026 y Visualización 2027 directamente en tu bandeja de entrada.",
-    ctaLabel: "Recibir el workbook gratis",
+    heading: "Empieza hoy tu pausa entre dos ciclos",
+    body: "Deja tu nombre y correo para descargar al instante el Workbook Entre Dos Ciclos (Cerrar 2026 · Habitar 2027) en PDF imprimible.",
+    ctaLabel: "Descargar el workbook gratis",
     ctaHref: "#descargar",
   },
   thankYou: {
     metadata: {
-      title: "Tu Workbook 2026 y 2027 está en camino",
+      title: "Tu Workbook Entre Dos Ciclos está listo para descargar",
       description:
-        "Confirmación de registro para recibir el Workbook de Integración 2026 y Visualización 2027 de Akashic Records Community.",
+        "Descarga ahora el Workbook Entre Dos Ciclos (Cerrar 2026 · Habitar 2027) de Akashic Records Community en PDF imprimible.",
       path: "/thank-you/workbook",
       noIndex: true,
     },
     confirmation: {
       eyebrow: "Registro confirmado",
-      personalizedTitlePrefix: "Tu lugar para el workbook está listo,",
-      fallbackTitle: "Tu workbook está en camino",
+      personalizedTitlePrefix: "Tu workbook ya está listo,",
+      fallbackTitle: "Tu workbook ya está listo para descargar",
       subtitleWhenReady:
-        "Puedes descargar el Workbook ahora mismo desde esta página. Además, enviamos una copia de respaldo directo a tu correo.",
+        "Puedes descargar el Workbook Entre Dos Ciclos ahora mismo desde esta página. Además, enviamos una copia de respaldo directo a tu correo.",
       subtitleWhenEmailOnly:
         "Tu registro quedó guardado correctamente. Recibirás el enlace de descarga del Workbook directamente en tu bandeja de entrada.",
-      inboxNotePrefix: "Enviaremos el acceso a",
+      inboxNotePrefix: "También enviamos una copia de respaldo a",
       inboxReminder:
         "Si no ves nuestro correo en los próximos minutos, revisa las carpetas de Promociones o Spam y guarda nuestra dirección como contacto.",
       downloadButtonLabel: "Descargar workbook en PDF",
       directAccessNote:
-        "Imprímelo o tenlo cerca de tu cuaderno para recorrer las 12 prácticas a tu propio ritmo.",
-      emailDeliveryTitle: "Workbook · Integración 2026 y Visión 2027",
+        "Imprímelo o tenlo cerca de tu cuaderno para recorrer los 11 ejercicios a tu propio ritmo.",
+      emailDeliveryTitle: "Workbook Entre Dos Ciclos",
       emailDeliveryNote:
-        "12 ejercicios imprimibles en tres etapas para cerrar tu año con presencia y sembrar tu nuevo ciclo.",
+        "11 ejercicios imprimibles (5 para cerrar 2026, 5 para abrir 2027 y 1 práctica mensual) para habitar tu nuevo ciclo con presencia.",
     },
     membershipBridge: {
       logoSrc: "/membresia/AlmaPresentelogo-plum.png",
@@ -296,7 +398,7 @@ export const workbookLeadMagnetConfig: WorkbookLeadMagnetConfig = {
       logoHeight: 218,
       heading: "Si deseas sostener tu práctica acompañada todo 2027",
       intro:
-        "El workbook abre el umbral del nuevo año. En Alma Presente caminamos cada mes juntas con práctica viva, encuentros en vivo y un espacio cuidado para sostener tu presencia.",
+        "El workbook abre el umbral del nuevo año y cierra con una práctica mensual pensada para acompañarte todo el ciclo. En Alma Presente caminamos cada mes juntas con práctica viva, encuentros en vivo y un espacio cuidado para sostener tu presencia.",
       pillars: [
         {
           id: "update-mensual",

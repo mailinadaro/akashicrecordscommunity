@@ -12,6 +12,7 @@ import {
   DEFAULT_ORIGEN_REGISTRO,
   OTHER_COUNTRY_CODE,
   type BrevoOptinField,
+  type BrevoOptinFunnel,
   type BrevoOptinInput,
   type BrevoOptinParsed,
 } from "@/lib/schemas/brevo-optin";
@@ -20,12 +21,22 @@ export interface BrevoOptinFormProps {
   redirectTo?: string;
   origenRegistro?: string;
   evento?: string;
+  funnel?: BrevoOptinFunnel;
+  whatsappHelperText?: string;
+  submitLabel?: string;
+  submittingLabel?: string;
+  footnote?: string;
 }
 
 export default function BrevoOptinForm({
   redirectTo = "/thank-you/entre-dos-ciclos",
   origenRegistro = DEFAULT_ORIGEN_REGISTRO,
   evento = DEFAULT_EVENTO,
+  funnel = "live",
+  whatsappHelperText = "(para el recordatorio de Zoom)",
+  submitLabel = "RESERVAR MI LUGAR GRATIS",
+  submittingLabel = "RESERVANDO TU LUGAR...",
+  footnote = "100% gratuito. Te enviaremos el enlace de Zoom directo a tu correo.",
 }: BrevoOptinFormProps = {}) {
   const router = useRouter();
   const hasSucceededRef = useRef(false);
@@ -46,6 +57,7 @@ export default function BrevoOptinForm({
       whatsapp: "",
       origenRegistro,
       evento,
+      funnel,
       honeypot: "",
     },
   });
@@ -79,6 +91,7 @@ export default function BrevoOptinForm({
         honeypot: data.honeypot,
         origenRegistro,
         evento,
+        funnel,
       });
 
       if (!result.success) {
@@ -97,8 +110,18 @@ export default function BrevoOptinForm({
       }
 
       hasSucceededRef.current = true;
-      const targetUrl = data.email
-        ? `${redirectTo}?email=${encodeURIComponent(data.email)}`
+      const query = new URLSearchParams();
+      const firstName =
+        result.subscriberName || data.fullName.trim().split(/\s+/)[0] || "";
+      if (firstName) {
+        query.set("nombre", firstName);
+      }
+      if (data.email) {
+        query.set("email", data.email);
+      }
+      const queryString = query.toString();
+      const targetUrl = queryString
+        ? `${redirectTo}${redirectTo.includes("?") ? "&" : "?"}${queryString}`
         : redirectTo;
       router.push(targetUrl);
     } catch {
@@ -200,7 +223,7 @@ export default function BrevoOptinForm({
               >
                 Tu WhatsApp{" "}
                 <span className="text-xs text-[#F5D7AD] lg:text-gold-300/90 font-normal">
-                  (para el recordatorio de Zoom)
+                  {whatsappHelperText}
                 </span>
               </label>
               <div className="flex w-full gap-2" style={{ direction: "ltr" }}>
@@ -255,7 +278,7 @@ export default function BrevoOptinForm({
               >
                 <span className="relative z-10 flex items-center justify-center gap-2">
                   <span>
-                    {isSubmitting ? "RESERVANDO TU LUGAR..." : "RESERVAR MI LUGAR GRATIS"}
+                    {isSubmitting ? submittingLabel : submitLabel}
                   </span>
                   <svg
                     className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
@@ -278,7 +301,7 @@ export default function BrevoOptinForm({
 
             {/* Micro-texto */}
             <p className="text-center font-body text-xs sm:text-sm text-[#F7E3C6] lg:text-gold-200/90 font-medium lg:font-normal leading-relaxed pt-0.5">
-              100% gratuito. Te enviaremos el enlace de Zoom directo a tu correo.
+              {footnote}
             </p>
           </form>
         </div>

@@ -1,25 +1,21 @@
 import React from "react";
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo/metadata";
+import {
+  entreDosCiclosConfig,
+  getActiveEntreDosCiclosThankYouMetadata,
+} from "@/config/pages/entre-dos-ciclos.config";
 import EntreDosCiclosThankYou from "@/components/sections/thank-you/templates/EntreDosCiclosThankYou";
+import EntreDosCiclosReplayThankYou from "@/components/sections/thank-you/templates/EntreDosCiclosReplayThankYou";
 
-export const metadata: Metadata = buildPageMetadata({
-  title: "¡Falta 1 paso para completar tu registro! — Entre Dos Ciclos",
-  absoluteTitle: true,
-  description:
-    "Tu registro a Entre Dos Ciclos está al 70%. Entra al grupo exclusivo de WhatsApp para completarlo y recibir el acceso al encuentro del 12 de diciembre de 2026.",
-  path: "/thank-you/entre-dos-ciclos",
-  image: {
-    url: "/og/entre-dos-ciclos.jpg",
-    width: 1200,
-    height: 630,
-    alt: "Entre Dos Ciclos — Akashic Records Community",
-  },
-  noIndex: true,
-});
+export const metadata: Metadata = buildPageMetadata(
+  getActiveEntreDosCiclosThankYouMetadata()
+);
 
 interface ThankYouEntreDosCiclosPageProps {
   searchParams?: Promise<{
+    nombre?: string;
+    name?: string;
     email?: string;
   }>;
 }
@@ -28,5 +24,16 @@ export default async function ThankYouEntreDosCiclosPage({
   searchParams,
 }: ThankYouEntreDosCiclosPageProps) {
   const resolved = searchParams ? await searchParams : undefined;
+  const userName = resolved?.nombre || resolved?.name;
+
+  if (entreDosCiclosConfig.mode === "replay") {
+    return (
+      <EntreDosCiclosReplayThankYou
+        userName={userName}
+        userEmail={resolved?.email}
+      />
+    );
+  }
+
   return <EntreDosCiclosThankYou userEmail={resolved?.email} />;
 }

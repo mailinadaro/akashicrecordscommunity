@@ -9,6 +9,8 @@ export { COUNTRY_OPTIONS, OTHER_COUNTRY_CODE, normalizeInternationalWhatsapp };
 
 export const DEFAULT_ORIGEN_REGISTRO = "landing-entre-dos-ciclos";
 export const DEFAULT_EVENTO = "EVENTO_ENTRE_DOS_CICLOS_DIC_2026";
+export const BREVO_FUNNELS = ["live", "replay"] as const;
+export type BrevoOptinFunnel = (typeof BREVO_FUNNELS)[number];
 
 export const brevoOptinSchema = z
   .object({
@@ -42,6 +44,7 @@ export const brevoOptinSchema = z
       .max(100)
       .default(DEFAULT_ORIGEN_REGISTRO),
     evento: z.string().trim().min(1).max(100).default(DEFAULT_EVENTO),
+    funnel: z.enum(BREVO_FUNNELS).default("live"),
     honeypot: z.string().optional().default(""),
   })
   .superRefine((data, ctx) => {
@@ -77,6 +80,7 @@ export type BrevoOptinField = "fullName" | "email" | "countryCode" | "whatsapp";
 
 export interface BrevoOptinActionResult {
   success: boolean;
+  subscriberName?: string;
   message?: string;
   fieldErrors?: Partial<Record<BrevoOptinField, string>>;
 }

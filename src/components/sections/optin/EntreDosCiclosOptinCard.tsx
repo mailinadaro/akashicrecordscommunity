@@ -5,7 +5,13 @@ import Image from "next/image";
 import BrevoOptinForm from "@/components/forms/BrevoOptinForm";
 import EventCountdown from "@/components/sections/optin/EventCountdown";
 
-export default function EntreDosCiclosOptinCard() {
+export interface EntreDosCiclosOptinCardProps {
+  readonly redirectTo?: string;
+}
+
+export default function EntreDosCiclosOptinCard({
+  redirectTo = "/thank-you/entre-dos-ciclos",
+}: EntreDosCiclosOptinCardProps = {}) {
   const heroBgVideoSrc =
     "/entre%20ciclos/Crear_video_animado_de_h%C3%A9roe_c135dbfb_1080p.mp4";
   const heroBgPosterSrc =
@@ -75,7 +81,7 @@ export default function EntreDosCiclosOptinCard() {
           {/* Columna Formulario Brevo — primera en mobile (order-1), derecha en web (lg:order-2) */}
           <div className="order-1 lg:order-2 lg:col-span-5 w-full">
             <div className="rounded-2xl border border-gold-400/30 bg-plum-950/85 lg:bg-plum-950/60 p-4 sm:p-5 shadow-xl backdrop-blur-md">
-              <BrevoOptinForm redirectTo="/thank-you/entre-dos-ciclos" />
+              <BrevoOptinForm redirectTo={redirectTo} />
             </div>
           </div>
 

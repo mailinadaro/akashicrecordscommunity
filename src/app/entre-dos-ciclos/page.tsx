@@ -2,13 +2,20 @@ import React from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import EntreDosCiclosOptinCard from "@/components/sections/optin/EntreDosCiclosOptinCard";
+import EntreDosCiclosReplayCard from "@/components/sections/optin/EntreDosCiclosReplayCard";
 import { buildPageMetadata } from "@/lib/seo/metadata";
-import { entreDosCiclosConfig } from "@/config/pages/entre-dos-ciclos.config";
+import {
+  entreDosCiclosConfig,
+  getActiveEntreDosCiclosMetadata,
+} from "@/config/pages/entre-dos-ciclos.config";
 
-export const metadata: Metadata = buildPageMetadata(entreDosCiclosConfig.metadata);
+export const metadata: Metadata = buildPageMetadata(
+  getActiveEntreDosCiclosMetadata()
+);
 
 export default function EntreDosCiclosPage() {
   const { videoSrc, posterSrc } = entreDosCiclosConfig.heroMedia;
+  const isReplayMode = entreDosCiclosConfig.mode === "replay";
 
   return (
     <div className="relative flex flex-col justify-between items-center w-full min-h-full px-3.5 py-3 sm:px-5 sm:py-4 lg:py-2 lg:px-8 bg-gradient-to-b from-[#1a0824] via-plum-950 to-[#180722] lg:bg-none">
@@ -44,10 +51,10 @@ export default function EntreDosCiclosPage() {
       {/* Espaciador superior flexible */}
       <div className="w-full shrink-0 h-1 hidden sm:block lg:hidden" />
 
-      {/* 2. Tarjeta Central Desahogada (Web / Mobile) */}
-      <EntreDosCiclosOptinCard />
+      {/* 2. Tarjeta Central según el modo activo en entreDosCiclosConfig */}
+      {isReplayMode ? <EntreDosCiclosReplayCard /> : <EntreDosCiclosOptinCard />}
 
-      {/* 3. Logo de Akashic Records Community Centrado Abajo por Fuera del Recuadro con Gran Presencia */}
+      {/* 3. Logo de Akashic Records Community Centrado Abajo por Fuera del Recuadro */}
       <div className="relative z-10 w-full flex justify-center items-center py-2.5 sm:py-3 lg:py-2 shrink-0">
         <Image
           src="/logos/logo1-trimmed.png"

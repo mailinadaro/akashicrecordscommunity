@@ -8,6 +8,8 @@ import WebinarThankYou from "@/components/sections/thank-you/templates/WebinarTh
 import LeadMagnetThankYou from "@/components/sections/thank-you/templates/LeadMagnetThankYou";
 import EvergreenCourseThankYou from "@/components/sections/thank-you/templates/EvergreenCourseThankYou";
 import EntreDosCiclosThankYou from "@/components/sections/thank-you/templates/EntreDosCiclosThankYou";
+import EntreDosCiclosReplayThankYou from "@/components/sections/thank-you/templates/EntreDosCiclosReplayThankYou";
+import { entreDosCiclosConfig } from "@/config/pages/entre-dos-ciclos.config";
 
 interface ThankYouPageProps {
   searchParams: Promise<{
@@ -51,10 +53,20 @@ const METADATA_BY_TYPE: Record<string, { title: string; description: string }> =
     description:
       "Tu membresía anual está activa. Ingresá a la comunidad, explora los rituales mensuales y participa de los encuentros.",
   },
-  "entre-dos-ciclos": {
-    title: "¡Falta 1 paso para completar tu registro! — Entre Dos Ciclos",
-    description:
-      "Tu registro a Entre Dos Ciclos está al 70%. Entra al grupo exclusivo de WhatsApp para completarlo y recibir el acceso al encuentro del 12 de diciembre.",
+  "entre-dos-ciclos":
+    entreDosCiclosConfig.mode === "replay"
+      ? {
+          title: entreDosCiclosConfig.replay.thankYou.metadata.title,
+          description: entreDosCiclosConfig.replay.thankYou.metadata.description,
+        }
+      : {
+          title: "¡Falta 1 paso para completar tu registro! | Entre Dos Ciclos",
+          description:
+            "Tu registro a Entre Dos Ciclos está al 70%. Entra al grupo exclusivo de WhatsApp para completarlo y recibir el acceso al encuentro del 12 de diciembre.",
+        },
+  "entre-dos-ciclos-replay": {
+    title: entreDosCiclosConfig.replay.thankYou.metadata.title,
+    description: entreDosCiclosConfig.replay.thankYou.metadata.description,
   },
 };
 
@@ -108,7 +120,15 @@ export default async function ThankYouPage({ searchParams }: ThankYouPageProps) 
       );
     }
     case "entre-dos-ciclos":
-      return <EntreDosCiclosThankYou userEmail={email} />;
+      return entreDosCiclosConfig.mode === "replay" ? (
+        <EntreDosCiclosReplayThankYou userName={userName} userEmail={email} />
+      ) : (
+        <EntreDosCiclosThankYou userEmail={email} />
+      );
+    case "entre-dos-ciclos-replay":
+      return (
+        <EntreDosCiclosReplayThankYou userName={userName} userEmail={email} />
+      );
     case "live":
     case "iniciacion":
       return (
