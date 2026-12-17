@@ -8,6 +8,7 @@ import {
   type BrevoOptinInput,
   type BrevoOptinParsed,
 } from "@/lib/schemas/brevo-optin";
+import { subscribeToKitReplay } from "@/app/actions/kit";
 
 const BREVO_CONTACTS_ENDPOINT = "https://api.brevo.com/v3/contacts";
 const BREVO_EVENT_LIST_ID = 79;
@@ -28,9 +29,9 @@ function resolveBrevoListIds(funnel: BrevoOptinFunnel): number[] {
       ? envReplayId
       : DEFAULT_BREVO_REPLAY_LIST_ID;
 
-  return replayListId === BREVO_EVENT_LIST_ID
-    ? [BREVO_EVENT_LIST_ID]
-    : [BREVO_EVENT_LIST_ID, replayListId];
+  // Keep Replay leads strictly isolated in list 86 so they never trigger
+  // live-event automations tied to list 79.
+  return [replayListId];
 }
 
 function extractFirstName(fullName: string): string {
@@ -278,8 +279,68 @@ async function upsertBrevoContact(
   }
 }
 
+async function registerReplayLead(
+  data: BrevoOptinParsed,
+  brevoApiKey: string | undefined
+): Promise<BrevoOptinActionResult> {
+  const firstName = extractFirstName(data.fullName);
+
+  const [kitResult, brevoResult] = await Promise.all([
+    subscribeToKitReplay({
+      firstName: firstName || data.fullName,
+      email: data.email,
+      whatsappE164: data.whatsappE164,
+      origenCaptacion: data.origenRegistro,
+    }),
+    brevoApiKey
+      ? upsertBrevoContact(data, brevoApiKey)
+      : Promise.resolve<BrevoOptinActionResult>({
+          success: false,
+          message: "Brevo API key not configured",
+        }),
+  ]);
+
+  if (kitResult.success) {
+    if (!brevoResult.success && brevoApiKey) {
+      console.warn(
+        "[Brevo:Replay] Secondary backup upsert to list 86 failed; lead captured in Kit"
+      );
+    }
+    return { success: true, subscriberName: firstName };
+  }
+
+  if (brevoResult.success) {
+    console.warn(
+      "[Kit:Replay] Primary Kit sync failed; lead captured in Brevo list 86 backup"
+    );
+    return { success: true, subscriberName: firstName };
+  }
+
+  if (brevoResult.fieldErrors) {
+    return brevoResult;
+  }
+
+  if (kitResult.fieldErrors?.email) {
+    return {
+      success: false,
+      message: kitResult.message || kitResult.fieldErrors.email,
+      fieldErrors: { email: kitResult.fieldErrors.email },
+    };
+  }
+
+  return {
+    success: false,
+    message:
+      kitResult.message ||
+      brevoResult.message ||
+      "No se pudo completar tu registro en este momento. Por favor intenta nuevamente.",
+  };
+}
+
 /**
- * Registers or updates a lead in Brevo list 79 via server-side REST API.
+ * Registers or updates a lead in Brevo (list 79 for live events) or,
+ * for the Replay funnel, registers primarily in Kit (tag LEAD_REPLAY_ENTRE_DOS_CICLOS)
+ * with a clean backup in Brevo list 86 only.
  */
 export async function registerContactInBrevo(
   rawInput: BrevoOptinInput
@@ -298,7 +359,7 @@ export async function registerContactInBrevo(
     };
   }
 
-  // Honeypot anti-spam check: silently accept without calling Brevo.
+  // Honeypot anti-spam check: silently accept without calling Brevo or Kit.
   if (parsed.data.honeypot && parsed.data.honeypot.trim().length > 0) {
     return {
       success: true,
@@ -306,8 +367,38 @@ export async function registerContactInBrevo(
     };
   }
 
-  const apiKey = process.env.BREVO_AKASHIC_API_KEY?.trim();
-  if (!apiKey) {
+  const brevoApiKey = process.env.BREVO_AKASHIC_API_KEY?.trim();
+  const kitApiKey = process.env.KIT_API_KEY?.trim();
+
+  if (parsed.data.funnel === "replay") {
+    if (!kitApiKey && !brevoApiKey) {
+      console.error(
+        "[Replay] Missing both KIT_API_KEY and BREVO_AKASHIC_API_KEY environment variables"
+      );
+      return {
+        success: false,
+        message:
+          "El servicio de registro no está disponible temporalmente. Intenta más tarde.",
+      };
+    }
+
+    const dedupeKey = `${parsed.data.email}::${parsed.data.funnel}::${parsed.data.evento}`;
+    const existingRequest = inFlightRequests.get(dedupeKey);
+    if (existingRequest) {
+      return existingRequest;
+    }
+
+    const requestPromise = registerReplayLead(parsed.data, brevoApiKey).finally(
+      () => {
+        inFlightRequests.delete(dedupeKey);
+      }
+    );
+
+    inFlightRequests.set(dedupeKey, requestPromise);
+    return requestPromise;
+  }
+
+  if (!brevoApiKey) {
     console.error("[Brevo] Missing BREVO_AKASHIC_API_KEY environment variable");
     return {
       success: false,
@@ -322,9 +413,11 @@ export async function registerContactInBrevo(
     return existingRequest;
   }
 
-  const requestPromise = upsertBrevoContact(parsed.data, apiKey).finally(() => {
-    inFlightRequests.delete(dedupeKey);
-  });
+  const requestPromise = upsertBrevoContact(parsed.data, brevoApiKey).finally(
+    () => {
+      inFlightRequests.delete(dedupeKey);
+    }
+  );
 
   inFlightRequests.set(dedupeKey, requestPromise);
   return requestPromise;

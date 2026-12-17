@@ -27,6 +27,7 @@ const DEFAULT_KIT_CALENDARIO_FORM_ID = "10313811";
 const DEFAULT_KIT_CALENDARIO_TAG_ID = "27192514";
 const DEFAULT_KIT_WORKBOOK_FORM_ID = "10315045";
 const DEFAULT_KIT_WORKBOOK_TAG_ID = "27198651";
+const DEFAULT_KIT_REPLAY_TAG_ID = "27427224";
 const KIT_TIMEOUT_MS = 10_000;
 
 /**
@@ -289,6 +290,7 @@ interface LeadMagnetSubmissionData {
   readonly firstName: string;
   readonly email: string;
   readonly origenCaptacion: string;
+  readonly whatsappE164?: string;
 }
 
 interface LeadMagnetActionResult {
@@ -352,7 +354,14 @@ async function upsertAndSubscribeLeadMagnetInKit(
   };
 
   try {
-    // 1. Upsert subscriber with name and origen_captacion custom field
+    // 1. Upsert subscriber with name, origen_captacion, and optional whatsapp custom field
+    const customFields: Record<string, string> = {
+      origen_captacion: data.origenCaptacion,
+    };
+    if (data.whatsappE164) {
+      customFields.whatsapp = data.whatsappE164;
+    }
+
     const upsertResponse = await fetch(`${KIT_API_BASE}/subscribers`, {
       method: "POST",
       headers,
@@ -360,9 +369,7 @@ async function upsertAndSubscribeLeadMagnetInKit(
         email_address: data.email,
         first_name: data.firstName,
         state: "active",
-        fields: {
-          origen_captacion: data.origenCaptacion,
-        },
+        fields: customFields,
       }),
       cache: "no-store",
       signal: controller.signal,
@@ -565,7 +572,10 @@ export async function subscribeToKitCalendario(
     DEFAULT_KIT_CALENDARIO_FORM_ID;
   const tagId =
     process.env.KIT_CALENDARIO_TAG_ID?.trim() || DEFAULT_KIT_CALENDARIO_TAG_ID;
-  const sequenceId = process.env.KIT_CALENDARIO_SEQUENCE_ID?.trim() || undefined;
+  const sequenceId =
+    process.env.KIT_CALENDARIO_SEQUENCE_ID?.trim() ||
+    process.env.KIT_FOLLOWUP_2027_SEQUENCE_ID?.trim() ||
+    undefined;
 
   const dedupeKey = `${parsed.data.email}::${formId}::${tagId}`;
   const existingRequest = inFlightCalendarioRequests.get(dedupeKey);
@@ -636,7 +646,10 @@ export async function subscribeToKitWorkbook(
     process.env.KIT_WORKBOOK_FORM_ID?.trim() || DEFAULT_KIT_WORKBOOK_FORM_ID;
   const tagId =
     process.env.KIT_WORKBOOK_TAG_ID?.trim() || DEFAULT_KIT_WORKBOOK_TAG_ID;
-  const sequenceId = process.env.KIT_WORKBOOK_SEQUENCE_ID?.trim() || undefined;
+  const sequenceId =
+    process.env.KIT_WORKBOOK_SEQUENCE_ID?.trim() ||
+    process.env.KIT_FOLLOWUP_2027_SEQUENCE_ID?.trim() ||
+    undefined;
 
   const dedupeKey = `${parsed.data.email}::${formId}::${tagId}`;
   const existingRequest = inFlightWorkbookRequests.get(dedupeKey);
@@ -659,4 +672,57 @@ export async function subscribeToKitWorkbook(
 
   inFlightWorkbookRequests.set(dedupeKey, requestPromise);
   return requestPromise;
+}
+
+export interface KitReplayLeadInput {
+  readonly firstName: string;
+  readonly email: string;
+  readonly whatsappE164?: string;
+  readonly origenCaptacion: string;
+}
+
+/**
+ * Registers or updates a Replay ("Entre Dos Ciclos") lead in Kit API v4,
+ * applies the LEAD_REPLAY_ENTRE_DOS_CICLOS tag (ID 27427224), and optionally
+ * enrolls the subscriber in the configured Kit form/sequence.
+ */
+export async function subscribeToKitReplay(
+  data: KitReplayLeadInput
+): Promise<LeadMagnetActionResult> {
+  const apiKey = process.env.KIT_API_KEY?.trim();
+  if (!apiKey) {
+    console.warn("[Kit:Replay] Missing KIT_API_KEY environment variable");
+    return {
+      success: false,
+      message:
+        "El servicio de seguimiento no está disponible temporalmente. Intenta más tarde.",
+    };
+  }
+
+  const formId = process.env.KIT_REPLAY_FORM_ID?.trim() || "";
+  const tagId =
+    process.env.KIT_REPLAY_TAG_ID?.trim() || DEFAULT_KIT_REPLAY_TAG_ID;
+  const sequenceId =
+    process.env.KIT_REPLAY_SEQUENCE_ID?.trim() ||
+    process.env.KIT_FOLLOWUP_2027_SEQUENCE_ID?.trim() ||
+    undefined;
+
+  return upsertAndSubscribeLeadMagnetInKit(
+    {
+      firstName: data.firstName,
+      email: data.email,
+      whatsappE164: data.whatsappE164,
+      origenCaptacion: data.origenCaptacion,
+    },
+    {
+      logLabel: "Replay",
+      referrerPath: "/entre-dos-ciclos",
+      formFailureMessage:
+        "No pudimos completar tu registro a la replay en este momento. Intenta nuevamente.",
+      apiKey,
+      formId,
+      tagId,
+      sequenceId,
+    }
+  );
 }

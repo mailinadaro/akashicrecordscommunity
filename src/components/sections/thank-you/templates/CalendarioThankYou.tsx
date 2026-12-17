@@ -11,6 +11,7 @@ import {
 import { calendarioLeadMagnetConfig } from "@/config/pages/calendario-lead-magnet.config";
 import { siteConfig } from "@/config/site.config";
 import SupportFooter from "@/components/sections/thank-you/common/SupportFooter";
+import InitiationBridgeCard from "@/components/sections/thank-you/common/InitiationBridgeCard";
 
 export interface CalendarioThankYouProps {
   readonly subscriberName?: string;
@@ -42,7 +43,7 @@ export default function CalendarioThankYou({
   subscriberEmail,
 }: CalendarioThankYouProps) {
   const { currentEdition, thankYou } = calendarioLeadMagnetConfig;
-  const { confirmation, membershipBridge, support } = thankYou;
+  const { confirmation, membershipBridge, initiationBridge, support } = thankYou;
 
   const cleanName = sanitizeDisplayName(subscriberName);
   const cleanEmail = sanitizeDisplayEmail(subscriberEmail);
@@ -266,6 +267,9 @@ export default function CalendarioThankYou({
               />
             </Link>
           </div>
+
+          {/* Puente secundario hacia Iniciación Akáshica en Vivo */}
+          <InitiationBridgeCard config={initiationBridge} />
         </section>
 
         {/* SECCIÓN 3: Pie de soporte */}

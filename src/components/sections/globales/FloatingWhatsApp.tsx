@@ -40,6 +40,7 @@ export default function FloatingWhatsApp({
     pathname?.startsWith("/portal") ||
     pathname?.startsWith("/entre-ciclos") ||
     pathname?.startsWith("/entre-dos-ciclos") ||
+    pathname?.startsWith("/tu-espacio-de-preparacion") ||
     pathname?.startsWith("/thank-you/entre-dos-ciclos") ||
     pathname?.startsWith("/thank-you/alma-presente") ||
     pathname?.startsWith("/thank-you/iniciacion")
@@ -51,9 +52,15 @@ export default function FloatingWhatsApp({
     ? `https://wa.me/${phoneNumber.replace(/[^0-9]/g, "")}`
     : siteConfig.contact.whatsapp;
 
-  const href = defaultMessage
+  const effectiveMessage =
+    defaultMessage ??
+    (pathname?.startsWith("/lecturas")
+      ? "Hola, tengo una consulta sobre las Lecturas de Registros Akáshicos 1 a 1."
+      : undefined);
+
+  const href = effectiveMessage
     ? `${baseHref}${baseHref.includes("?") ? "&" : "?"}text=${encodeURIComponent(
-        defaultMessage
+        effectiveMessage
       )}`
     : baseHref;
 

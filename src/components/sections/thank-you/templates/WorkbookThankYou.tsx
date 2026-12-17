@@ -11,6 +11,7 @@ import {
 import { workbookLeadMagnetConfig } from "@/config/pages/workbook-lead-magnet.config";
 import { siteConfig } from "@/config/site.config";
 import SupportFooter from "@/components/sections/thank-you/common/SupportFooter";
+import InitiationBridgeCard from "@/components/sections/thank-you/common/InitiationBridgeCard";
 import WorkbookMockupStack from "@/components/sections/lead-magnet/WorkbookMockupStack";
 
 export interface WorkbookThankYouProps {
@@ -43,7 +44,7 @@ export default function WorkbookThankYou({
   subscriberEmail,
 }: WorkbookThankYouProps) {
   const { currentEdition, thankYou } = workbookLeadMagnetConfig;
-  const { confirmation, membershipBridge, support } = thankYou;
+  const { confirmation, membershipBridge, initiationBridge, support } = thankYou;
   const [bienvenidaPage, , ejercicioUnoPage] = currentEdition.previewPages;
 
   const cleanName = sanitizeDisplayName(subscriberName);
@@ -282,6 +283,9 @@ export default function WorkbookThankYou({
               />
             </Link>
           </div>
+
+          {/* Puente secundario hacia Iniciación Akáshica en Vivo */}
+          <InitiationBridgeCard config={initiationBridge} />
         </section>
 
         {/* SECCIÓN 3: Pie de soporte sin copyright duplicado */}
