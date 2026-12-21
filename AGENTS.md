@@ -73,6 +73,12 @@ Toda la jerarquía de componentes en `src/components/` debe respetar sin excepci
 
 ---
 
+## 4. 🧩 Skills del Proyecto (Carga Contextual Obligatoria)
+
+- **`.agents/skills/manychat-dm-automations/SKILL.md`:** Contrato operativo para diseñar, auditar y documentar flujos de Instagram DM en ManyChat para Akashic Records Community (nodos separados sin mezclar URL + Quick Replies, máx. 3 botones URL, etiquetas `<= 20` UTF-16, ventanas de 24 hs con Smart Delay `23h`/`22h`, higiene de Inbox con `Mark Conversation as Closed` en DM 1 y derivación humana `duda_humana_2027`, matriz link directo vs. Kit y Stack Híbrido sin bucles).
+
+---
+
 ## 🔍 Protocolo de Verificación para Agentes (Checklist Previo a Commit)
 
 Antes de dar por finalizada cualquier tarea o cambio en el repositorio:

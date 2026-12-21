@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/lib/seo/metadata";
 import { lecturasPreparacionConfig } from "@/config/pages/lecturas-preparacion.config";
+import PreparacionRevealWrapper from "@/components/animations/PreparacionRevealWrapper";
 import HeaderSuccess from "@/components/sections/lecturas-preparacion/HeaderSuccess";
-import SessionLogisticsBlock from "@/components/sections/lecturas-preparacion/SessionLogisticsBlock";
+import ZoomAccessConcierge from "@/components/sections/lecturas-preparacion/ZoomAccessConcierge";
 import UmbralRitualJourney from "@/components/sections/lecturas-preparacion/UmbralRitualJourney";
+import PreparationChecklist from "@/components/sections/lecturas-preparacion/PreparationChecklist";
+import SessionLogisticsBlock from "@/components/sections/lecturas-preparacion/SessionLogisticsBlock";
 import SupportFooter from "@/components/sections/lecturas-preparacion/SupportFooter";
 
 export const metadata: Metadata = buildPageMetadata(
@@ -26,34 +29,40 @@ export default function TuEspacioDePreparacionPage() {
     : header.subtitleEvergreen;
 
   return (
-    <div className="w-full min-h-screen bg-[#FBF9F5] text-[#2D2D2D] flex flex-col items-center">
-      {/* 1. HeaderSuccess (Evergreen, subtitle condicional a SHOW_SEASONAL_UMBRAL) */}
-      <HeaderSuccess
-        badgeText={header.badgeText}
-        title={header.title}
-        subtitle={activeSubtitle}
-        bookmarkNotice={header.bookmarkNotice}
-      />
+    <div className="w-full min-h-screen bg-[#FAF6EE] text-[#2B180C] flex flex-col items-center">
+      <PreparacionRevealWrapper>
+        {/* 1. Hero Santuario 100dvh con Video Flow + 3 Hitos */}
+        <HeaderSuccess
+          badgeText={header.badgeText}
+          title={header.title}
+          subtitle={activeSubtitle}
+          bookmarkNotice={header.bookmarkNotice}
+          timelineSteps={header.timelineSteps}
+        />
 
-      {/* 2. SessionLogisticsBlock (Evergreen: Zoom + 6 pasos de Tamara + Video primera lectura) */}
-      <SessionLogisticsBlock
-        zoomCard={zoomCard}
-        onboarding={onboarding}
-        firstTimeReading={firstTimeReading}
-      />
+        {/* 2. Sala Zoom Concierge 100dvh con Visual de Santuario */}
+        <ZoomAccessConcierge zoomCard={zoomCard} />
 
-      {/* 3. UmbralRitualJourney (Estacional — condicional a SHOW_SEASONAL_UMBRAL) */}
-      {showSeasonalUmbral ? (
-        <UmbralRitualJourney journey={umbralJourney} />
-      ) : null}
+        {/* 3. Ritual de Umbral 100dvh+ con Video Flow Oscuro */}
+        {showSeasonalUmbral ? (
+          <UmbralRitualJourney journey={umbralJourney} />
+        ) : null}
 
-      {/* 4. SupportFooter (Evergreen) */}
-      <SupportFooter
-        supportTitle={supportFooter.supportTitle}
-        whatsappButtonLabel={supportFooter.whatsappButtonLabel}
-        whatsappUrl={supportFooter.whatsappUrl}
-        copyrightText={supportFooter.copyrightText}
-      />
+        {/* 4. Checklist Poético Interactivo 100dvh */}
+        <PreparationChecklist onboarding={onboarding} />
+
+        {/* 5. ¿Es tu primera lectura? 100dvh */}
+        <SessionLogisticsBlock firstTimeReading={firstTimeReading} />
+
+        {/* 6. Coordinación, Reprogramación y Soporte WhatsApp 100dvh */}
+        <SupportFooter
+          kicker={supportFooter.kicker}
+          supportTitle={supportFooter.supportTitle}
+          supportDescription={supportFooter.supportDescription}
+          whatsappButtonLabel={supportFooter.whatsappButtonLabel}
+          whatsappUrl={supportFooter.whatsappUrl}
+        />
+      </PreparacionRevealWrapper>
     </div>
   );
 }

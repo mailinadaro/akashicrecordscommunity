@@ -48,3 +48,5 @@ google-credentials.json
 /test
 /workspace 
 /docs 
+# Local AI runtime state
+.atl/

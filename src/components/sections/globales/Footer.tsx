@@ -149,7 +149,7 @@ export default function Footer() {
 
         {/* 3. Derechos reservados */}
         <p className="font-sans text-xs sm:text-sm text-gold-200/80 tracking-wide font-light">
-          Akashic Record Community @ 2026 Todos los derechos reservados
+          Akashic Record Community @ 2027 Todos los derechos reservados
         </p>
 
         {/* 4. Soporte y email */}
