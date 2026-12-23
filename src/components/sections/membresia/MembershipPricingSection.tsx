@@ -62,15 +62,21 @@ export default function MembershipPricingSection({
                     {quarterly.regularPriceLabel}
                   </span>
 
-                  <div className="flex items-baseline gap-1.5 flex-wrap">
-                    <span className="font-sans text-2xl text-plum-600 font-light">
-                      $
-                    </span>
-                    <span className="font-body text-5xl sm:text-[54px] text-plum-950 font-extrabold tracking-tight leading-none">
-                      {quarterly.priceAmount}
-                    </span>
-                    <span className="font-sans text-xs text-plum-600 font-semibold uppercase tracking-wider ml-1">
-                      {quarterly.priceUnit}
+                  <div className="flex items-baseline justify-between gap-4 flex-wrap">
+                    <div className="flex items-baseline gap-1.5 flex-wrap">
+                      <span className="font-sans text-2xl text-plum-600 font-light">
+                        $
+                      </span>
+                      <span className="font-body text-5xl sm:text-[54px] text-plum-950 font-extrabold tracking-tight leading-none">
+                        {quarterly.priceAmount}
+                      </span>
+                      <span className="font-sans text-xs text-plum-600 font-semibold uppercase tracking-wider ml-1">
+                        {quarterly.priceUnit}
+                      </span>
+                    </div>
+
+                    <span className="inline-flex items-center px-3 py-1 rounded-full bg-surface-secondary border border-border-default text-plum-600 font-sans text-xs font-semibold">
+                      {quarterly.monthlyEquivalent}
                     </span>
                   </div>
 

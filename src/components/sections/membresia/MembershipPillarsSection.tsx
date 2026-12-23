@@ -41,10 +41,9 @@ export default function MembershipPillarsSection() {
             data-membership-reveal
             className="mt-10 sm:mt-12 text-center font-display italic text-xl sm:text-2xl text-plum-950/90 max-w-3xl mx-auto leading-relaxed"
           >
-            <RichText
-              text={MEMBERSHIP_PILLARS.closingLine}
-              strongClassName="font-semibold text-plum-950 not-italic"
-            />
+            <span>{MEMBERSHIP_PILLARS.closingLine}</span>
+            <br />
+            <span>{MEMBERSHIP_PILLARS.closingLineSecond}</span>
           </p>
         </div>
       </MembershipRevealWrapper>

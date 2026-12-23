@@ -6,6 +6,7 @@ import {
   Sunrise,
   Users,
   ArrowRight,
+  Sparkles,
 } from "lucide-react";
 import MonthlyOrbitScrollWrapper from "@/components/animations/MonthlyOrbitScrollWrapper";
 import RichText from "@/components/ui/atoms/RichText";
@@ -66,6 +67,7 @@ export default function MonthlyRhythmSection() {
     videoSrc,
     posterSrc,
     moments,
+    libraryExtras,
     closingLine,
   } = MONTHLY_RHYTHM;
 
@@ -296,6 +298,32 @@ export default function MonthlyRhythmSection() {
                       text={moment.description}
                       strongClassName="font-semibold text-plum-950"
                     />
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          {/* 2b. Beneficios extra de la biblioteca viva (Masterclasses + Descuentos con terapeutas) */}
+          <div className="mt-14 sm:mt-16 lg:mt-20 rounded-3xl bg-plum-950/80 backdrop-blur-md border border-gold-400/35 p-6 sm:p-8 lg:p-10">
+            <div className="flex items-center justify-center gap-2 text-center mb-6">
+              <Sparkles className="w-4 h-4 text-gold-300 shrink-0" aria-hidden="true" />
+              <h3 className="font-display italic text-xl sm:text-2xl text-white font-normal">
+                {libraryExtras.heading}
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
+              {libraryExtras.items.map((extra) => (
+                <article
+                  key={extra.title}
+                  className="rounded-2xl bg-surface-secondary text-plum-950 border border-gold-400/45 p-5 sm:p-6"
+                >
+                  <h4 className="font-display text-xl sm:text-[1.4rem] text-plum-950 font-normal leading-snug mb-2">
+                    {extra.title}
+                  </h4>
+                  <p className="type-body text-plum-600 max-w-[48ch]">
+                    {extra.description}
                   </p>
                 </article>
               ))}

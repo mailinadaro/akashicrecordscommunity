@@ -14,7 +14,15 @@ interface FounderAct {
 }
 
 export default function MembershipFounderSection() {
-  const { heading, image, imageAlt, chapters, quote } = TAMARA_MEMBERSHIP_BIO;
+  const {
+    heading,
+    image,
+    imageAlt,
+    signatureName,
+    signatureClosing,
+    chapters,
+    quote,
+  } = TAMARA_MEMBERSHIP_BIO;
 
   const acts: readonly FounderAct[] = [
     ...chapters.map((chapter, index) => ({
@@ -106,7 +114,7 @@ export default function MembershipFounderSection() {
                                 &ldquo;{act.quote}&rdquo;
                               </blockquote>
                               <p className="mt-5 pl-6 type-label text-gold-700">
-                                Tamara Ciriza · Fundadora de Alma Presente
+                                {signatureName} · {signatureClosing}
                               </p>
                             </div>
                           )}
@@ -149,7 +157,7 @@ export default function MembershipFounderSection() {
                               &ldquo;{act.quote}&rdquo;
                             </blockquote>
                             <p className="mt-4 pl-5 type-label text-gold-700">
-                              Tamara Ciriza · Fundadora de Alma Presente
+                              {signatureName} · {signatureClosing}
                             </p>
                           </div>
                         )}
