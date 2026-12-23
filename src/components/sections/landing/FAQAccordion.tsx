@@ -38,42 +38,42 @@ const DEFAULT_FAQS: FAQItem[] = [
     category: "Sobre la experiencia previa y el llamado",
     question: "¿Puedo participar si nunca abrí mis Registros o no tengo experiencia previa?",
     answer:
-      "**Totalmente.** Esta iniciación está diseñada paso a paso para quienes comienzan desde cero. **No necesitas conocimientos previos**: aprenderás el método, las oraciones y el protocolo de apertura y cierre desde sus bases.",
+      "Totalmente. Esta iniciación está diseñada paso a paso para quienes comienzan desde cero. No necesitas conocimientos previos: aprenderás el método, las oraciones y el protocolo de apertura y cierre desde sus bases.",
   },
   {
     id: "faq-2",
     category: "Sobre la experiencia previa y el llamado",
     question: "¿Necesito tener un don especial o saber canalizar?",
     answer:
-      "**No.** La capacidad de percibir y conectar con tu alma es una **cualidad humana natural** que suele quedar adormecida por la rutina. Durante tres semanas trabajarás con herramientas prácticas para reconocer y confiar en tu propia percepción.",
+      "No. La capacidad de percibir y conectar con tu alma es una cualidad humana natural que suele quedar adormecida por la rutina. Durante tres semanas trabajarás con herramientas prácticas para reconocer y confiar en tu propia percepción.",
   },
   {
     id: "faq-3",
     category: "Sobre la experiencia previa y el llamado",
     question: "Ya hice otros cursos o me inicié antes, ¿esta experiencia me sirve?",
     answer:
-      "**Sí.** Muchas personas aprendieron la técnica pero dejaron su libreta cerrada por falta de estructura o sostén. Esta experiencia funciona como una **recalibración vivencial de 21 días** para reactivar tu canal y volver a confiar en lo que recibes.",
+      "Sí. Muchas personas aprendieron la técnica pero dejaron su libreta cerrada por falta de estructura o sostén. Esta experiencia funciona como una recalibración vivencial de 21 días para reactivar tu canal y volver a confiar en lo que recibes.",
   },
   {
     id: "faq-4",
     category: "Sobre el método, la práctica y el discernimiento",
     question: "¿Qué voy a aprender durante estas tres semanas?",
     answer:
-      "Aprenderás a **abrir y cerrar tus propios Registros Akáshicos** con protocolo claro, a formular preguntas que den claridad en tus decisiones, a registrar tus mensajes mediante escritura y a diseñar un **Mapa de Práctica Espiritual** sostenible.",
+      "Aprenderás a abrir y cerrar tus propios Registros Akáshicos con protocolo claro, a formular preguntas que den claridad en tus decisiones, a registrar tus mensajes mediante escritura y a diseñar un Mapa de Práctica Espiritual sostenible.",
   },
   {
     id: "faq-5",
     category: "Sobre el método, la práctica y el discernimiento",
     question: "¿Voy a poder realizar mis propias lecturas al finalizar?",
     answer:
-      "**Sí.** El propósito de este proceso es darte **autonomía real** para consultar tus Registros de forma personal cada vez que lo necesites e integrarlos en tu vida cotidiana.",
+      "Sí. El propósito de este proceso es darte autonomía real para consultar tus Registros de forma personal cada vez que lo necesites e integrarlos en tu vida cotidiana.",
   },
   {
     id: "faq-6",
     category: "Sobre el método, la práctica y el discernimiento",
     question: "¿Qué pasa si me cuesta recibir información o dudo si lo estoy inventando?",
     answer:
-      "Es una de las dudas más frecuentes al empezar. Por eso dedicamos un espacio central al **discernimiento perceptivo**: aprenderás a reconocer resistencias mentales y a **diferenciar el sobrepensamiento de la intuición genuina**.",
+      "Es una de las dudas más frecuentes al empezar. Por eso dedicamos un espacio central al discernimiento perceptivo: aprenderás a reconocer resistencias mentales y a diferenciar el sobrepensamiento de la intuición genuina.",
   },
   {
     id: "faq-7",
@@ -81,35 +81,35 @@ const DEFAULT_FAQS: FAQItem[] = [
     question:
       "¿Cuáles son las fechas y horarios de los encuentros en vivo? ¿Qué pasa si no puedo asistir a alguno?",
     answer:
-      `Los encuentros son por Zoom los **${SCHEDULE_CONFIG.initiation.weekdayLiveDatesLabel}**, de **${SCHEDULE_CONFIG.initiation.scheduleLabel}**, completando 10 horas y 30 minutos en vivo. Si no puedes asistir en directo, **todas las clases quedan grabadas** en la plataforma dentro de las 24 horas siguientes.`,
+      `Los encuentros son por Zoom los ${SCHEDULE_CONFIG.initiation.weekdayLiveDatesLabel}, de ${SCHEDULE_CONFIG.initiation.scheduleLabel}, completando 10 horas y 30 minutos en vivo. Si no puedes asistir en directo, todas las clases quedan grabadas en la plataforma dentro de las 24 horas siguientes.`,
   },
   {
     id: "faq-8",
     category: "Formato, horarios y materiales",
     question: "¿Cómo es el acompañamiento durante los 21 días?",
     answer:
-      "Entre cada encuentro contarás con una **bitácora de ejercicios breves**, **meditaciones en audio** y el **espacio comunitario en Circle** para compartir experiencias y sostener el hábito a tu ritmo.",
+      "Entre cada encuentro contarás con una bitácora de ejercicios breves, meditaciones en audio y el espacio comunitario en Circle para compartir experiencias y sostener el hábito a tu ritmo.",
   },
   {
     id: "faq-9",
     category: "Formato, horarios y materiales",
     question: "¿Qué materiales incluye la iniciación?",
     answer:
-      "Incluye los **3 encuentros en vivo y sus grabaciones**, el manual **El ABC Akáshico (PDF)**, la **bitácora de 21 días**, **3 meditaciones guiadas en audio**, guía para tu altar personal, plantilla del **Mapa de Práctica Espiritual** y la **Masterclass Era de Acuario**.",
+      "Incluye los 3 encuentros en vivo y sus grabaciones, el manual El ABC Akáshico (PDF), la bitácora de 21 días, 3 meditaciones guiadas en audio, guía para tu altar personal, plantilla del Mapa de Práctica Espiritual y la Masterclass Era de Acuario.",
   },
   {
     id: "faq-10",
     category: "Formato, horarios y materiales",
     question: "¿Cómo accedo a Circle y qué voy a encontrar allí?",
     answer:
-      "El acceso a Circle es **directo e inmediato** al confirmar tu inscripción. Ingresarás con el mismo correo de tu compra para explorar el espacio de bienvenida, el manual, las meditaciones preparatorias, los enlaces de Zoom y el grupo de WhatsApp de la edición.",
+      "El acceso a Circle es directo e inmediato al confirmar tu inscripción. Ingresarás con el mismo correo de tu compra para explorar el espacio de bienvenida, el manual, las meditaciones preparatorias, los enlaces de Zoom y el grupo de WhatsApp de la edición.",
   },
   {
     id: "faq-11",
     category: "Formato, horarios y materiales",
     question: "¿Durante cuánto tiempo tengo acceso a los contenidos y grabaciones?",
     answer:
-      "Si adquieres solo la Iniciación Akáshica, cuentas con **3 meses de acceso en Circle** para revisar las clases grabadas y descargar tus materiales. Con el **Pase Anual Alma Presente**, las grabaciones de la iniciación quedan disponibles **sin fecha de vencimiento** junto con tus 12 meses de comunidad activa.",
+      "Si adquieres solo la Iniciación Akáshica, cuentas con 3 meses de acceso en Circle para revisar las clases grabadas y descargar tus materiales. Con el Pase Anual Alma Presente, las grabaciones de la iniciación quedan disponibles sin fecha de vencimiento junto con tus 12 meses de comunidad activa.",
   },
   {
     id: "faq-12",
@@ -123,10 +123,10 @@ const DEFAULT_FAQS: FAQItem[] = [
         </p>
         <ul className="list-disc pl-4 space-y-2">
           <li>
-            <strong className="font-semibold text-text-primary">Si hoy compras solo la Iniciación ($150 USD):</strong> Al finalizar tu proceso, si deseas sumarte al <strong>Plan Anual de Alma Presente</strong>, cuentas con una <em>atención preferencial exclusiva para alumnos</em>. Solo escríbenos por WhatsApp o correo y nuestro equipo te comparte las condiciones vigentes.
+            Si hoy compras solo la Iniciación ($150 USD): al finalizar tu proceso, si deseas sumarte al Plan Anual de Alma Presente, cuentas con una atención preferencial exclusiva para alumnos. Solo escríbenos por WhatsApp o correo y nuestro equipo te comparte las condiciones vigentes.
           </li>
           <li>
-            <strong className="font-semibold text-text-primary">Si prefieres resolver todo desde hoy:</strong> Al inscribirte directamente al <strong>Pase Anual Alma Presente ($324 USD)</strong>, esta Iniciación en Vivo te queda <strong>100% bonificada ($0 USD)</strong>, asegurando además tus 12 meses de acompañamiento mensual, meditaciones, cuadernos y círculos terapéuticos.
+            Si prefieres resolver todo desde hoy: al inscribirte directamente al Pase Anual Alma Presente ($324 USD), esta Iniciación en Vivo te queda 100% bonificada ($0 USD), asegurando además tus 12 meses de acompañamiento mensual, meditaciones, cuadernos, círculos terapéuticos y biblioteca de Masterclasses.
           </li>
         </ul>
       </div>
@@ -137,21 +137,21 @@ const DEFAULT_FAQS: FAQItem[] = [
     category: "Continuidad, inscripción y condiciones",
     question: "¿Qué medios de pago están disponibles?",
     answer:
-      "Las inscripciones se gestionan de forma segura a través de nuestra plataforma en **Circle**. Al ingresar al enlace de pago verás automáticamente las **opciones disponibles en tu país** (tarjetas de crédito, débito y medios habilitados).",
+      "Las inscripciones se gestionan de forma segura a través de nuestra plataforma en Circle. Al ingresar al enlace de pago verás automáticamente las opciones disponibles en tu país (tarjetas de crédito, débito y medios habilitados).",
   },
   {
     id: "faq-14",
     category: "Continuidad, inscripción y condiciones",
     question: "¿Existe política de reembolso o garantía?",
     answer:
-      `Tu compra está respaldada por nuestra **garantía estándar de 7 días corridos** desde la transacción. Si necesitas asistencia o solicitar una revisión dentro de ese plazo, escríbenos directamente a **${siteConfig.contact.email}**.`,
+      `Tu compra está respaldada por nuestra garantía estándar de 7 días corridos desde la transacción. Si necesitas asistencia o solicitar una revisión dentro de ese plazo, escríbenos directamente a ${siteConfig.contact.email}.`,
   },
   {
     id: "faq-15",
     category: "Continuidad, inscripción y condiciones",
     question: "¿Qué hago si tengo dudas técnicas o inconvenientes con mi compra?",
     answer:
-      `Si tienes alguna dificultad con el pago o tu acceso a Circle, escríbenos a **${siteConfig.contact.email}** o por WhatsApp al **${siteConfig.contact.phoneDisplay}** y te ayudaremos a la brevedad.`,
+      `Si tienes alguna dificultad con el pago o tu acceso a Circle, escríbenos a ${siteConfig.contact.email} o por WhatsApp al ${siteConfig.contact.phoneDisplay} y te ayudaremos a la brevedad.`,
   },
 ];
 
@@ -203,7 +203,7 @@ export default function FAQAccordion({
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="group flex items-center justify-between p-3.5 sm:p-4 rounded-xl bg-surface-page border border-border-default hover:border-gold-500/70 hover:shadow-xs transition-all duration-200"
+          className="group flex items-center justify-between p-3.5 sm:p-4 rounded-xl bg-surface-page border border-border-default hover:border-gold-700/60 hover:shadow-xs transition-all duration-200"
         >
           <div className="flex items-center gap-3.5 min-w-0">
             <div className="relative shrink-0 w-11 h-11">
@@ -229,7 +229,7 @@ export default function FAQAccordion({
               </span>
             </div>
           </div>
-          <div className="shrink-0 ml-2 w-8 h-8 rounded-full flex items-center justify-center text-gold-600 group-hover:bg-gold-500/10 group-hover:text-gold-700 transition-colors">
+          <div className="shrink-0 ml-2 w-8 h-8 rounded-full flex items-center justify-center text-gold-700 group-hover:bg-gold-700/10 group-hover:text-gold-700 transition-colors">
             <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </div>
         </a>
@@ -237,10 +237,10 @@ export default function FAQAccordion({
         {/* Canal 2: Correo electrónico */}
         <a
           href={`mailto:${siteConfig.contact.email}`}
-          className="group flex items-center justify-between p-3.5 sm:p-4 rounded-xl bg-surface-page border border-border-default hover:border-gold-500/70 hover:shadow-xs transition-all duration-200"
+          className="group flex items-center justify-between p-3.5 sm:p-4 rounded-xl bg-surface-page border border-border-default hover:border-gold-700/60 hover:shadow-xs transition-all duration-200"
         >
           <div className="flex items-center gap-3.5 min-w-0">
-            <div className="w-11 h-11 rounded-xl bg-gold-500/10 border border-gold-400/30 flex items-center justify-center text-gold-700 shrink-0 shadow-2xs group-hover:bg-gold-500/20 transition-colors">
+            <div className="w-11 h-11 rounded-xl bg-gold-700/10 border border-gold-700/25 flex items-center justify-center text-gold-700 shrink-0 shadow-2xs group-hover:bg-gold-700/20 transition-colors">
               <Mail className="w-5 h-5" aria-hidden="true" />
             </div>
             <div className="flex flex-col min-w-0">
@@ -252,7 +252,7 @@ export default function FAQAccordion({
               </span>
             </div>
           </div>
-          <div className="shrink-0 ml-2 w-8 h-8 rounded-full flex items-center justify-center text-gold-600 group-hover:bg-gold-500/10 group-hover:text-gold-700 transition-colors">
+          <div className="shrink-0 ml-2 w-8 h-8 rounded-full flex items-center justify-center text-gold-700 group-hover:bg-gold-700/10 group-hover:text-gold-700 transition-colors">
             <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </div>
         </a>
@@ -356,7 +356,7 @@ export default function FAQAccordion({
                           key={itemId}
                           value={itemId}
                           data-faq-item
-                          className="group rounded-xl border border-border-default bg-surface-secondary/40 hover:bg-surface-secondary/70 data-open:bg-surface-secondary/85 data-open:border-gold-500/40 transition-colors duration-200 overflow-hidden"
+                          className="group rounded-xl border border-border-default bg-surface-secondary/40 hover:bg-surface-secondary/70 data-open:bg-surface-secondary/85 data-open:border-gold-700/40 transition-colors duration-200 overflow-hidden"
                         >
                           <Accordion.Header className="w-full m-0 p-0">
                             <Accordion.Trigger className="w-full flex items-center justify-between px-4 sm:px-5 py-4 text-left cursor-pointer select-none gap-3 sm:gap-4 min-h-[52px]">

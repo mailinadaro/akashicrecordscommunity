@@ -21,11 +21,12 @@ export default function IniciacionPage() {
     <div className="w-full flex flex-col items-center justify-start">
       {/* 1. Hero Definitivo (Video Full Window) */}
       <HeroFullWindow
+        badgeStyle="editorial"
         titleLogoSrc="/logos/IniciacionLogo-trimmed.png"
         titleLogoAlt="Iniciación Akáshica"
         titleLogoWidth={541}
         titleLogoHeight={230}
-        subtitlePrimary="Aprende a **abrir, leer y cerrar tus propios Registros Akáshicos** en una experiencia guiada en vivo de **3 semanas** con método y práctica real."
+        subtitlePrimary="Aprende a abrir, leer y cerrar tus propios Registros Akáshicos en una experiencia guiada en vivo de 3 semanas con método y práctica real."
         subtitleSecondary=""
       />
 
@@ -55,10 +56,18 @@ export default function IniciacionPage() {
       <InvestmentSection />
 
       {/* 10. FAQ Accordion */}
-      <FAQAccordion whatsappHref={iniciacionConfig.whatsappUrl} />
+      <FAQAccordion
+        whatsappHref={iniciacionConfig.whatsappUrl}
+        leftEngravingSrc="/grabados antiguos/MiniaturasParaYOUTUBE (8).png"
+        rightEngravingSrc="/grabados antiguos/vector mano y pluma.png"
+      />
 
       {/* 11. Final CTA */}
-      <FinalCTA secondaryButtonHref={iniciacionConfig.whatsappUrl} />
+      <FinalCTA
+        secondaryButtonHref={iniciacionConfig.whatsappUrl}
+        bgImage="/comunidad/MiniaturasParaYOUTUBE.jpg"
+        textTone="clean-white"
+      />
     </div>
   );
 }

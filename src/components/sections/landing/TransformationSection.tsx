@@ -38,7 +38,7 @@ export default function TransformationSection({
 
             <p className="type-lead text-plum-600 max-w-[52ch] mx-auto">
               <RichText
-                text="**No necesitas un don especial ni saber canalizar:** necesitas un método claro, guía y espacio para practicar."
+                text="No necesitas un don especial ni saber canalizar: necesitas un método claro, guía y espacio para practicar."
                 strongClassName="font-semibold text-plum-950"
               />
             </p>
@@ -91,7 +91,7 @@ export default function TransformationSection({
             {/* LÁMINA 2: DESPUÉS */}
             <article
               data-diptych-after
-              className="rounded-3xl bg-surface-page border-2 border-gold-400/70 overflow-hidden shadow-lg shadow-plum-950/[0.06] flex flex-col"
+              className="rounded-3xl bg-surface-page border-2 border-gold-700/50 overflow-hidden shadow-lg shadow-plum-950/[0.06] flex flex-col"
             >
               <div className="relative w-full h-48 sm:h-56 overflow-hidden bg-surface-tertiary">
                 <Image
@@ -119,20 +119,20 @@ export default function TransformationSection({
                     Autonomía y conexión propia
                   </h3>
 
-                  <blockquote className="p-4 rounded-2xl bg-gold-500/10 border-l-2 border-gold-500 type-body italic text-plum-950 mb-4">
+                  <blockquote className="p-4 rounded-2xl bg-gold-700/10 border-l-2 border-gold-700 type-body italic text-plum-950 mb-4">
                     «Conozco el método, puedo abrir mis Registros y realizar mis primeras lecturas personales.»
                   </blockquote>
 
                   <p className="type-body text-plum-600 max-w-[48ch]">
                     <RichText
-                      text="Cuentas con **un método claro, oraciones sagradas y herramientas de práctica** para comenzar a explorar tus propios Registros con confianza y autonomía."
+                      text="Cuentas con un método claro, oraciones sagradas y herramientas de práctica para comenzar a explorar tus propios Registros con confianza y autonomía."
                       strongClassName="font-semibold text-plum-950"
                     />
                   </p>
                 </div>
 
                 <div className="flex items-center gap-2 text-xs font-sans text-gold-700 font-semibold pt-4 border-t border-border-default">
-                  <Check className="w-4 h-4 text-gold-500 shrink-0" aria-hidden="true" />
+                  <Check className="w-4 h-4 text-gold-700 shrink-0" aria-hidden="true" />
                   <span>Método, claridad y confianza en tu propia experiencia.</span>
                 </div>
               </div>

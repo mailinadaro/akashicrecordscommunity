@@ -21,7 +21,7 @@ const LEARNING_OUTCOMES: readonly LearningOutcomeItem[] = [
     numeral: "01",
     title: "Comprender los fundamentos",
     description:
-      "Conocer qué son los Registros Akáshicos, los **fundamentos de este campo de información** y los principios que orientan una lectura.",
+      "Conocer qué son los Registros Akáshicos, los fundamentos de este campo de información y los principios que orientan una lectura.",
     engravingSrc: "/grabados antiguos/iconos de escuela (3).png",
     engravingAlt: "Grabado antiguo de pergamino manuscrito",
     rotationClass: "lg:rotate-[-0.8deg] lg:hover:rotate-0",
@@ -30,7 +30,7 @@ const LEARNING_OUTCOMES: readonly LearningOutcomeItem[] = [
     numeral: "02",
     title: "Abrir y cerrar los Registros",
     description:
-      "Conocer y practicar la **oración sagrada de apertura y cierre**, siguiendo un procedimiento claro para realizar tus lecturas personales.",
+      "Conocer y practicar la oración sagrada de apertura y cierre, siguiendo un procedimiento claro para realizar tus lecturas personales.",
     engravingSrc: "/grabados antiguos/iconos de escuela (2).png",
     engravingAlt: "Grabado antiguo de una llave clásica",
     rotationClass: "lg:rotate-[0.6deg] lg:hover:rotate-0",
@@ -39,7 +39,7 @@ const LEARNING_OUTCOMES: readonly LearningOutcomeItem[] = [
     numeral: "03",
     title: "Reconocer cómo recibes información",
     description:
-      "Explorar cómo se manifiesta tu percepción, identificar tus formas de recibir mensajes y **distinguir la experiencia intuitiva** de tus propios pensamientos y expectativas.",
+      "Explorar cómo se manifiesta tu percepción, identificar tus formas de recibir mensajes y distinguir la experiencia intuitiva de tus propios pensamientos y expectativas.",
     engravingSrc: "/grabados antiguos/iconos de escuela (7).png",
     engravingAlt: "Grabado antiguo de cartas manuscritas",
     rotationClass: "lg:rotate-[-0.5deg] lg:hover:rotate-0",
@@ -48,7 +48,7 @@ const LEARNING_OUTCOMES: readonly LearningOutcomeItem[] = [
     numeral: "04",
     title: "Conectar con Maestros y Guías",
     description:
-      "Iniciar una experiencia de conexión y aprender a sostener ese espacio desde **la presencia, la intención y el respeto** por tu propio proceso.",
+      "Iniciar una experiencia de conexión y aprender a sostener ese espacio desde la presencia, la intención y el respeto por tu propio proceso.",
     engravingSrc: "/grabados antiguos/iconos de escuela (4).png",
     engravingAlt: "Grabado antiguo de dos manos acercándose en conexión",
     rotationClass: "lg:rotate-[0.8deg] lg:hover:rotate-0",
@@ -57,7 +57,7 @@ const LEARNING_OUTCOMES: readonly LearningOutcomeItem[] = [
     numeral: "05",
     title: "Formular preguntas claras",
     description:
-      "Aprender a construir preguntas precisas que orienten tus lecturas y te permitan **escuchar la información que emerge** con mayor nitidez.",
+      "Aprender a construir preguntas precisas que orienten tus lecturas y te permitan escuchar la información que emerge con mayor nitidez.",
     engravingSrc: "/grabados antiguos/vector astrolabio.png",
     engravingAlt: "Grabado antiguo de un astrolabio de orientación",
     rotationClass: "lg:rotate-[-0.6deg] lg:hover:rotate-0",
@@ -66,7 +66,7 @@ const LEARNING_OUTCOMES: readonly LearningOutcomeItem[] = [
     numeral: "06",
     title: "Realizar tus primeras lecturas personales",
     description:
-      "Registrar los mensajes que recibes durante una lectura y explorar cómo **integrarlos en tus decisiones, tus procesos personales** y tu vida cotidiana.",
+      "Registrar los mensajes que recibes durante una lectura y explorar cómo integrarlos en tus decisiones, tus procesos personales y tu vida cotidiana.",
     engravingSrc: "/grabados antiguos/vector mano y pluma.png",
     engravingAlt: "Grabado antiguo de una mano escribiendo con pluma",
     rotationClass: "lg:rotate-[0.5deg] lg:hover:rotate-0",
@@ -144,7 +144,7 @@ export default function LearningOutcomesSection({
               <article
                 key={item.numeral}
                 data-membership-item
-                className={`group relative bg-surface-page border border-gold-400/45 rounded-xs p-6 sm:p-7 shadow-[0_14px_34px_-18px_rgba(45,27,54,0.22)] transition-all duration-300 hover:shadow-[0_20px_42px_-18px_rgba(45,27,54,0.3)] hover:border-gold-500/70 flex flex-col justify-between overflow-hidden ${item.rotationClass}`}
+                className={`group relative bg-surface-page border border-gold-700/30 rounded-xs p-6 sm:p-7 shadow-[0_14px_34px_-18px_rgba(45,27,54,0.22)] transition-all duration-300 hover:shadow-[0_20px_42px_-18px_rgba(45,27,54,0.3)] hover:border-gold-700/60 flex flex-col justify-between overflow-hidden ${item.rotationClass}`}
               >
                 {/* Textura interior limpia de papel pergamino */}
                 <div
@@ -175,7 +175,7 @@ export default function LearningOutcomesSection({
                       </span>
                       <span
                         aria-hidden="true"
-                        className="mt-2.5 block w-7 h-px bg-gold-500/70"
+                        className="mt-2.5 block w-7 h-px bg-gold-700/65"
                       />
                     </div>
 

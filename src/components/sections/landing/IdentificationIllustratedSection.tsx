@@ -23,7 +23,7 @@ const PHOTO_MOTIVES: readonly MotiveCard[] = [
     title: "Te interesa el mundo espiritual",
     subtitle: "Pero aún no sabes cómo acceder a tus Registros.",
     firstPersonQuote:
-      "«Escuché hablar de los Registros Akáshicos y siento el llamado de **conectar con mi alma**, pero todavía no sé cómo abrirlos ni por dónde empezar.»",
+      "«Escuché hablar de los Registros Akáshicos y siento el llamado de conectar con mi alma, pero todavía no sé cómo abrirlos ni por dónde empezar.»",
     imageSrc: "/iniciacion/identificacion/01-mundo-espiritual.jpg",
     imageAlt:
       "Mujer de perfil en un jardín iluminada por luz dorada de atardecer en actitud serena",
@@ -34,7 +34,7 @@ const PHOTO_MOTIVES: readonly MotiveCard[] = [
     title: "Quieres hacer tus propias lecturas",
     subtitle: "Y aprender a conectar por ti.",
     firstPersonQuote:
-      "«Recibí lecturas de otras personas y ahora quiero **aprender el método** para recibir respuestas directamente desde mi propia alma.»",
+      "«Recibí lecturas de otras personas y ahora quiero aprender el método para recibir respuestas directamente desde mi propia alma.»",
     imageSrc: "/iniciacion/identificacion/02-propias-lecturas.jpg",
     imageAlt:
       "Manos recorriendo un libro abierto y cuadernos sobre madera durante una práctica de lectura",
@@ -45,7 +45,7 @@ const PHOTO_MOTIVES: readonly MotiveCard[] = [
     title: "Te cuesta confiar en lo que percibes",
     subtitle: "Aunque ya hayas intentado aprender antes.",
     firstPersonQuote:
-      "«Al practicar aparecen dudas: **¿esto es real o es mi mente?** Necesito reconocer y confiar en mi propia forma de recibir información.»",
+      "«Al practicar aparecen dudas: ¿esto es real o es mi mente? Necesito reconocer y confiar en mi propia forma de recibir información.»",
     imageSrc: "/iniciacion/identificacion/03-confiar-percepcion.jpg",
     imageAlt:
       "Participante sentada de perfil meditando en calma frente a amplios ventanales iluminados",
@@ -56,7 +56,7 @@ const PHOTO_MOTIVES: readonly MotiveCard[] = [
     title: "Necesitas una guía para comenzar",
     subtitle: "Un método claro y un proceso ordenado.",
     firstPersonQuote:
-      "«No quiero quedarme solo en teoría: necesito **acompañamiento paso a paso** con explicaciones claras y ejercicios prácticos.»",
+      "«No quiero quedarme solo en teoría: necesito acompañamiento paso a paso con explicaciones claras y ejercicios prácticos.»",
     imageSrc: "/iniciacion/identificacion/04-guia-paso-a-paso.jpg",
     imageAlt:
       "Tamara Ciriza sentada sobre cojines acompañando a una participante con tarjetas y apuntes",
@@ -67,7 +67,7 @@ const PHOTO_MOTIVES: readonly MotiveCard[] = [
     title: "Quieres profundizar tu conexión",
     subtitle: "Desde un lugar consciente y cotidiano.",
     firstPersonQuote:
-      "«Quiero incorporar una herramienta viva para **explorar mis preguntas** y sostener una práctica espiritual propia cada día.»",
+      "«Quiero incorporar una herramienta viva para explorar mis preguntas y sostener una práctica espiritual propia cada día.»",
     imageSrc: "/iniciacion/identificacion/05-profundizar-conexion.jpg",
     imageAlt:
       "Participante escribiendo con concentración en su cuaderno sobre un almohadón en calma",
@@ -121,7 +121,7 @@ export default function IdentificationIllustratedSection({
 
             <p className="font-body text-sm sm:text-base text-plum-600 font-light leading-relaxed max-w-[56ch] mx-auto">
               <RichText
-                text="Quizás ya meditas o exploraste distintas terapias, pero hay una **conexión directa con tu alma** que todavía no terminas de incorporar."
+                text="Quizás ya meditas o exploraste distintas terapias, pero hay una conexión directa con tu alma que todavía no terminas de incorporar."
                 strongClassName="font-semibold text-plum-950"
               />
             </p>

@@ -21,7 +21,7 @@ const DELIVERABLES: readonly DeliverableMobileItem[] = [
     title: "El ABC Akáshico",
     subtitle: "Tu manual de estudio y consulta",
     description:
-      "Un manual en PDF con los **fundamentos, indicaciones y pasos esenciales** para consultar cada vez que necesites recordar el procedimiento o aclarar dudas.",
+      "Un manual en PDF con los fundamentos, indicaciones y pasos esenciales para consultar cada vez que necesites recordar el procedimiento o aclarar dudas.",
     imageSrc: "/iniciacion/entregables/abcakashico.png",
     imageAlt: "Manual El ABC Akáshico de Akashic Records Community",
     displayMode: "cutout",
@@ -33,7 +33,7 @@ const DELIVERABLES: readonly DeliverableMobileItem[] = [
     title: "Bitácora de Integración de 21 días",
     subtitle: "Un espacio para registrar tu experiencia",
     description:
-      "Una bitácora imprimible para **escribir tus percepciones, registrar lecturas y observar cómo evoluciona tu conexión** durante todo el proceso.",
+      "Una bitácora imprimible para escribir tus percepciones, registrar lecturas y observar cómo evoluciona tu conexión durante todo el proceso.",
     imageSrc: "/iniciacion/entregables/02-bitacora-21-dias.jpg",
     imageAlt: "Bitácora de Integración de 21 días abierta sobre lino natural",
   },
@@ -44,7 +44,7 @@ const DELIVERABLES: readonly DeliverableMobileItem[] = [
     title: "Biblioteca de audios de conexión y sintonización",
     subtitle: "Prácticas guiadas para acompañar tu camino",
     description:
-      "Colección de audios con **meditaciones, ejercicios de sintonización, conexión con tus Maestros y Guías** y preparación energética para cada práctica.",
+      "Colección de audios con meditaciones, ejercicios de sintonización, conexión con tus Maestros y Guías y preparación energética para cada práctica.",
     imageSrc: "/iniciacion/entregables/03-biblioteca-audios.jpg",
     imageAlt: "Auriculares y dispositivo de audio sobre lino natural para meditaciones guiadas",
   },
@@ -55,7 +55,7 @@ const DELIVERABLES: readonly DeliverableMobileItem[] = [
     title: "Guía para crear tu altar",
     subtitle: "Tu espacio sagrado de conexión",
     description:
-      "Indicaciones simples para armar un espacio propio que acompañe tus prácticas con **calma, presencia e intención** cada vez que abras tus Registros.",
+      "Indicaciones simples para armar un espacio propio que acompañe tus prácticas con calma, presencia e intención cada vez que abras tus Registros.",
     imageSrc: "/iniciacion/entregables/04-guia-altar.jpg",
     imageAlt: "Altar personal minimalista iluminado con vela, cuarzo y botánica seca",
   },
@@ -66,7 +66,7 @@ const DELIVERABLES: readonly DeliverableMobileItem[] = [
     title: "Mapa de Práctica Espiritual",
     subtitle: "Una guía para continuar después de la iniciación",
     description:
-      "Una herramienta visual para **organizar lo aprendido, sostener tus hábitos** y darle continuidad a tu exploración espiritual una vez terminadas las tres semanas.",
+      "Una herramienta visual para organizar lo aprendido, sostener tus hábitos y darle continuidad a tu exploración espiritual una vez terminadas las tres semanas.",
     imageSrc: "/iniciacion/entregables/05-mapa-practica.jpg",
     imageAlt: "Mapa visual de práctica espiritual impreso sobre papel de algodón",
   },
@@ -77,7 +77,7 @@ const DELIVERABLES: readonly DeliverableMobileItem[] = [
     title: "Grabaciones de los tres encuentros",
     subtitle: "Vuelve a cada enseñanza cuando lo necesites",
     description:
-      "Acceso a las **grabaciones completas de las tres jornadas** durante 3 meses para repasar explicaciones y profundizar en las prácticas a tu propio ritmo.",
+      "Acceso a las grabaciones completas de las tres jornadas durante 3 meses para repasar explicaciones y profundizar en las prácticas a tu propio ritmo.",
     imageSrc: "/iniciacion/entregables/06-grabaciones-encuentros.jpg",
     imageAlt: "Laptop en escritorio cálido reproduciendo las grabaciones de los encuentros",
   },
@@ -88,7 +88,7 @@ const DELIVERABLES: readonly DeliverableMobileItem[] = [
     title: "Masterclass: El Despertar de la Conciencia en la Era de Acuario",
     subtitle: "Una mirada para ampliar tu comprensión",
     description:
-      "Una clase complementaria para explorar el **contexto actual de transformación de conciencia** y ampliar tu mirada sobre el camino espiritual.",
+      "Una clase complementaria para explorar el contexto actual de transformación de conciencia y ampliar tu mirada sobre el camino espiritual.",
     imageSrc: "/iniciacion/entregables/masterclass.png",
     imageAlt: "Masterclass El Despertar de la Conciencia en la Era de Acuario con Tamara Ciriza",
     displayMode: "cutout",
@@ -100,7 +100,7 @@ const DELIVERABLES: readonly DeliverableMobileItem[] = [
     title: "Espacio privado en Circle",
     subtitle: "Un lugar para acompañar tu proceso",
     description:
-      "Acceso a un **espacio privado con todos los materiales organizados** para transitar el recorrido junto al resto de participantes.",
+      "Acceso a un espacio privado con todos los materiales organizados para transitar el recorrido junto al resto de participantes.",
     imageSrc: "/mockups/CircleCourses.jpg",
     imageAlt: "Vista real del espacio privado de Iniciación Akáshica en la app de Circle",
     displayMode: "phone",
@@ -127,8 +127,22 @@ export default function InitiationDeliverablesSection({
       className={`relative w-full bg-surface-lavender text-text-primary border-b border-border-default overflow-x-clip ${className}`}
     >
       <CircleTourScrollWrapper>
+        {/* Grabado sutil de la ballena de Akashic en el espacio superior */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute top-6 right-4 sm:top-10 sm:right-8 lg:top-12 lg:left-6 lg:right-auto w-36 sm:w-48 lg:w-56 opacity-[0.30] contrast-125 brightness-90 z-0"
+        >
+          <Image
+            src="/grabados antiguos/grabadoballena1.png"
+            alt=""
+            width={420}
+            height={420}
+            className="w-full h-auto object-contain"
+          />
+        </div>
+
         {/* Pista de scroll en desktop para recorrer los 8 entregables con escenario fijo en 100dvh */}
-        <div data-circle-runway className="relative w-full lg:h-[360vh]">
+        <div data-circle-runway className="relative z-10 w-full lg:h-[360vh]">
           <div
             data-circle-viewport
             className="lg:sticky lg:top-0 lg:h-[100dvh] lg:flex lg:items-center py-16 sm:py-20 lg:py-0"
@@ -146,7 +160,7 @@ export default function InitiationDeliverablesSection({
                     </h2>
                     <p className="type-lead text-plum-600 max-w-[50ch]">
                       <RichText
-                        text="Durante estas tres semanas contarás con **materiales, prácticas y recursos** diseñados para acompañarte desde tus primeros pasos hasta tus primeras lecturas."
+                        text="Durante estas tres semanas contarás con materiales, prácticas y recursos diseñados para acompañarte desde tus primeros pasos hasta tus primeras lecturas."
                         strongClassName="font-semibold text-plum-950"
                       />
                     </p>
@@ -201,7 +215,7 @@ export default function InitiationDeliverablesSection({
                   {/* Cierre editorial fijo */}
                   <p className="mt-6 lg:mt-8 pt-5 border-t border-border-default/80 font-body text-xs sm:text-[13px] text-plum-600 font-light leading-relaxed max-w-[48ch]">
                     <RichText
-                      text="No se trata solo de aprender a abrir tus Registros, sino de contar con **herramientas para practicar, integrar y sostener** tu propia experiencia a tu ritmo."
+                      text="No se trata solo de aprender a abrir tus Registros, sino de contar con herramientas para practicar, integrar y sostener tu propia experiencia a tu ritmo."
                       strongClassName="font-semibold text-plum-950"
                     />
                   </p>
@@ -210,7 +224,7 @@ export default function InitiationDeliverablesSection({
                 {/* Columna Derecha (desktop >= 1024px): Marco de Mockup Editorial 4:5 sticky */}
                 <div className="hidden lg:flex lg:col-span-6 items-center justify-center relative">
                   <div
-                    className="absolute w-[360px] h-[360px] rounded-full bg-gold-500/12 blur-3xl pointer-events-none"
+                    className="absolute w-[360px] h-[360px] rounded-full bg-gold-700/10 blur-3xl pointer-events-none"
                     aria-hidden="true"
                   />
 

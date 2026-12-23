@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { Check, Lock, Sparkles, Clock, Calendar, Users, BookOpen } from "lucide-react";
 import { iniciacionConfig } from "@/config/pages/iniciacion.config";
 import { SCHEDULE_CONFIG } from "@/config/schedule.config";
@@ -22,7 +23,7 @@ export default function InvestmentSection({
   const standaloneCard = (
     <article
       data-investment-card="standard"
-      className="relative flex-1 flex flex-col justify-between rounded-3xl bg-surface-page border border-border-default p-6 sm:p-8 lg:p-9 transition-all duration-300 hover:shadow-lg hover:border-gold-500/40"
+      className="relative flex-1 flex flex-col justify-between rounded-3xl bg-surface-page border border-border-default p-6 sm:p-8 lg:p-9 transition-all duration-300 hover:shadow-lg hover:border-gold-700/45"
     >
               <div>
                 <div className="mb-4">
@@ -38,7 +39,7 @@ export default function InvestmentSection({
                   El Camino de Regreso a tu Alma
                 </p>
                 <p className="type-body text-plum-600 max-w-[48ch] mb-6">
-                  Proceso guiado para <strong className="font-semibold text-plum-950">abrir, leer y cerrar tus propios Registros Akáshicos</strong> con método, discernimiento y autonomía.
+                  Proceso guiado para abrir, leer y cerrar tus propios Registros Akáshicos con método, discernimiento y autonomía.
                 </p>
 
                 {/* Bloque de Precio */}
@@ -71,19 +72,19 @@ export default function InvestmentSection({
                     </div>
                     <ul className="space-y-2.5 pl-0.5">
                       <li className="flex items-start gap-2.5">
-                        <span className="w-4 h-4 rounded-full bg-gold-500/15 text-gold-700 flex items-center justify-center shrink-0 mt-1">
+                        <span className="w-4 h-4 rounded-full bg-gold-700/15 text-gold-700 flex items-center justify-center shrink-0 mt-1">
                           <Check className="w-2.5 h-2.5 stroke-[2.5]" aria-hidden="true" />
                         </span>
                         <span className="type-body text-plum-600">
-                          <strong className="font-semibold text-plum-950">3 encuentros en vivo por Zoom</strong> con Tamara Ciriza (10 h 30 min totales; 3 h 30 min cada sábado).
+                          3 encuentros en vivo por Zoom con Tamara Ciriza (10 h 30 min totales; 3 h 30 min cada sábado).
                         </span>
                       </li>
                       <li className="flex items-start gap-2.5">
-                        <span className="w-4 h-4 rounded-full bg-gold-500/15 text-gold-700 flex items-center justify-center shrink-0 mt-1">
+                        <span className="w-4 h-4 rounded-full bg-gold-700/15 text-gold-700 flex items-center justify-center shrink-0 mt-1">
                           <Check className="w-2.5 h-2.5 stroke-[2.5]" aria-hidden="true" />
                         </span>
                         <span className="type-body text-plum-600">
-                          <strong className="font-semibold text-plum-950">Grabaciones en Circle durante 3 meses</strong> con acceso directo desde tu inscripción.
+                          Grabaciones en Circle durante 3 meses con acceso directo desde tu inscripción.
                         </span>
                       </li>
                     </ul>
@@ -98,35 +99,35 @@ export default function InvestmentSection({
                     </div>
                     <ul className="space-y-2.5 pl-0.5">
                       <li className="flex items-start gap-2.5">
-                        <span className="w-4 h-4 rounded-full bg-gold-500/15 text-gold-700 flex items-center justify-center shrink-0 mt-1">
+                        <span className="w-4 h-4 rounded-full bg-gold-700/15 text-gold-700 flex items-center justify-center shrink-0 mt-1">
                           <Check className="w-2.5 h-2.5 stroke-[2.5]" aria-hidden="true" />
                         </span>
                         <span className="type-body text-plum-600">
-                          <strong className="font-semibold text-plum-950">Manual «El ABC Akáshico»</strong> (PDF con protocolos y oraciones sagradas).
+                          Manual «El ABC Akáshico» (PDF con protocolos y oraciones sagradas).
                         </span>
                       </li>
                       <li className="flex items-start gap-2.5">
-                        <span className="w-4 h-4 rounded-full bg-gold-500/15 text-gold-700 flex items-center justify-center shrink-0 mt-1">
+                        <span className="w-4 h-4 rounded-full bg-gold-700/15 text-gold-700 flex items-center justify-center shrink-0 mt-1">
                           <Check className="w-2.5 h-2.5 stroke-[2.5]" aria-hidden="true" />
                         </span>
                         <span className="type-body text-plum-600">
-                          <strong className="font-semibold text-plum-950">Bitácora de integración de 21 días</strong> para sostener tu práctica.
+                          Bitácora de integración de 21 días para sostener tu práctica.
                         </span>
                       </li>
                       <li className="flex items-start gap-2.5">
-                        <span className="w-4 h-4 rounded-full bg-gold-500/15 text-gold-700 flex items-center justify-center shrink-0 mt-1">
+                        <span className="w-4 h-4 rounded-full bg-gold-700/15 text-gold-700 flex items-center justify-center shrink-0 mt-1">
                           <Check className="w-2.5 h-2.5 stroke-[2.5]" aria-hidden="true" />
                         </span>
                         <span className="type-body text-plum-600">
-                          <strong className="font-semibold text-plum-950">3 meditaciones guiadas en audio</strong> (sintonización, guías y sellado).
+                          3 meditaciones guiadas en audio (sintonización, guías y sellado).
                         </span>
                       </li>
                       <li className="flex items-start gap-2.5">
-                        <span className="w-4 h-4 rounded-full bg-gold-500/15 text-gold-700 flex items-center justify-center shrink-0 mt-1">
+                        <span className="w-4 h-4 rounded-full bg-gold-700/15 text-gold-700 flex items-center justify-center shrink-0 mt-1">
                           <Check className="w-2.5 h-2.5 stroke-[2.5]" aria-hidden="true" />
                         </span>
                         <span className="type-body text-plum-600">
-                          <strong className="font-semibold text-plum-950">Mapa de Práctica Espiritual</strong> para consolidar tu rutina.
+                          Mapa de Práctica Espiritual para consolidar tu rutina.
                         </span>
                       </li>
                     </ul>
@@ -141,19 +142,19 @@ export default function InvestmentSection({
                     </div>
                     <ul className="space-y-2.5 pl-0.5">
                       <li className="flex items-start gap-2.5">
-                        <span className="w-4 h-4 rounded-full bg-gold-500/15 text-gold-700 flex items-center justify-center shrink-0 mt-1">
+                        <span className="w-4 h-4 rounded-full bg-gold-700/15 text-gold-700 flex items-center justify-center shrink-0 mt-1">
                           <Check className="w-2.5 h-2.5 stroke-[2.5]" aria-hidden="true" />
                         </span>
                         <span className="type-body text-plum-600">
-                          <strong className="font-semibold text-plum-950">Masterclass Era de Acuario</strong> incluida.
+                          Masterclass Era de Acuario incluida.
                         </span>
                       </li>
                       <li className="flex items-start gap-2.5">
-                        <span className="w-4 h-4 rounded-full bg-gold-500/15 text-gold-700 flex items-center justify-center shrink-0 mt-1">
+                        <span className="w-4 h-4 rounded-full bg-gold-700/15 text-gold-700 flex items-center justify-center shrink-0 mt-1">
                           <Check className="w-2.5 h-2.5 stroke-[2.5]" aria-hidden="true" />
                         </span>
                         <span className="type-body text-plum-600">
-                          Acceso directo al <strong className="font-semibold text-plum-950">espacio comunitario en Circle</strong> durante 3 meses.
+                          Acceso directo al espacio comunitario en Circle durante 3 meses.
                         </span>
                       </li>
                     </ul>
@@ -161,11 +162,11 @@ export default function InvestmentSection({
                 </div>
 
                 {/* Callout Box Continuidad consultiva */}
-                <div className="mb-6 p-4 rounded-2xl bg-gold-500/10 border border-gold-400/30 type-body text-plum-950">
+                <div className="mb-6 p-4 rounded-2xl bg-gold-700/8 border border-gold-700/25 type-body text-plum-950">
                   <strong className="font-semibold text-gold-700 block mb-1">
                     ¿Quieres continuar luego en comunidad?
                   </strong>
-                  Si después de vivir tu Iniciación decides sumarte al Plan Anual de Alma Presente, cuentas con una <strong className="font-semibold">atención preferencial exclusiva para alumnos</strong>. Escríbenos al finalizar para conocer tu beneficio vigente.
+                  Si después de vivir tu Iniciación decides sumarte al Plan Anual de Alma Presente, cuentas con una atención preferencial exclusiva para alumnos. Escríbenos al finalizar para conocer tu beneficio vigente.
                 </div>
               </div>
 
@@ -197,22 +198,22 @@ export default function InvestmentSection({
   const annualPassCard = (
     <article
       data-investment-card="hero"
-      className="relative flex-1 flex flex-col justify-between rounded-3xl bg-gradient-to-b from-surface-secondary via-surface-page to-surface-secondary border-2 border-gold-500 p-6 sm:p-8 lg:p-9 shadow-xl shadow-gold-700/12 z-20 transition-all duration-300 hover:shadow-2xl"
+      className="relative flex-1 flex flex-col justify-between rounded-3xl bg-gradient-to-b from-surface-secondary via-surface-page to-surface-secondary border-2 border-gold-700 p-6 sm:p-8 lg:p-9 shadow-xl shadow-gold-700/12 z-20 transition-all duration-300 hover:shadow-2xl"
     >
-      {/* Badge superior */}
+      {/* Badge superior en Bronce Cálido + Blanco */}
       <div
         data-investment-badge
         className="mb-4 flex justify-center lg:mb-0 lg:absolute lg:-top-3.5 lg:inset-x-6 z-30"
       >
         <span className="inline-flex items-center justify-center gap-1.5 max-w-full px-4 py-1.5 rounded-full type-label text-text-on-gold bg-surface-action-gold shadow-md text-center lg:whitespace-nowrap">
-          <Sparkles className="w-3 h-3 text-plum-950 shrink-0" aria-hidden="true" />
+          <Sparkles className="w-3 h-3 text-text-on-gold shrink-0" aria-hidden="true" />
           <span>Mejor inversión</span>
         </span>
       </div>
 
       <div>
         <div className="mb-4 lg:pt-2">
-                  <span className="inline-block px-3.5 py-1 rounded-full type-label text-gold-700 tracking-[0.14em] bg-gold-500/15 border border-gold-400/35">
+                  <span className="inline-block px-3.5 py-1 rounded-full type-label text-gold-700 tracking-[0.14em] bg-gold-700/12 border border-gold-700/30">
                     Iniciación en vivo + Membresía anual 2027
                   </span>
                 </div>
@@ -224,16 +225,16 @@ export default function InvestmentSection({
                   Todo tu 2027 acompañada + Iniciación 100% bonificada
                 </p>
                 <p className="type-body text-plum-600 max-w-[50ch] mb-6">
-                  Tu iniciación intensiva en vivo <strong className="font-semibold text-plum-950">100% bonificada</strong> y todo tu año de acompañamiento terapéutico, astrológico y comunitario resuelto.
+                  Tu iniciación intensiva en vivo 100% bonificada y todo tu año de acompañamiento terapéutico, astrológico y comunitario resuelto.
                 </p>
 
                 {/* Bloque de Precio */}
-                <div className="pt-4 pb-6 border-t border-gold-400/35">
+                <div className="pt-4 pb-6 border-t border-gold-700/25">
                   <div className="flex items-center gap-2.5 mb-2 flex-wrap">
                     <span className="font-body text-xs sm:text-sm text-plum-600/80 line-through">
                       Valor real: más de $540 USD
                     </span>
-                    <span className="inline-block px-2.5 py-0.5 rounded-full type-label text-plum-950 tracking-[0.12em] bg-gold-500/20 border border-gold-400/50">
+                    <span className="inline-block px-2.5 py-0.5 rounded-full type-label text-plum-950 tracking-[0.12em] bg-gold-700/12 border border-gold-700/30">
                       Ahorras más de $220 USD
                     </span>
                   </div>
@@ -249,7 +250,7 @@ export default function InvestmentSection({
                   </div>
 
                   <div className="mt-2.5 flex items-center gap-2 flex-wrap">
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-gold-500/15 border border-gold-400/40 text-plum-950 font-sans text-xs font-bold">
+                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-gold-700/12 border border-gold-700/30 text-plum-950 font-sans text-xs font-bold">
                       ~$27 USD al mes
                     </span>
                     <span className="text-xs font-body text-plum-600 font-light">
@@ -259,8 +260,8 @@ export default function InvestmentSection({
                 </div>
 
                 {/* 3 BLOQUES TEMÁTICOS (Card 2) */}
-                <div className="space-y-5 pt-4 pb-6 border-t border-gold-400/35">
-                  <div data-investment-block className="space-y-2.5 p-4 rounded-2xl bg-gold-500/10 border border-gold-400/35">
+                <div className="space-y-5 pt-4 pb-6 border-t border-gold-700/25">
+                  <div data-investment-block className="space-y-2.5 p-4 rounded-2xl bg-gold-700/8 border border-gold-700/25">
                     <div className="flex items-center gap-2 text-gold-700">
                       <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span className="type-label text-plum-950 tracking-[0.14em]">
@@ -273,7 +274,7 @@ export default function InvestmentSection({
                           <Check className="w-2.5 h-2.5 stroke-[2.5]" aria-hidden="true" />
                         </span>
                         <span className="type-body text-plum-950/90">
-                          <strong className="font-semibold text-plum-950">Iniciación en Vivo 100% bonificada:</strong> los 3 encuentros con Tamara, bitácora y todos los manuales incluidos.
+                          Iniciación en Vivo 100% bonificada: los 3 encuentros con Tamara, bitácora y todos los manuales incluidos.
                         </span>
                       </li>
                       <li className="flex items-start gap-2.5">
@@ -281,13 +282,13 @@ export default function InvestmentSection({
                           <Check className="w-2.5 h-2.5 stroke-[2.5]" aria-hidden="true" />
                         </span>
                         <span className="type-body text-plum-950/90">
-                          <strong className="font-semibold text-gold-700">Grabaciones sin fecha de vencimiento</strong> (exclusivo del Pase Anual frente a 3 meses individual).
+                          Grabaciones sin fecha de vencimiento (exclusivo del Pase Anual frente a 3 meses individual).
                         </span>
                       </li>
                     </ul>
                   </div>
 
-                  <div data-investment-block className="space-y-2.5 pt-2 border-t border-gold-400/25">
+                  <div data-investment-block className="space-y-2.5 pt-2 border-t border-gold-700/20">
                     <div className="flex items-center gap-2 text-gold-700">
                       <Calendar className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span className="type-label text-plum-950 tracking-[0.14em]">
@@ -300,7 +301,7 @@ export default function InvestmentSection({
                           <Check className="w-2.5 h-2.5 stroke-[2.5]" aria-hidden="true" />
                         </span>
                         <span className="type-body text-plum-600">
-                          <strong className="font-semibold text-plum-950">12 Updates Akáshicos y Astrológicos</strong> en vivo (energía y brújula mensual).
+                          12 Updates Akáshicos y Astrológicos en vivo (energía y brújula mensual).
                         </span>
                       </li>
                       <li className="flex items-start gap-2.5">
@@ -308,7 +309,7 @@ export default function InvestmentSection({
                           <Check className="w-2.5 h-2.5 stroke-[2.5]" aria-hidden="true" />
                         </span>
                         <span className="type-body text-plum-600">
-                          <strong className="font-semibold text-plum-950">48 Meditaciones grupales en vivo</strong> todos los jueves.
+                          12 Cuadernos de Trabajo PDF (Workbooks) con ejercicios prácticos mensuales tras cada Update.
                         </span>
                       </li>
                       <li className="flex items-start gap-2.5">
@@ -316,7 +317,7 @@ export default function InvestmentSection({
                           <Check className="w-2.5 h-2.5 stroke-[2.5]" aria-hidden="true" />
                         </span>
                         <span className="type-body text-plum-600">
-                          <strong className="font-semibold text-plum-950">12 Cuadernos de Trabajo PDF</strong> con ejercicios prácticos mensuales.
+                          48 Meditaciones grupales en vivo todos los jueves.
                         </span>
                       </li>
                       <li className="flex items-start gap-2.5">
@@ -324,17 +325,17 @@ export default function InvestmentSection({
                           <Check className="w-2.5 h-2.5 stroke-[2.5]" aria-hidden="true" />
                         </span>
                         <span className="type-body text-plum-600">
-                          <strong className="font-semibold text-plum-950">12 Círculos de Integración terapéutica</strong> en vivo.
+                          12 Círculos de Integración terapéutica en vivo.
                         </span>
                       </li>
                     </ul>
                   </div>
 
-                  <div data-investment-block className="space-y-2.5 pt-2 border-t border-gold-400/25">
+                  <div data-investment-block className="space-y-2.5 pt-2 border-t border-gold-700/20">
                     <div className="flex items-center gap-2 text-gold-700">
                       <Users className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span className="type-label text-plum-950 tracking-[0.14em]">
-                        3. Comunidad Privada & Prioridad
+                        3. Comunidad Privada y Biblioteca Viva
                       </span>
                     </div>
                     <ul className="space-y-2.5 pl-0.5">
@@ -343,7 +344,7 @@ export default function InvestmentSection({
                           <Check className="w-2.5 h-2.5 stroke-[2.5]" aria-hidden="true" />
                         </span>
                         <span className="type-body text-plum-600">
-                          Acceso continuo a la <strong className="font-semibold text-plum-950">comunidad privada en Circle durante 12 meses</strong>.
+                          Acceso continuo a la comunidad privada en Circle durante 12 meses.
                         </span>
                       </li>
                       <li className="flex items-start gap-2.5">
@@ -351,7 +352,7 @@ export default function InvestmentSection({
                           <Check className="w-2.5 h-2.5 stroke-[2.5]" aria-hidden="true" />
                         </span>
                         <span className="type-body text-plum-600">
-                          <strong className="font-semibold text-plum-950">Prioridad y condiciones exclusivas</strong> en futuros programas.
+                          Biblioteca de Masterclasses con invitados especiales (tarot, chamanismo, limpieza energética, numerología) y descuentos especiales con terapeutas.
                         </span>
                       </li>
                     </ul>
@@ -359,18 +360,18 @@ export default function InvestmentSection({
                 </div>
 
                 {/* Callout Box */}
-                <div className="mb-6 p-4 rounded-2xl bg-gold-500/12 border border-gold-400/40 type-body text-plum-950">
+                <div className="mb-6 p-4 rounded-2xl bg-gold-700/10 border border-gold-700/25 type-body text-plum-950">
                   <strong className="font-semibold text-gold-700 block mb-1">
                     La opción más inteligente:
                   </strong>
-                  Por solo <strong className="font-semibold">$174 USD de diferencia</strong> respecto a la iniciación suelta, aseguras un año entero de práctica y acompañamiento grupal.
+                  Por solo $174 USD de diferencia respecto a la iniciación suelta, aseguras un año entero de práctica y acompañamiento grupal.
                 </div>
               </div>
 
               {/* CTA y Medios de Pago */}
               <div
                 data-investment-footer
-                className="mt-auto pt-6 border-t border-gold-400/35 flex flex-col gap-3 text-center"
+                className="mt-auto pt-6 border-t border-gold-700/25 flex flex-col gap-3 text-center"
               >
                 <a
                   href={ctaHrefCard2}
@@ -399,6 +400,32 @@ export default function InvestmentSection({
       className={`relative w-full bg-surface-secondary text-text-primary py-20 sm:py-24 lg:py-28 overflow-x-clip border-t border-border-default ${className}`}
     >
       <InvestmentKinematicWrapper>
+        {/* Grabados antiguos en los espacios laterales en blanco (Ballena izquierda + Sol derecha) */}
+        <div
+          aria-hidden="true"
+          className="hidden md:block pointer-events-none select-none absolute top-14 -left-10 lg:left-2 xl:left-6 w-44 lg:w-56 xl:w-64 opacity-[0.34] contrast-125 brightness-90 z-0"
+        >
+          <Image
+            src="/grabados antiguos/grabadoballena1.png"
+            alt=""
+            width={440}
+            height={440}
+            className="w-full h-auto object-contain"
+          />
+        </div>
+        <div
+          aria-hidden="true"
+          className="hidden md:block pointer-events-none select-none absolute top-10 -right-12 lg:right-0 xl:right-6 w-44 lg:w-56 xl:w-64 opacity-[0.34] contrast-125 brightness-90 z-0"
+        >
+          <Image
+            src="/grabados antiguos/grabadosol.png"
+            alt=""
+            width={440}
+            height={440}
+            className="w-full h-auto object-contain"
+          />
+        </div>
+
         <div className="max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* 1. ENCABEZADO SUPERIOR CENTRADO */}
           <div data-investment-header className="text-center max-w-3xl mx-auto mb-10 sm:mb-14 lg:mb-16">

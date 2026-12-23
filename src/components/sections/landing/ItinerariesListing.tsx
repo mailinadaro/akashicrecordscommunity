@@ -29,15 +29,15 @@ const CHAPTERS: readonly ChapterItem[] = [
     title: "Recordar y conectar",
     date: `${SCHEDULE_CONFIG.initiation.sessions[0].dateLabel} · ${SCHEDULE_CONFIG.initiation.sessions[0].timeShortLabel}`,
     description:
-      "Conoces los **fundamentos de los Registros Akáshicos** y preparas tu espacio de conexión.",
+      "Conoces los fundamentos de los Registros Akáshicos y preparas tu espacio de conexión.",
     topics: [
-      "**Fundamentos** del campo de los Registros",
-      "**Maestros y Guías:** meditación de conexión",
-      "**Espacio sagrado:** preparación y altar",
-      "**Autonomía espiritual** para tu práctica",
+      "Fundamentos del campo de los Registros",
+      "Maestros y Guías: meditación de conexión",
+      "Espacio sagrado: preparación y altar",
+      "Autonomía espiritual para tu práctica",
     ],
     takeaway:
-      "Tu **primera experiencia de conexión** y bases claras para practicar.",
+      "Tu primera experiencia de conexión y bases claras para practicar.",
     image: "/jornadas/jornada1.jpg",
     imageAlt: "Capítulo I: Recordar y conectar",
     seasonKey: "capitulo-1",
@@ -49,15 +49,15 @@ const CHAPTERS: readonly ChapterItem[] = [
     title: "Escuchar y calibrar",
     date: `${SCHEDULE_CONFIG.initiation.sessions[1].dateLabel} · ${SCHEDULE_CONFIG.initiation.sessions[1].timeShortLabel}`,
     description:
-      "Aprendes la **oración de apertura y cierre** y reconoces tu forma personal de percibir.",
+      "Aprendes la oración de apertura y cierre y reconoces tu forma personal de percibir.",
     topics: [
-      "**Dudas y resistencias** al canalizar",
-      "**Oración sagrada** de apertura y cierre",
-      "**Sintonización** con el mantra ANAHIÚ",
-      "**Escritura automática** y primera lectura",
+      "Dudas y resistencias al canalizar",
+      "Oración sagrada de apertura y cierre",
+      "Sintonización con el mantra ANAHIÚ",
+      "Escritura automática y primera lectura",
     ],
     takeaway:
-      "Claridad sobre **cómo percibes** y tus primeros pasos leyendo.",
+      "Claridad sobre cómo percibes y tus primeros pasos leyendo.",
     image: "/jornadas/jornada2.jpg",
     imageAlt: "Capítulo II: Escuchar y calibrar",
     seasonKey: "capitulo-2",
@@ -69,15 +69,15 @@ const CHAPTERS: readonly ChapterItem[] = [
     title: "Integrar y sostener",
     date: `${SCHEDULE_CONFIG.initiation.sessions[2].dateLabel} · ${SCHEDULE_CONFIG.initiation.sessions[2].timeShortLabel}`,
     description:
-      "Practicas una **lectura personal completa** y defines tu rutina de continuidad.",
+      "Practicas una lectura personal completa y defines tu rutina de continuidad.",
     topics: [
-      "**Preguntas profundas** con sentido práctico",
-      "**Interpretación** clara de los mensajes",
-      "**Lectura personal completa** en vivo",
-      "**Mapa de Práctica Espiritual** y cierre",
+      "Preguntas profundas con sentido práctico",
+      "Interpretación clara de los mensajes",
+      "Lectura personal completa en vivo",
+      "Mapa de Práctica Espiritual y cierre",
     ],
     takeaway:
-      "Una **lectura completa** y tu mapa para sostener el hábito.",
+      "Una lectura completa y tu mapa para sostener el hábito.",
     image: "/jornadas/jornada3.jpg",
     imageAlt: "Capítulo III: Integrar y sostener",
     seasonKey: "capitulo-3",
@@ -89,7 +89,7 @@ export default function ItinerariesListing({
   className = "",
   items = CHAPTERS,
   sectionTitle = "Tu camino de iniciación, paso a paso",
-  sectionSubtitle = "Tres sábados en vivo para **aprender, experimentar y realizar** tus propias lecturas.",
+  sectionSubtitle = "Tres sábados en vivo para aprender, experimentar y realizar tus propias lecturas.",
 }: {
   readonly id?: string;
   readonly className?: string;
@@ -110,22 +110,22 @@ export default function ItinerariesListing({
         </h2>
 
         {sectionSubtitle && (
-          <p className="type-lead text-white/80 max-w-[48ch] mx-auto mb-6">
+          <p className="type-lead text-[#F5EFE6] max-w-[48ch] mx-auto mb-6">
             <RichText
               text={sectionSubtitle}
-              strongClassName="font-semibold text-gold-200"
+              strongClassName="font-semibold text-white"
             />
           </p>
         )}
 
         <div className="flex flex-wrap items-center justify-center gap-2.5">
-          <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-gold-400/30 type-label text-gold-200 tracking-[0.12em]">
+          <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/[0.08] border border-white/25 type-label text-[#F5EFE6] tracking-[0.12em]">
             3 semanas
           </span>
-          <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-gold-400/30 type-label text-gold-200 tracking-[0.12em]">
+          <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/[0.08] border border-white/25 type-label text-[#F5EFE6] tracking-[0.12em]">
             3 sábados en vivo
           </span>
-          <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-gold-400/30 type-label text-gold-200 tracking-[0.12em]">
+          <span className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/[0.08] border border-white/25 type-label text-[#F5EFE6] tracking-[0.12em]">
             10 h 30 min en vivo
           </span>
         </div>
@@ -146,7 +146,7 @@ export default function ItinerariesListing({
                   className="relative w-full lg:min-h-[100dvh] lg:sticky lg:top-0"
                   style={{ zIndex: index + 1 }}
                 >
-                  <div className="group relative w-full lg:min-h-[100dvh] overflow-hidden rounded-3xl lg:rounded-none bg-plum-950 border border-gold-500/25 lg:border-x-0 shadow-2xl flex flex-col justify-center">
+                  <div className="group relative w-full lg:min-h-[100dvh] overflow-hidden rounded-3xl lg:rounded-none bg-plum-950 border border-white/15 lg:border-x-0 shadow-2xl flex flex-col justify-center">
                     {/* Imagen de fondo */}
                     <div className="absolute inset-0 w-full h-full">
                       <Image
@@ -172,7 +172,7 @@ export default function ItinerariesListing({
                     >
                       {/* BLOQUE SUPERIOR: Metadato + Título limpio */}
                       <div className="max-w-3xl">
-                        <div className="inline-flex flex-wrap items-center gap-2 max-w-full px-3.5 py-1.5 rounded-full bg-plum-950/85 border border-gold-400/45 text-gold-300 type-label tracking-[0.14em] mb-3.5 shadow-lg backdrop-blur-md">
+                        <div className="inline-flex flex-wrap items-center gap-2 max-w-full px-3.5 py-1.5 rounded-full bg-plum-950/85 border border-white/30 text-white type-label tracking-[0.14em] mb-3.5 shadow-lg backdrop-blur-md">
                         
                           <span>
                             {item.chapter} · {item.date}
@@ -189,18 +189,18 @@ export default function ItinerariesListing({
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-start">
                           {/* Columna Izquierda: Propósito, "Te llevas" y CTA único en Capítulo III */}
                           <div className="lg:col-span-6 flex flex-col text-left max-w-[46ch]">
-                            <p className="type-lead text-white/95 mb-5 drop-shadow-md">
+                            <p className="type-lead text-[#F5EFE6] mb-5 drop-shadow-md">
                               <RichText
                                 text={item.description}
-                                strongClassName="font-semibold text-gold-200"
+                                strongClassName="font-semibold text-white"
                               />
                             </p>
 
-                            <div className="p-4 rounded-2xl bg-plum-950/85 border-l-2 border-gold-400 type-body text-white/95 backdrop-blur-md shadow-xl">
-                              <span className="type-label text-gold-400 block mb-1">
+                            <div className="p-4 rounded-2xl bg-plum-950/85 border-l-2 border-gold-700 type-body text-[#F5EFE6] backdrop-blur-md shadow-xl">
+                              <span className="type-label text-white block mb-1">
                                 Te llevas
                               </span>
-                              <p className="text-white/95">
+                              <p className="text-[#F5EFE6]">
                                 <RichText
                                   text={item.takeaway}
                                   strongClassName="font-semibold text-white"
@@ -217,11 +217,11 @@ export default function ItinerariesListing({
                                   <Button
                                     variant="glass"
                                     size="default"
-                                    className="group/cta w-full sm:w-auto px-7 py-3.5 h-auto text-xs font-bold tracking-[0.14em] uppercase bg-surface-action-gold hover:bg-surface-action-gold-hover text-text-on-gold border border-gold-400/60 transition-all duration-300 shadow-2xl gap-2 cursor-pointer rounded-full justify-center whitespace-nowrap"
+                                    className="group/cta w-full sm:w-auto px-7 py-3.5 h-auto text-xs font-bold tracking-[0.14em] uppercase bg-surface-action-gold hover:bg-surface-action-gold-hover text-text-on-gold border border-white/25 transition-all duration-300 shadow-2xl gap-2 cursor-pointer rounded-full justify-center whitespace-nowrap"
                                   >
                                     <span>Inscribirme a la Iniciación</span>
                                     <ArrowRight
-                                      className="w-3.5 h-3.5 transform transition-transform duration-300 group-hover/cta:translate-x-1 text-plum-950 shrink-0"
+                                      className="w-3.5 h-3.5 transform transition-transform duration-300 group-hover/cta:translate-x-1 text-text-on-gold shrink-0"
                                       aria-hidden="true"
                                     />
                                   </Button>
@@ -231,24 +231,24 @@ export default function ItinerariesListing({
                           </div>
 
                           {/* Columna Derecha: 4 ejes breves y escaneables */}
-                          <div className="lg:col-span-6 bg-plum-950/85 backdrop-blur-md border border-gold-400/35 p-5 sm:p-6 rounded-3xl shadow-2xl">
-                            <span className="type-label text-gold-300 block mb-3.5">
+                          <div className="lg:col-span-6 bg-plum-950/85 backdrop-blur-md border border-white/20 p-5 sm:p-6 rounded-3xl shadow-2xl">
+                            <span className="type-label text-white block mb-3.5">
                               En este encuentro trabajas
                             </span>
-                            <ul className="space-y-2.5 type-body text-white/95">
+                            <ul className="space-y-2.5 type-body text-[#F5EFE6]">
                               {item.topics.map((topic) => (
                                 <li
                                   key={topic}
                                   className="flex items-start gap-2.5"
                                 >
                                   <Check
-                                    className="w-4 h-4 text-gold-400 shrink-0 mt-1"
+                                    className="w-4 h-4 text-[#F5EFE6] shrink-0 mt-1"
                                     aria-hidden="true"
                                   />
                                   <span className="leading-snug">
                                     <RichText
                                       text={topic}
-                                      strongClassName="font-semibold text-gold-200"
+                                      strongClassName="font-semibold text-white"
                                     />
                                   </span>
                                 </li>
