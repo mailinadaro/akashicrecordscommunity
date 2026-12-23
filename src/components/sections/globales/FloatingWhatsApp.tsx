@@ -41,6 +41,7 @@ export default function FloatingWhatsApp({
     pathname?.startsWith("/entre-ciclos") ||
     pathname?.startsWith("/entre-dos-ciclos") ||
     pathname?.startsWith("/tu-espacio-de-preparacion") ||
+    pathname?.startsWith("/your-preparation-space") ||
     pathname?.startsWith("/thank-you/entre-dos-ciclos") ||
     pathname?.startsWith("/thank-you/alma-presente") ||
     pathname?.startsWith("/thank-you/iniciacion")

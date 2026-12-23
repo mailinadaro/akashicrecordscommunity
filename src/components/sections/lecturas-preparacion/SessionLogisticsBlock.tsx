@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight, PlayCircle } from "lucide-react";
+import { ArrowUpRight, Headphones, PlayCircle } from "lucide-react";
 import type { LecturasPreparacionConfig } from "@/config/pages/lecturas-preparacion.config";
 
 export interface SessionLogisticsBlockProps {
@@ -65,6 +65,16 @@ export default function SessionLogisticsBlock({
               <span>{firstTimeReading.ctaLabel}</span>
               <ArrowUpRight className="w-3.5 h-3.5 opacity-80" aria-hidden="true" />
             </a>
+
+            {firstTimeReading.audioTip ? (
+              <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-[#5C3F28]">
+                <Headphones
+                  className="w-4 h-4 text-[#8E611E] shrink-0 mt-0.5"
+                  aria-hidden="true"
+                />
+                <span>{firstTimeReading.audioTip}</span>
+              </p>
+            ) : null}
           </div>
         </div>
       </div>

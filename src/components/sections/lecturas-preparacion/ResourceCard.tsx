@@ -3,21 +3,32 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Check, Download, FileText, PlayCircle } from "lucide-react";
-import type { PortalResourceItem } from "@/config/pages/lecturas-preparacion.config";
+import type {
+  PortalResourceItem,
+  ResourceCardLabels,
+} from "@/config/pages/lecturas-preparacion.config";
 
 export interface ResourceCardProps {
   readonly resource: PortalResourceItem;
+  readonly labels?: ResourceCardLabels;
 }
 
-const STORAGE_KEY = "akashic_umbral_resources_v1";
+const DEFAULT_LABELS: ResourceCardLabels = {
+  doneLabel: "Completado",
+  markDoneLabel: "Marcar visto",
+  storageKey: "akashic_umbral_resources_v1",
+};
 
-export default function ResourceCard({ resource }: ResourceCardProps) {
+export default function ResourceCard({
+  resource,
+  labels = DEFAULT_LABELS,
+}: ResourceCardProps) {
   const isPdf = resource.kind === "pdf";
   const [done, setDone] = useState(false);
 
   useEffect(() => {
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
+      const raw = window.localStorage.getItem(labels.storageKey);
       if (raw) {
         const parsed = JSON.parse(raw) as Record<string, boolean>;
         setDone(Boolean(parsed[resource.id]));
@@ -25,16 +36,16 @@ export default function ResourceCard({ resource }: ResourceCardProps) {
     } catch {
       // Ignore storage errors
     }
-  }, [resource.id]);
+  }, [resource.id, labels.storageKey]);
 
   function toggleDone() {
     setDone((prev) => {
       const nextVal = !prev;
       try {
-        const raw = window.localStorage.getItem(STORAGE_KEY);
+        const raw = window.localStorage.getItem(labels.storageKey);
         const parsed = raw ? (JSON.parse(raw) as Record<string, boolean>) : {};
         parsed[resource.id] = nextVal;
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+        window.localStorage.setItem(labels.storageKey, JSON.stringify(parsed));
       } catch {
         // Ignore storage errors
       }
@@ -95,23 +106,40 @@ export default function ResourceCard({ resource }: ResourceCardProps) {
       </div>
 
       <div className="px-6 sm:px-7 pb-6 pt-4 border-t border-[#5A3A24]/80 flex flex-wrap items-center justify-between gap-3">
-        <a
-          href={resource.targetUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          {...(isPdf && resource.downloadFileName
-            ? { download: resource.downloadFileName }
-            : {})}
-          className="inline-flex items-center gap-2 rounded-sm bg-[#CDA150] px-4 py-2 text-xs font-bold uppercase tracking-[0.08em] text-[#231309] transition-colors duration-200 hover:bg-[#E5BC74]"
-        >
-          {isPdf ? (
-            <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-          ) : (
-            <PlayCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-          )}
-          <span>{resource.ctaLabel}</span>
-          <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-        </a>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <a
+            href={resource.targetUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            {...(isPdf && resource.downloadFileName
+              ? { download: resource.downloadFileName }
+              : {})}
+            className="inline-flex items-center gap-2 rounded-sm bg-[#CDA150] px-4 py-2 text-xs font-bold uppercase tracking-[0.08em] text-[#231309] transition-colors duration-200 hover:bg-[#E5BC74]"
+          >
+            {isPdf ? (
+              <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            ) : (
+              <PlayCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            )}
+            <span>{resource.ctaLabel}</span>
+            <ArrowUpRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          </a>
+
+          {resource.secondaryPdf ? (
+            <a
+              href={resource.secondaryPdf.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              {...(resource.secondaryPdf.downloadFileName
+                ? { download: resource.secondaryPdf.downloadFileName }
+                : {})}
+              className="inline-flex items-center gap-1.5 rounded-sm border border-[#CDA150]/60 bg-[#2B180C]/70 px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.06em] text-[#F2CB7E] transition-colors duration-200 hover:border-[#E5BC74] hover:bg-[#CDA150]/15"
+            >
+              <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>{resource.secondaryPdf.label}</span>
+            </a>
+          ) : null}
+        </div>
 
         <button
           type="button"
@@ -124,7 +152,7 @@ export default function ResourceCard({ resource }: ResourceCardProps) {
           }`}
         >
           <Check className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>{done ? "Completado" : "Marcar visto"}</span>
+          <span>{done ? labels.doneLabel : labels.markDoneLabel}</span>
         </button>
       </div>
     </article>

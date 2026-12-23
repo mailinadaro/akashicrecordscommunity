@@ -2,6 +2,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/config/site.config";
+import FooterLocaleMeta from "@/components/sections/globales/FooterLocaleMeta";
 
 function InstagramIcon({ className = "w-5 h-5" }: { className?: string }) {
   return (
@@ -147,21 +148,11 @@ export default function Footer() {
           </a>
         </div>
 
-        {/* 3. Derechos reservados */}
-        <p className="font-sans text-xs sm:text-sm text-gold-200/80 tracking-wide font-light">
-          Akashic Record Community @ 2027 Todos los derechos reservados
-        </p>
-
-        {/* 4. Soporte y email */}
-        <div className="font-sans text-xs text-gold-300/80 tracking-wide flex flex-wrap items-center justify-center gap-x-1">
-          <span className="font-medium text-gold-400">Soporte:</span>
-          <a
-            href={emailHref}
-            className="inline-flex items-center min-h-[44px] px-1.5 py-2 hover:text-gold-100 underline underline-offset-4 decoration-gold-400/40 hover:decoration-gold-300 transition-colors break-all sm:break-normal"
-          >
-            {siteConfig.contact.email}
-          </a>
-        </div>
+        {/* 3 & 4. Derechos reservados y soporte (localizado por ruta) */}
+        <FooterLocaleMeta
+          email={siteConfig.contact.email}
+          emailHref={emailHref}
+        />
       </div>
     </footer>
   );

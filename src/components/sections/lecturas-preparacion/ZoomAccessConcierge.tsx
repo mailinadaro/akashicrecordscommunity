@@ -3,16 +3,34 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Check, Copy, ExternalLink, Video } from "lucide-react";
-import type { LecturasPreparacionConfig } from "@/config/pages/lecturas-preparacion.config";
+import type {
+  LecturasPreparacionConfig,
+  ZoomAccessLabels,
+} from "@/config/pages/lecturas-preparacion.config";
 
 export interface ZoomAccessConciergeProps {
   readonly zoomCard: LecturasPreparacionConfig["zoomCard"];
+  readonly labels?: ZoomAccessLabels;
 }
+
+const DEFAULT_LABELS: ZoomAccessLabels = {
+  imageAlt: "Espacio íntimo preparado para tu sesión por Zoom",
+  metaBadges: [
+    "Encuentro 1 a 1",
+    "Sala exclusiva de Zoom",
+    "Cámara encendida",
+  ],
+  copyLinkLabel: "Copiar enlace",
+  copiedLinkLabel: "¡Enlace copiado!",
+  meetingIdLabel: "ID de reunión:",
+  passcodeLabel: "Código de acceso:",
+};
 
 type CopiedField = "url" | "id" | "passcode" | null;
 
 export default function ZoomAccessConcierge({
   zoomCard,
+  labels = DEFAULT_LABELS,
 }: ZoomAccessConciergeProps) {
   const [copied, setCopied] = useState<CopiedField>(null);
 
@@ -40,7 +58,7 @@ export default function ZoomAccessConcierge({
           <div className="relative aspect-[4/3] lg:aspect-[3/4] w-full max-w-md mx-auto overflow-hidden rounded-sm border border-[#C9B393] shadow-[0_18px_40px_rgba(43,24,12,0.1)]">
             <Image
               src="/preparacion/zoom-santuario-mesa.jpg"
-              alt="Espacio íntimo preparado para tu sesión por Zoom"
+              alt={labels.imageAlt}
               fill
               sizes="(max-width: 1024px) 100vw, 420px"
               className="object-cover"
@@ -66,15 +84,15 @@ export default function ZoomAccessConcierge({
           </p>
 
           <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-[#6B4C33] border-y border-[#D8C7AE] py-3">
-            <span>Encuentro 1 a 1</span>
+            <span>{labels.metaBadges[0]}</span>
             <span className="text-[#C9B393]" aria-hidden="true">
               ·
             </span>
-            <span>Sala exclusiva de Zoom</span>
+            <span>{labels.metaBadges[1]}</span>
             <span className="text-[#C9B393]" aria-hidden="true">
               ·
             </span>
-            <span>Cámara encendida</span>
+            <span>{labels.metaBadges[2]}</span>
           </div>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -97,12 +115,12 @@ export default function ZoomAccessConcierge({
               {copied === "url" ? (
                 <>
                   <Check className="w-3.5 h-3.5 text-[#2E6F40]" aria-hidden="true" />
-                  <span>¡Enlace copiado!</span>
+                  <span>{labels.copiedLinkLabel}</span>
                 </>
               ) : (
                 <>
                   <Copy className="w-3.5 h-3.5 text-[#8E611E]" aria-hidden="true" />
-                  <span>Copiar enlace</span>
+                  <span>{labels.copyLinkLabel}</span>
                 </>
               )}
             </button>
@@ -115,7 +133,7 @@ export default function ZoomAccessConcierge({
               className="inline-flex items-center gap-2 border-b border-[#C9B393] pb-1 transition-colors hover:border-[#8E611E]"
             >
               <span>
-                ID de reunión:{" "}
+                {labels.meetingIdLabel}{" "}
                 <strong className="font-semibold text-[#2B180C]">
                   {zoomCard.meetingId}
                 </strong>
@@ -133,7 +151,7 @@ export default function ZoomAccessConcierge({
               className="inline-flex items-center gap-2 border-b border-[#C9B393] pb-1 transition-colors hover:border-[#8E611E]"
             >
               <span>
-                Código de acceso:{" "}
+                {labels.passcodeLabel}{" "}
                 <strong className="font-semibold text-[#2B180C]">
                   {zoomCard.passcode}
                 </strong>

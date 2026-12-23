@@ -19,6 +19,12 @@ export interface OnboardingStepItem {
   readonly description: string;
 }
 
+export interface PortalSecondaryPdfLink {
+  readonly label: string;
+  readonly url: string;
+  readonly downloadFileName?: string;
+}
+
 export interface PortalResourceItem {
   readonly id: string;
   readonly kind: ResourceKind;
@@ -30,6 +36,7 @@ export interface PortalResourceItem {
   readonly ctaLabel: string;
   readonly targetUrl: string;
   readonly downloadFileName?: string;
+  readonly secondaryPdf?: PortalSecondaryPdfLink;
 }
 
 export interface HeaderTimelineStep {
@@ -49,9 +56,40 @@ export interface RitualMoment {
   readonly resources: readonly PortalResourceItem[];
 }
 
+export interface ZoomAccessLabels {
+  readonly imageAlt: string;
+  readonly metaBadges: readonly [string, string, string];
+  readonly copyLinkLabel: string;
+  readonly copiedLinkLabel: string;
+  readonly meetingIdLabel: string;
+  readonly passcodeLabel: string;
+}
+
+export interface ChecklistLabels {
+  readonly progressLabel: string;
+  readonly ofLabel: string;
+  readonly readyLabel: string;
+  readonly imageAlt: string;
+  readonly storageKey: string;
+}
+
+export interface ResourceCardLabels {
+  readonly doneLabel: string;
+  readonly markDoneLabel: string;
+  readonly storageKey: string;
+}
+
+export interface LecturasPreparacionUiLabels {
+  readonly zoom?: ZoomAccessLabels;
+  readonly checklist?: ChecklistLabels;
+  readonly resourceCard?: ResourceCardLabels;
+}
+
 export interface LecturasPreparacionConfig {
   readonly showSeasonalUmbral: boolean;
+  readonly showFirstTimeReading?: boolean;
   readonly metadata: PageMetadataInput;
+  readonly uiLabels?: LecturasPreparacionUiLabels;
   readonly header: {
     readonly badgeText: string;
     readonly title: string;
@@ -83,11 +121,16 @@ export interface LecturasPreparacionConfig {
     readonly ctaLabel: string;
     readonly videoUrl: string;
     readonly thumbnailSrc: string;
+    readonly audioTip?: string;
   };
   readonly umbralJourney: {
     readonly sectionKicker: string;
     readonly sectionTitle: string;
     readonly introProse: string;
+    readonly audioTip?: {
+      readonly title: string;
+      readonly description: string;
+    };
     readonly moments: readonly RitualMoment[];
     readonly closingQuote: string;
   };
@@ -100,7 +143,7 @@ export interface LecturasPreparacionConfig {
   };
 }
 
-const DEFAULT_ZOOM_URL =
+export const DEFAULT_ZOOM_URL =
   process.env.NEXT_PUBLIC_LECTURAS_ZOOM_URL ||
   "https://us02web.zoom.us/j/89378871904?pwd=a0czd1dYRmxUZjFBeUNwYm9UM2QrUT09";
 

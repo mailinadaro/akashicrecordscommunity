@@ -1,15 +1,21 @@
 import Image from "next/image";
-import type { LecturasPreparacionConfig } from "@/config/pages/lecturas-preparacion.config";
+import { Headphones } from "lucide-react";
+import type {
+  LecturasPreparacionConfig,
+  ResourceCardLabels,
+} from "@/config/pages/lecturas-preparacion.config";
 import ResourceCard from "./ResourceCard";
 
 export interface UmbralRitualJourneyProps {
   readonly journey: LecturasPreparacionConfig["umbralJourney"];
+  readonly resourceLabels?: ResourceCardLabels;
 }
 
 const ROMAN_NUMERALS: readonly string[] = ["I", "II", "III"];
 
 export default function UmbralRitualJourney({
   journey,
+  resourceLabels,
 }: UmbralRitualJourneyProps) {
   return (
     <section
@@ -65,6 +71,21 @@ export default function UmbralRitualJourney({
           <p className="mt-6 text-sm sm:text-base leading-relaxed text-[#E7DAC5]">
             {journey.introProse}
           </p>
+
+          {journey.audioTip ? (
+            <div className="mt-7 mx-auto max-w-2xl rounded-sm border border-[#CDA150]/45 bg-[#351F12]/85 backdrop-blur-sm px-5 py-4 text-left flex items-start gap-3.5">
+              <Headphones
+                className="w-5 h-5 text-[#E5BC74] shrink-0 mt-0.5"
+                aria-hidden="true"
+              />
+              <div className="text-xs sm:text-sm leading-relaxed text-[#E7DAC5]">
+                <p className="font-semibold text-[#F2CB7E]">
+                  {journey.audioTip.title}
+                </p>
+                <p className="mt-1">{journey.audioTip.description}</p>
+              </div>
+            </div>
+          ) : null}
         </div>
 
         {/* Sequential 3 moments with Roman numerals and fine gold line */}
@@ -98,7 +119,11 @@ export default function UmbralRitualJourney({
                 }
               >
                 {moment.resources.map((res) => (
-                  <ResourceCard key={res.id} resource={res} />
+                  <ResourceCard
+                    key={res.id}
+                    resource={res}
+                    labels={resourceLabels}
+                  />
                 ))}
               </div>
             </div>

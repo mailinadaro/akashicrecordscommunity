@@ -3,22 +3,33 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Check } from "lucide-react";
-import type { LecturasPreparacionConfig } from "@/config/pages/lecturas-preparacion.config";
+import type {
+  ChecklistLabels,
+  LecturasPreparacionConfig,
+} from "@/config/pages/lecturas-preparacion.config";
 
 export interface PreparationChecklistProps {
   readonly onboarding: LecturasPreparacionConfig["onboarding"];
+  readonly labels?: ChecklistLabels;
 }
 
-const STORAGE_KEY = "akashic_preparacion_steps_v1";
+const DEFAULT_LABELS: ChecklistLabels = {
+  progressLabel: "Tu avance",
+  ofLabel: "de",
+  readyLabel: "listos",
+  imageAlt: "Cuaderno artesanal, pluma de bronce y taza de té en luz de mañana",
+  storageKey: "akashic_preparacion_steps_v1",
+};
 
 export default function PreparationChecklist({
   onboarding,
+  labels = DEFAULT_LABELS,
 }: PreparationChecklistProps) {
   const [completed, setCompleted] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
+      const raw = window.localStorage.getItem(labels.storageKey);
       if (raw) {
         const parsed = JSON.parse(raw) as Record<string, boolean>;
         setCompleted(parsed);
@@ -26,13 +37,13 @@ export default function PreparationChecklist({
     } catch {
       // Ignore storage errors
     }
-  }, []);
+  }, [labels.storageKey]);
 
   function toggleStep(stepNumber: string) {
     setCompleted((prev) => {
       const next = { ...prev, [stepNumber]: !prev[stepNumber] };
       try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+        window.localStorage.setItem(labels.storageKey, JSON.stringify(next));
       } catch {
         // Ignore storage errors
       }
@@ -69,10 +80,10 @@ export default function PreparationChecklist({
           <div className="mt-6 border-t border-[#DFD2BD] pt-4">
             <div className="flex items-center justify-between text-xs font-semibold text-[#3B2415]">
               <span className="uppercase tracking-[0.14em] text-[11px] text-[#6B4C33]">
-                Tu avance
+                {labels.progressLabel}
               </span>
               <span className="text-[#8E611E]">
-                {doneCount} de {total} listos
+                {doneCount} {labels.ofLabel} {total} {labels.readyLabel}
               </span>
             </div>
             <div className="mt-2 h-1.5 w-full overflow-hidden bg-[#EAE0D0]">
@@ -86,7 +97,7 @@ export default function PreparationChecklist({
           <div className="mt-7 relative aspect-[4/3] lg:aspect-[3/4] w-full max-w-sm overflow-hidden rounded-sm border border-[#DFD2BD] shadow-[0_14px_34px_rgba(43,24,12,0.08)]">
             <Image
               src="/preparacion/ritual-espacio-mesa.jpg"
-              alt="Cuaderno artesanal, pluma de bronce y taza de té en luz de mañana"
+              alt={labels.imageAlt}
               fill
               sizes="400px"
               className="object-cover"
