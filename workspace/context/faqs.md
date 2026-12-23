@@ -36,7 +36,7 @@ Es una de las dudas más frecuentes al comenzar. Por eso dedicamos un espacio ce
 
 ##### **7\. ¿Cuáles son las fechas y horarios de los encuentros en vivo? ¿Qué pasa si no puedo asistir a alguno?**
 
-Los encuentros se realizarán por Zoom los sábados **16, 23 y 30 de enero de 2027**, de **10:00 a 13:30 h (hora de México)**. Si no puedes participar en directo de alguna sesión, no te preocupes: todas las clases quedan grabadas y se suben a la plataforma dentro de las 24 horas siguientes para que las veas a tu propio ritmo.
+Los encuentros se realizarán por Zoom los sábados **20 y 27 de febrero y 6 de marzo de 2027**, de **10:00 a 13:30 h (hora de México)**. Si no puedes participar en directo de alguna sesión, no te preocupes: todas las clases quedan grabadas y se suben a la plataforma dentro de las 24 horas siguientes para que las veas a tu propio ritmo.
 
 ##### **8\. ¿Cómo es el acompañamiento durante los 21 días?**
 
@@ -48,7 +48,7 @@ La inscripción incluye el acceso a los 3 encuentros en vivo y sus grabaciones, 
 
 ##### **10\. ¿Cómo accedo a Circle y qué voy a encontrar allí?**
 
-Una vez confirmada tu inscripción, recibirás un correo con las instrucciones para ingresar a nuestro espacio privado en Circle. Allí tendrás centralizados los enlaces a las clases en vivo, las grabaciones, los materiales descargables y los foros de intercambio grupal.
+Una vez confirmada tu inscripción, obtienes **acceso inmediato** a nuestro espacio privado en Circle (`https://escuela.akashicrecordscommunity.com`). Allí tendrás centralizados los enlaces a las clases en vivo, las grabaciones, los materiales descargables y los foros de intercambio grupal.
 
 ##### **11\. ¿Durante cuánto tiempo tengo acceso a los contenidos y grabaciones?**
 
@@ -62,8 +62,8 @@ Tendrás acceso completo a las grabaciones y materiales dentro de Circle durante
 
 La iniciación es una experiencia completa y cerrada en sí misma. Sin embargo, sabemos que muchas personas buscan un sostén continuo a lo largo del año. Por eso cuentas con dos caminos:
 
-* **Si hoy compras solo la Iniciación (\$150 USD):** Tienes nuestro *Crédito a Favor*. Si hasta el **31 de enero de 2027** decides sumarte a la comunidad del Círculo Akáshico, se te reconoce el 100% de lo abonado y solo pagas la diferencia para activar tu pase anual.  
-* **Si prefieres resolver todo desde hoy:** Al inscribirte directamente al **Plan Anual del Círculo Akáshico (\$324 USD)**, esta Iniciación en Vivo de Enero te queda **100% bonificada de regalo**, asegurando además tus 12 meses de Updates mensuales, meditaciones de los jueves, workbooks y círculos terapéuticos.
+* **Si hoy compras solo la Iniciación (\$150 USD):** Quienes realizan la Iniciación cuentan con una **atención preferencial** si al finalizar deciden sumarse al Plan Anual de Alma Presente. Solo tienes que escribirnos por WhatsApp o correo cuando termines tu proceso y te compartiremos el beneficio vigente.  
+* **Si prefieres resolver todo desde hoy:** Al inscribirte directamente al **Plan Anual de Alma Presente (\$324 USD)**, la Iniciación en Vivo te queda **100% bonificada de regalo**, asegurando además tu acceso inmediato a Circle y los 12 meses de Updates mensuales, meditaciones de los jueves, workbooks y círculos terapéuticos (programación mensual oficial desde el 1 de febrero de 2027).
 
 ##### **13\. ¿Qué medios de pago están disponibles?**
 

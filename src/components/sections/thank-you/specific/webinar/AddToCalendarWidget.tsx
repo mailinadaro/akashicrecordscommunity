@@ -1,5 +1,6 @@
 import React from "react";
 import { Calendar, Download, ExternalLink } from "lucide-react";
+import { SCHEDULE_CONFIG } from "@/config/schedule.config";
 
 export interface AddToCalendarWidgetProps {
   badge?: string;
@@ -21,8 +22,8 @@ export default function AddToCalendarWidget({
   title = "Añade la transmisión a tu calendario",
   description,
   eventName = "Webinar Exclusivo: Iniciación a los Registros Akáshicos",
-  eventDate = "Sábado 16 de enero de 2027",
-  eventTime = "10:00 a 13:30 h (México)",
+  eventDate = SCHEDULE_CONFIG.initiation.sessions[0].dateLabel,
+  eventTime = SCHEDULE_CONFIG.initiation.scheduleShortLabel,
   googleCalendarUrl = "#",
   iCalUrl = "#",
   outlookUrl = "#",

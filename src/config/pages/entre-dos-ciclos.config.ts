@@ -1,4 +1,5 @@
 import type { PageMetadataInput } from "@/lib/seo/metadata";
+import { SCHEDULE_CONFIG } from "@/config/schedule.config";
 
 export type EntreDosCiclosMode = "live" | "replay";
 
@@ -23,9 +24,9 @@ export interface ReplayInitiationWeekItem {
 export interface ReplayMembershipBridgeConfig {
   readonly transitionHeading: string;
   readonly transitionSubtitle: string;
-  readonly deadlineIso: string;
-  readonly countdownLabel: string;
-  readonly countdownDeadlineTag: string;
+  readonly deadlineIso?: string;
+  readonly countdownLabel?: string;
+  readonly countdownDeadlineTag?: string;
   readonly almaPresente: {
     readonly logoSrc: string;
     readonly logoAlt: string;
@@ -157,7 +158,7 @@ const REPLAY_OG_IMAGE = {
   url: "/og/entre-dos-ciclos-replay.jpg",
   width: 1200,
   height: 630,
-  alt: "Entre Dos Ciclos: Replay gratuita y Workbook PDF 2026-2027 disponible hasta el 15 de enero - Akashic Records Community",
+  alt: "Entre Dos Ciclos: Replay gratuita y Workbook PDF 2026-2027 - Akashic Records Community",
 } as const;
 
 const LIVE_METADATA: PageMetadataInput = {
@@ -173,7 +174,7 @@ const REPLAY_METADATA: PageMetadataInput = {
   title: "Replay + Workbook Gratis: Entre Dos Ciclos | Akashic Records Community",
   absoluteTitle: true,
   description:
-    "Accede gratis a la grabación completa de Entre Dos Ciclos y descarga el Workbook 2026-2027. Disponible hasta el 15 de enero de 2027 junto a Tamara Ciriza.",
+    "Accede gratis a la grabación completa de Entre Dos Ciclos y descarga el Workbook 2026-2027 junto a Tamara Ciriza.",
   path: "/entre-dos-ciclos",
   image: REPLAY_OG_IMAGE,
 };
@@ -223,7 +224,7 @@ export const entreDosCiclosConfig: EntreDosCiclosPageConfig = {
   replay: {
     metadata: REPLAY_METADATA,
     badge: "REPLAY GRATUITA + WORKBOOK PDF",
-    availabilityLabel: "Disponible hasta el 15 de enero de 2027",
+    availabilityLabel: "Acceso inmediato y gratuito · A tu propio ritmo",
     title: "Entre Dos Ciclos",
     subtitle:
       "Revive el encuentro completo y descarga tu Workbook para integrar el 2026 y abrirte con claridad al 2027.",
@@ -242,9 +243,9 @@ export const entreDosCiclosConfig: EntreDosCiclosPageConfig = {
           "Ejercicios guiados para cerrar el ciclo con presencia, ordenar tus prioridades y sembrar tu intención para el nuevo año.",
       },
       {
-        title: "Acceso abierto hasta el 15 de enero:",
+        title: "Acceso abierto a tu propio ritmo:",
         description:
-          "Velo a tu propio ritmo antes del inicio de la Iniciación Akáshica el 16 de enero de 2027.",
+          "Velo cuando elijas un momento de calma, pausa la meditación las veces que necesites y vuelve a tu Workbook cada mes.",
       },
     ],
     form: {
@@ -262,7 +263,7 @@ export const entreDosCiclosConfig: EntreDosCiclosPageConfig = {
         title: "Bienvenido a tu Replay y Workbook | Entre Dos Ciclos",
         absoluteTitle: true,
         description:
-          "Ya tienes acceso inmediato a la grabación completa de Entre Dos Ciclos y a la descarga del Workbook 2026-2027. Disponible hasta el 15 de enero de 2027.",
+          "Ya tienes acceso inmediato a la grabación completa de Entre Dos Ciclos y a la descarga del Workbook 2026-2027.",
         path: "/thank-you/entre-dos-ciclos",
         image: REPLAY_OG_IMAGE,
         noIndex: true,
@@ -273,13 +274,13 @@ export const entreDosCiclosConfig: EntreDosCiclosPageConfig = {
       subtitle:
         "Aquí tienes la grabación completa del encuentro y tu Workbook imprimible para recorrer el cierre del 2026 y la apertura al 2027 a tu propio ritmo.",
       availabilityNotice:
-        "Esta grabación estará disponible hasta el 15 de enero de 2027, antes del comienzo de la Iniciación Akáshica el 16 de enero.",
+        "Guarda esta página en favoritos para volver al encuentro y a la meditación guiada siempre que lo necesites.",
       emailConfirmationPrefix: "Registro confirmado para",
       video: {
         embedUrl:
           "https://www.youtube.com/embed/_CZs-ygwbOE?si=dpUa4TUvQJsEQidM&start=11",
         title: "Replay Entre Dos Ciclos - Akashic Records Community",
-        badgeLabel: "Disponible hasta el 15 de enero",
+        badgeLabel: "Acceso gratuito · On-demand",
         helperNote:
           "Consejo: ten tu Workbook a mano y un espacio tranquilo para realizar la meditación y anotar lo que recibas.",
       },
@@ -303,19 +304,16 @@ export const entreDosCiclosConfig: EntreDosCiclosPageConfig = {
           "Entre Dos Ciclos te abrió el mapa. No lo sueltes cuando vuelva la rutina.",
         transitionSubtitle:
           "Dos horas despiertan claridad. Un proceso acompañado transforma todo tu 2027.",
-        deadlineIso: "2027-01-16T05:59:59Z",
-        countdownLabel: "Ventana especial de lanzamiento",
-        countdownDeadlineTag: "El bono 100% bonificado cierra el 15 de enero",
         almaPresente: {
           logoSrc: "/membresia/AlmaPresentelogo-trimmed.png",
           logoAlt: "Alma Presente",
           logoWidth: 568,
           logoHeight: 274,
-          launchPill: "Preventa 2027 · Inicio 4 de enero",
+          launchPill: `Membresía 2027 · Inicio ${SCHEDULE_CONFIG.membership.startDateShortLabel}`,
           heading:
             "Sostén tu práctica todo 2027 y aprovecha la energía real de cada mes en comunidad",
           audienceCue:
-            "Para quienes quieren dejar atrás las prácticas aisladas que abandonan en febrero y caminar acompañados ciclo a ciclo.",
+            "Para quienes quieren dejar atrás las prácticas aisladas y caminar acompañados ciclo a ciclo durante todo el año.",
           primaryPhotoSrc: "/membresia/energiadelmomento.jpg",
           primaryPhotoAlt:
             "Tamara sosteniendo un reloj clásico representando la lectura energética de cada ciclo mensual",
@@ -346,10 +344,9 @@ export const entreDosCiclosConfig: EntreDosCiclosPageConfig = {
             },
           ],
           bonusBox: {
-            badge: "Bono de lanzamiento · 100% bonificada",
+            badge: "Bono Plan Anual · 100% bonificada",
             title: "Iniciación Akáshica en Vivo incluida en el Plan Anual",
-            description:
-              "Solo hasta el 15 de enero: al elegir el Plan Anual de Alma Presente accedes sin costo adicional a las 3 semanas en vivo de Iniciación (16, 23 y 30 de enero), Manual El ABC Akáshico y Bitácora de 21 días.",
+            description: `Al elegir el Plan Anual de Alma Presente accedes sin costo adicional a las 3 semanas en vivo de Iniciación (${SCHEDULE_CONFIG.initiation.liveDatesShortLabel}), Manual El ABC Akáshico y Bitácora de 21 días.`,
             photoSrc: "/tamara/tamara10.jpg",
             photoAlt:
               "Tamara Ciriza guiando un encuentro en vivo de Iniciación Akáshica",
@@ -357,12 +354,12 @@ export const entreDosCiclosConfig: EntreDosCiclosPageConfig = {
           ctaLabel: "Ver todo lo que incluye Alma Presente",
           ctaHref: "/alma-presente",
           ctaMicroNote:
-            "Explora la experiencia completa, el ritmo mensual y cómo funciona el bono de lanzamiento.",
+            "Explora la experiencia completa, el ritmo mensual y cómo funciona el bono del Plan Anual.",
         },
         iniciacion: {
           forkLabel: "¿Buscas dar primero el paso de aprender a leer tus Registros?",
           title: "Iniciación Akáshica en Vivo",
-          startDatePill: "Comienza el 16 de enero",
+          startDatePill: `Comienza el ${SCHEDULE_CONFIG.initiation.firstSessionDateShort}`,
           audienceCue:
             "Para quienes sienten el llamado de escuchar su propia guía con claridad, sin desconfiar de su propia intuición.",
           promise:
@@ -373,17 +370,17 @@ export const entreDosCiclosConfig: EntreDosCiclosPageConfig = {
           weeks: [
             {
               id: "semana-1",
-              dateLabel: "16 Ene · Semana 1",
+              dateLabel: SCHEDULE_CONFIG.initiation.sessions[0].weekBadge,
               outcome: "Recordar y abrir tu canal",
             },
             {
               id: "semana-2",
-              dateLabel: "23 Ene · Semana 2",
+              dateLabel: SCHEDULE_CONFIG.initiation.sessions[1].weekBadge,
               outcome: "Calibrar tu percepción",
             },
             {
               id: "semana-3",
-              dateLabel: "30 Ene · Semana 3",
+              dateLabel: SCHEDULE_CONFIG.initiation.sessions[2].weekBadge,
               outcome: "Leer tus Registros con autonomía",
             },
           ],
@@ -394,7 +391,7 @@ export const entreDosCiclosConfig: EntreDosCiclosPageConfig = {
         },
       },
       closingNote:
-        "Guarda esta página o descarga el Workbook hoy mismo para disfrutar el recorrido completo antes del 15 de enero.",
+        "Guarda esta página o descarga el Workbook hoy mismo para disfrutar el recorrido completo a tu propio ritmo.",
     },
   },
 };

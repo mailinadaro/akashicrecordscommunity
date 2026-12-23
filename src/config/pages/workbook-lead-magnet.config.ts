@@ -1,4 +1,5 @@
 import type { PageMetadataInput } from "@/lib/seo/metadata";
+import { SCHEDULE_CONFIG } from "@/config/schedule.config";
 import type { InitiationBridgeConfig } from "@/components/sections/thank-you/common/InitiationBridgeCard";
 
 export interface WorkbookPhaseItem {
@@ -438,29 +439,29 @@ export const workbookLeadMagnetConfig: WorkbookLeadMagnetConfig = {
     },
     initiationBridge: {
       eyebrow: "¿Prefieres aprender primero a leer tus propios Registros?",
-      startDatePill: "Comienza el 16 de enero · 3 semanas en vivo",
+      startDatePill: `Comienza el ${SCHEDULE_CONFIG.initiation.firstSessionDateShort} · 3 semanas en vivo`,
       heading: "Iniciación Akáshica en Vivo",
       description:
         "En 3 sábados en vivo y acompañados aprendes a abrir, calibrar y leer tus propios Registros Akáshicos con método y confianza en tu propia guía.",
       bonusNote:
-        "Disponible como proceso independiente o incluida al 100% dentro del Plan Anual de Alma Presente (bono vigente hasta el 15 de enero).",
+        "Disponible como proceso independiente o incluida al 100% dentro del Plan Anual de Alma Presente.",
       photoSrc: "/iniciacion/identificacion/02-propias-lecturas.jpg",
       photoAlt:
         "Persona conectando con sus propios Registros Akáshicos en calma y presencia",
       weeks: [
         {
           id: "semana-1",
-          dateLabel: "16 Ene · Semana 1",
+          dateLabel: SCHEDULE_CONFIG.initiation.sessions[0].weekBadge,
           outcome: "Recordar y abrir tu canal",
         },
         {
           id: "semana-2",
-          dateLabel: "23 Ene · Semana 2",
+          dateLabel: SCHEDULE_CONFIG.initiation.sessions[1].weekBadge,
           outcome: "Calibrar tu percepción",
         },
         {
           id: "semana-3",
-          dateLabel: "30 Ene · Semana 3",
+          dateLabel: SCHEDULE_CONFIG.initiation.sessions[2].weekBadge,
           outcome: "Leer con autonomía real",
         },
       ],

@@ -253,17 +253,17 @@ export function buildInitiationSpotlight(
 
   return {
     bonusBadge: isLiveCampaign
-      ? "Bonus de lanzamiento · 100% bonificado con el Plan Anual"
+      ? "Bonus incluido · 100% bonificado con el Plan Anual"
       : "Incluido en tu membresía",
     heading: "¿Quieres iniciarte en los Registros Akáshicos paso a paso?",
-    editionLabel: isLiveCampaign ? "Enero 2027" : "A tu propio ritmo",
+    editionLabel: isLiveCampaign ? liveInitiation.editionLabel : "A tu propio ritmo",
     datesLine: isLiveCampaign
       ? `${liveInitiation.datesLabel} · 3 encuentros en vivo por Zoom`
       : "Curso grabado completo disponible dentro de Circle",
     ctaLabel: "CONOCER LA INICIACIÓN EN DETALLE",
     ctaHref: iniciacionConfig.slug,
     footnote: isLiveCampaign
-      ? "Beneficio especial de lanzamiento incluido sin costo adicional al elegir el Plan Anual."
+      ? "Beneficio especial incluido sin costo adicional al elegir el Plan Anual."
       : "Disponible desde tu ingreso en ambas modalidades de membresía.",
     imageSrc: "/tamara/tamara4.jpeg",
     imageAlt:
@@ -624,7 +624,7 @@ export function buildPricingData(
         },
       ],
       transparencyNote: isLiveCampaign
-        ? "Esta modalidad incluye el **curso grabado de iniciación**, pero **no incluye la experiencia especial de Iniciación Akáshica en Vivo de enero de 2027**."
+        ? `Esta modalidad incluye el **curso grabado de iniciación**, pero **no incluye la experiencia especial de Iniciación Akáshica en Vivo (${liveInitiation.datesLabel})**.`
         : "Esta modalidad incluye el **curso grabado de iniciación** y todo el acompañamiento mensual durante tus 3 meses activos.",
       ctaLabel: "QUIERO SUMARME A LA MEMBRESÍA TRIMESTRAL",
       securityNote:
@@ -632,7 +632,7 @@ export function buildPricingData(
     },
     annual: {
       floatingBadge: isLiveCampaign
-        ? "Preventa 2027 · Iniciación en vivo incluida"
+        ? "Plan Anual · Iniciación en vivo 100% bonificada"
         : null,
       label: "Membresía Anual",
       durationBadge: "Duración: 12 meses",
@@ -644,12 +644,12 @@ export function buildPricingData(
       priceUnit: "USD / por 12 meses",
       monthlyEquivalent: "Una experiencia equivalente a $27 USD al mes",
       quickSummary: isLiveCampaign
-        ? "Toda la experiencia mensual + comunidad + curso grabado + iniciación en vivo de enero."
+        ? "Toda la experiencia mensual + comunidad + curso grabado + iniciación en vivo bonificada."
         : "Toda la experiencia mensual + comunidad + curso grabado durante 12 meses.",
       campaignSpotlight: isLiveCampaign
         ? {
-            eyebrow: "Beneficio especial de esta preventa",
-            title: "Iniciación Akáshica en Vivo de enero: incluida sin costo adicional",
+            eyebrow: "Beneficio exclusivo del Plan Anual",
+            title: "Iniciación Akáshica en Vivo: incluida sin costo adicional",
             description:
               "Una experiencia especial de **tres encuentros en vivo con Tamara** para iniciar tu canal de Registros Akáshicos o profundizar y recalibrar tu conexión si ya tienes iniciación previa.",
             datesLabel: `Fechas: ${liveInitiation.datesLabel}`,
@@ -668,7 +668,7 @@ export function buildPricingData(
               "**Acceso a las grabaciones y materiales** durante los 12 meses de tu membresía activa.",
             ],
             disclaimer:
-              "Esta experiencia es un beneficio especial de la campaña de preventa 2027 y no forma parte de los beneficios permanentes de la membresía.",
+              "Esta experiencia en vivo es un beneficio incluido al inscribirte en el Plan Anual para la próxima edición vigente.",
           }
         : null,
       includesTitle: isLiveCampaign
@@ -793,8 +793,8 @@ export function buildMembershipFaqs(
       category: "Acceso a Circle, pagos y condiciones",
       question: "¿Cómo accedo a Circle una vez que realizo mi inscripción?",
       paragraphs: [
-        "Una vez confirmada tu inscripción en Circle, recibirás **un correo electrónico de bienvenida** con el acceso a nuestra comunidad de WhatsApp y todos los detalles de inicio. El **acceso completo a las áreas de miembros en Circle se habilita a partir del 1 de enero de 2027**.",
-        "Desde esa fecha podrás ingresar desde tu **computadora o desde la aplicación móvil de Circle** con el mismo correo con el que realizaste tu compra.",
+        `El acceso a nuestra comunidad en **Circle es inmediato** al confirmar tu inscripción: recibes tu correo de bienvenida y puedes ingresar desde hoy mismo con el correo de tu compra (desde computadora o desde la aplicación móvil de Circle) junto con el acceso a nuestro grupo de WhatsApp.`,
+        `La programación mensual en vivo de Alma Presente comienza oficialmente el **${startDate}**, y desde tu ingreso ya podrás explorar el espacio, los recursos de bienvenida y el curso grabado de iniciación.`,
       ],
     },
     {
@@ -830,7 +830,7 @@ export function buildMembershipFaqs(
 export const MEMBERSHIP_FAQS: readonly MembershipFaqItem[] = buildMembershipFaqs();
 
 export const FINAL_CTA_DATA = {
-  tagline: "Alma Presente · Preventa 2027",
+  tagline: "Alma Presente · Membresía 2027",
   title: "Tu camino de conexión comienza cuando eliges hacerte presente",
   subtitle:
     "No necesitas tener todas las respuestas. Solo abrir un espacio para escucharte, **sostener tu práctica en comunidad** e integrarla en tu vida cotidiana.",

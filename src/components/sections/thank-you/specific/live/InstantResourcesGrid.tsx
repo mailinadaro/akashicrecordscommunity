@@ -47,7 +47,7 @@ const DEFAULT_RESOURCES: ResourceItem[] = [
 
 export default function InstantResourcesGrid({
   title = "¿Qué materiales recibirás para tu preparación?",
-  subtitle = "A partir del 11 de enero de 2027 se habilitará tu acceso en Circle con estos materiales preparatorios:",
+  subtitle = "Ya tienes disponibles en nuestra plataforma en Circle estos materiales preparatorios:",
   resources = DEFAULT_RESOURCES,
   className = "",
 }: InstantResourcesGridProps) {

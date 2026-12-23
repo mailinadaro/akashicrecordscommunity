@@ -5,6 +5,7 @@ import { Mail, ArrowUpRight, MessageCircle } from "lucide-react";
 import { Accordion } from "@base-ui/react/accordion";
 import { cn } from "@/lib/utils";
 import { siteConfig } from "@/config/site.config";
+import { SCHEDULE_CONFIG } from "@/config/schedule.config";
 import FAQKinematicWrapper from "@/components/animations/FAQKinematicWrapper";
 import RichText from "@/components/ui/atoms/RichText";
 
@@ -77,7 +78,7 @@ const DEFAULT_FAQS: FAQItem[] = [
     question:
       "¿Cuáles son las fechas y horarios de los encuentros en vivo? ¿Qué pasa si no puedo asistir a alguno?",
     answer:
-      "Los encuentros son por Zoom los **sábados 16, 23 y 30 de enero de 2027**, de **10:00 a 13:30 h (horario de México)**, completando 10 horas y 30 minutos en vivo. Si no puedes asistir en directo, **todas las clases quedan grabadas** en la plataforma dentro de las 24 horas siguientes.",
+      `Los encuentros son por Zoom los **${SCHEDULE_CONFIG.initiation.weekdayLiveDatesLabel}**, de **${SCHEDULE_CONFIG.initiation.scheduleLabel}**, completando 10 horas y 30 minutos en vivo. Si no puedes asistir en directo, **todas las clases quedan grabadas** en la plataforma dentro de las 24 horas siguientes.`,
   },
   {
     id: "faq-8",
@@ -98,14 +99,14 @@ const DEFAULT_FAQS: FAQItem[] = [
     category: "Formato, horarios y materiales",
     question: "¿Cómo accedo a Circle y qué voy a encontrar allí?",
     answer:
-      "El acceso a Circle y los materiales se habilita a partir del **1 de enero de 2027** (no hay acceso inmediato tras la compra). Al confirmar tu inscripción te sumas a nuestro grupo de WhatsApp, y el 1 de enero recibirás el aviso oficial para acceder a los enlaces de Zoom, grabaciones, descargables y foros.",
+      "El acceso a Circle es **directo e inmediato** al confirmar tu inscripción. Ingresarás con el mismo correo de tu compra para explorar el espacio de bienvenida, el manual, las meditaciones preparatorias, los enlaces de Zoom y el grupo de WhatsApp de la edición.",
   },
   {
     id: "faq-11",
     category: "Formato, horarios y materiales",
     question: "¿Durante cuánto tiempo tengo acceso a los contenidos y grabaciones?",
     answer:
-      "Si adquieres solo la Iniciación Akáshica, el acceso en Circle dura **3 meses a partir del 1 de enero de 2027**. Con el **Pase Anual Alma Presente**, las grabaciones de la iniciación quedan disponibles **sin fecha de vencimiento** junto con tus 12 meses de comunidad activa.",
+      "Si adquieres solo la Iniciación Akáshica, cuentas con **3 meses de acceso en Circle** para revisar las clases grabadas y descargar tus materiales. Con el **Pase Anual Alma Presente**, las grabaciones de la iniciación quedan disponibles **sin fecha de vencimiento** junto con tus 12 meses de comunidad activa.",
   },
   {
     id: "faq-12",
@@ -119,10 +120,10 @@ const DEFAULT_FAQS: FAQItem[] = [
         </p>
         <ul className="list-disc pl-4 space-y-2">
           <li>
-            <strong className="font-semibold text-text-primary">Si hoy compras solo la Iniciación ($150 USD):</strong> Tienes nuestro <em>Crédito a Favor</em>. Si hasta el <strong>31 de enero de 2027</strong> decides sumarte a la membresía <strong>Alma Presente</strong>, se reconoce el 100% de lo abonado y solo pagas la diferencia para activar tu pase anual.
+            <strong className="font-semibold text-text-primary">Si hoy compras solo la Iniciación ($150 USD):</strong> Al finalizar tu proceso, si deseas sumarte al <strong>Plan Anual de Alma Presente</strong>, cuentas con una <em>atención preferencial exclusiva para alumnos</em>. Solo escríbenos por WhatsApp o correo y nuestro equipo te comparte las condiciones vigentes.
           </li>
           <li>
-            <strong className="font-semibold text-text-primary">Si prefieres resolver todo desde hoy:</strong> Al inscribirte directamente al <strong>Pase Anual Alma Presente ($324 USD)</strong>, esta Iniciación en Vivo de Enero te queda <strong>100% bonificada ($0 USD)</strong>, asegurando además tus 12 meses de acompañamiento mensual, meditaciones, cuadernos y círculos terapéuticos.
+            <strong className="font-semibold text-text-primary">Si prefieres resolver todo desde hoy:</strong> Al inscribirte directamente al <strong>Pase Anual Alma Presente ($324 USD)</strong>, esta Iniciación en Vivo te queda <strong>100% bonificada ($0 USD)</strong>, asegurando además tus 12 meses de acompañamiento mensual, meditaciones, cuadernos y círculos terapéuticos.
           </li>
         </ul>
       </div>

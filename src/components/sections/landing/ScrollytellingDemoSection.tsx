@@ -1,6 +1,7 @@
 import React from "react";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { iniciacionConfig } from "@/config/pages/iniciacion.config";
+import { SCHEDULE_CONFIG } from "@/config/schedule.config";
 import { ScrollytellingCanvasWrapper } from "@/components/animations/ScrollytellingCanvasWrapper";
 import gifFrames from "@/data/gifFrames.json";
 
@@ -41,7 +42,7 @@ export default function ScrollytellingDemoSection({
               {/* Badge de Fechas y Formato */}
               <div className="mb-4 sm:mb-5">
                 <span className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-black/40 border border-gold-400/40 text-gold-300 font-sans text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.2em] font-semibold backdrop-blur-md shadow-md">
-                  <span className="text-center">16, 23 y 30 de enero de 2027 · 10:00 a 13:30 h (horario de México)</span>
+                  <span className="text-center">{SCHEDULE_CONFIG.initiation.datesBadge}</span>
                 </span>
               </div>
 
@@ -117,7 +118,7 @@ export default function ScrollytellingDemoSection({
 
               <div className="mb-4">
                 <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/20 border border-gold-400/50 text-gold-200 font-sans text-[10px] sm:text-xs uppercase tracking-[0.2em] font-bold">
-                  INICIO: 16 DE ENERO DE 2027 · CUPOS LIMITADOS
+                  INICIO: {SCHEDULE_CONFIG.initiation.firstSessionUpper} · CUPOS LIMITADOS
                 </span>
               </div>
 

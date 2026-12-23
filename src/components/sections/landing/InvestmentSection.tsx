@@ -1,6 +1,7 @@
 import React from "react";
 import { Check, Lock, Sparkles, Clock, Calendar, Users, BookOpen } from "lucide-react";
 import { iniciacionConfig } from "@/config/pages/iniciacion.config";
+import { SCHEDULE_CONFIG } from "@/config/schedule.config";
 import PaymentMethodBadges from "@/components/ui/PaymentMethodBadges";
 import InvestmentKinematicWrapper from "@/components/animations/InvestmentKinematicWrapper";
 import MobilePricingPlanSwitcher from "@/components/sections/membresia/MobilePricingPlanSwitcher";
@@ -82,7 +83,7 @@ export default function InvestmentSection({
                           <Check className="w-2.5 h-2.5 stroke-[2.5]" aria-hidden="true" />
                         </span>
                         <span className="type-body text-plum-600">
-                          <strong className="font-semibold text-plum-950">Grabaciones en Circle durante 3 meses</strong> desde el 1 de enero de 2027.
+                          <strong className="font-semibold text-plum-950">Grabaciones en Circle durante 3 meses</strong> con acceso directo desde tu inscripción.
                         </span>
                       </li>
                     </ul>
@@ -152,19 +153,19 @@ export default function InvestmentSection({
                           <Check className="w-2.5 h-2.5 stroke-[2.5]" aria-hidden="true" />
                         </span>
                         <span className="type-body text-plum-600">
-                          Acceso al <strong className="font-semibold text-plum-950">espacio comunitario en Circle</strong> por 3 meses (desde el 1 de enero de 2027).
+                          Acceso directo al <strong className="font-semibold text-plum-950">espacio comunitario en Circle</strong> durante 3 meses.
                         </span>
                       </li>
                     </ul>
                   </div>
                 </div>
 
-                {/* Callout Box Crédito a Favor */}
+                {/* Callout Box Continuidad consultiva */}
                 <div className="mb-6 p-4 rounded-2xl bg-gold-500/10 border border-gold-400/30 type-body text-plum-950">
                   <strong className="font-semibold text-gold-700 block mb-1">
-                    Incluye Crédito a Favor:
+                    ¿Quieres continuar luego en comunidad?
                   </strong>
-                  Si hasta el 31 de enero de 2027 decides sumarte a la membresía anual, se reconoce el <strong className="font-semibold">100% de tus $150 USD</strong> y solo pagas la diferencia.
+                  Si después de vivir tu Iniciación decides sumarte al Plan Anual de Alma Presente, cuentas con una <strong className="font-semibold">atención preferencial exclusiva para alumnos</strong>. Escríbenos al finalizar para conocer tu beneficio vigente.
                 </div>
               </div>
 
@@ -185,7 +186,7 @@ export default function InvestmentSection({
         <div className="flex flex-col items-center gap-1.5 pt-1">
           <span className="text-xs font-body text-plum-600 font-light flex items-start sm:items-center justify-center gap-1.5 leading-snug">
             <Lock className="w-3.5 h-3.5 text-gold-700 shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
-            <span>Pago seguro a través de Circle · Acceso a materiales el 1 de enero de 2027</span>
+            <span>Pago seguro a través de Circle · Acceso directo a la plataforma</span>
           </span>
           <PaymentMethodBadges variant="compact" align="center" />
         </div>
@@ -223,7 +224,7 @@ export default function InvestmentSection({
                   Todo tu 2027 acompañada + Iniciación 100% bonificada
                 </p>
                 <p className="type-body text-plum-600 max-w-[50ch] mb-6">
-                  Tu iniciación intensiva de enero <strong className="font-semibold text-plum-950">de regalo</strong> y todo tu año de acompañamiento terapéutico, astrológico y comunitario resuelto.
+                  Tu iniciación intensiva en vivo <strong className="font-semibold text-plum-950">100% bonificada</strong> y todo tu año de acompañamiento terapéutico, astrológico y comunitario resuelto.
                 </p>
 
                 {/* Bloque de Precio */}
@@ -263,7 +264,7 @@ export default function InvestmentSection({
                     <div className="flex items-center gap-2 text-gold-700">
                       <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                       <span className="type-label text-plum-950 tracking-[0.14em]">
-                        1. Iniciación de Enero Bonificada ($0 USD)
+                        1. Iniciación en Vivo Bonificada ($0 USD)
                       </span>
                     </div>
                     <ul className="space-y-2.5 pl-0.5">
@@ -413,7 +414,7 @@ export default function InvestmentSection({
             </h2>
 
             <p className="type-label text-gold-700/90 tracking-[0.14em] mb-4">
-              16, 23 y 30 de enero de 2027 · 10:00 a 13:30 h (horario de México)
+              {SCHEDULE_CONFIG.initiation.datesBadge}
             </p>
 
             <p className="type-lead text-plum-600 max-w-[48ch] mx-auto">

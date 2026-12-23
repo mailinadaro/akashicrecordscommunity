@@ -69,11 +69,13 @@ export default function ReplayMembershipBridge({
           </p>
         </div>
 
-        <ReplayLaunchCountdown
-          deadlineIso={bridge.deadlineIso}
-          label={bridge.countdownLabel}
-          deadlineTag={bridge.countdownDeadlineTag}
-        />
+        {bridge.deadlineIso && bridge.countdownLabel && bridge.countdownDeadlineTag ? (
+          <ReplayLaunchCountdown
+            deadlineIso={bridge.deadlineIso}
+            label={bridge.countdownLabel}
+            deadlineTag={bridge.countdownDeadlineTag}
+          />
+        ) : null}
       </div>
 
       {/* 2. OTO Protagonista: Membresía Alma Presente 2027 */}

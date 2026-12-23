@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/atoms/button";
 import RichText from "@/components/ui/atoms/RichText";
 import { siteConfig } from "@/config/site.config";
 import { iniciacionConfig } from "@/config/pages/iniciacion.config";
+import { SCHEDULE_CONFIG } from "@/config/schedule.config";
 
 export interface FinalCTAProps {
   title?: string;
@@ -26,7 +27,7 @@ export default function FinalCTA({
   subtitle = "Si sientes el llamado, no lo dudes. Cuando atiendes a tu voz interior y a tu ser, las respuestas son siempre luminosas.",
   paragraphs,
   closingLine,
-  tagline = "Iniciación Akáshica · Enero 2027",
+  tagline = `Iniciación Akáshica · ${SCHEDULE_CONFIG.initiation.editionLabel}`,
   buttonLabel = "Inscribirme a la Iniciación",
   buttonHref = iniciacionConfig.checkout.standaloneUrl,
   secondaryButtonLabel = "Consultar por WhatsApp",

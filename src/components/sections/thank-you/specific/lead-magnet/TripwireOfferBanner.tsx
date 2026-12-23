@@ -1,6 +1,7 @@
 import React from "react";
 import { Sparkles, Clock, ArrowRight, ShieldCheck } from "lucide-react";
 import { iniciacionConfig } from "@/config/pages/iniciacion.config";
+import { SCHEDULE_CONFIG } from "@/config/schedule.config";
 
 export interface TripwireOfferBannerProps {
   badge?: string;
@@ -17,7 +18,7 @@ export interface TripwireOfferBannerProps {
 export default function TripwireOfferBanner({
   badge = "Oportunidad Especial por Tiempo Limitado",
   title = "Da el siguiente paso: Iniciación en Vivo con Tamara",
-  subtitle = "Aprovecha una bonificación única disponible solo en esta página de descarga para sumarte a la formación sincrónica de enero.",
+  subtitle = `Aprovecha una bonificación especial para sumarte a la próxima formación en vivo (${SCHEDULE_CONFIG.initiation.liveDatesLabel}).`,
   originalPrice = "$180 USD",
   offerPrice = "$150 USD",
   offerText = "Acceso a los 3 encuentros en vivo, grabaciones y manual ABC Akáshico completo",

@@ -5,6 +5,7 @@ import { ArrowRight, Check, BookOpen } from "lucide-react";
 import ItinerariesKinematicWrapper from "@/components/animations/ItinerariesKinematicWrapper";
 import RichText from "@/components/ui/atoms/RichText";
 import { Button } from "@/components/ui/atoms/button";
+import { SCHEDULE_CONFIG } from "@/config/schedule.config";
 
 export interface ChapterItem {
   readonly id: string;
@@ -26,7 +27,7 @@ const CHAPTERS: readonly ChapterItem[] = [
     chapter: "ENCUENTRO I",
     numeral: "I",
     title: "Recordar y conectar",
-    date: "Sáb 16 ene 2027 · 10:00 a 13:30 h (MX)",
+    date: `${SCHEDULE_CONFIG.initiation.sessions[0].dateLabel} · ${SCHEDULE_CONFIG.initiation.sessions[0].timeShortLabel}`,
     description:
       "Conoces los **fundamentos de los Registros Akáshicos** y preparas tu espacio de conexión.",
     topics: [
@@ -46,7 +47,7 @@ const CHAPTERS: readonly ChapterItem[] = [
     chapter: "ENCUENTRO II",
     numeral: "II",
     title: "Escuchar y calibrar",
-    date: "Sáb 23 ene 2027 · 10:00 a 13:30 h (MX)",
+    date: `${SCHEDULE_CONFIG.initiation.sessions[1].dateLabel} · ${SCHEDULE_CONFIG.initiation.sessions[1].timeShortLabel}`,
     description:
       "Aprendes la **oración de apertura y cierre** y reconoces tu forma personal de percibir.",
     topics: [
@@ -66,7 +67,7 @@ const CHAPTERS: readonly ChapterItem[] = [
     chapter: "ENCUENTRO III",
     numeral: "III",
     title: "Integrar y sostener",
-    date: "Sáb 30 ene 2027 · 10:00 a 13:30 h (MX)",
+    date: `${SCHEDULE_CONFIG.initiation.sessions[2].dateLabel} · ${SCHEDULE_CONFIG.initiation.sessions[2].timeShortLabel}`,
     description:
       "Practicas una **lectura personal completa** y defines tu rutina de continuidad.",
     topics: [

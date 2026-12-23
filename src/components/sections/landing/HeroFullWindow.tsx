@@ -4,6 +4,7 @@ import { Sparkles, ArrowRight, ShieldCheck } from "lucide-react";
 import HeroRevealWrapper from "@/components/animations/HeroRevealWrapper";
 import RichText from "@/components/ui/atoms/RichText";
 import { iniciacionConfig } from "@/config/pages/iniciacion.config";
+import { SCHEDULE_CONFIG } from "@/config/schedule.config";
 
 export interface HeroFullWindowProps {
   titleLine1?: string;
@@ -37,7 +38,7 @@ export default function HeroFullWindow({
   subtitlePrimary = "Aprende a abrir y leer tus propios Registros Akáshicos en una experiencia guiada de 3 semanas.",
   subtitleSecondary = "Un recorrido de aprendizaje, conexión y práctica para descubrir cómo acceder a tus Registros, conectar con tus Maestros y Guías espirituales y animarte a realizar tus primeras lecturas personales.",
   subtitleTertiary,
-  datesBadge = "SÁBADOS 16, 23 y 30 de enero de 2027",
+  datesBadge = `${SCHEDULE_CONFIG.initiation.weekdayPluralCap.toUpperCase()} ${SCHEDULE_CONFIG.initiation.liveDatesLabel}`,
   ctaLabel = "QUIERO INICIAR MI CAMINO",
   ctaHref = iniciacionConfig.checkout.standaloneUrl,
   ctaFootnote,

@@ -1,5 +1,7 @@
 import React from "react";
 import { Calendar, Clock, Video, Globe, Download, ExternalLink, Sparkles } from "lucide-react";
+import { SCHEDULE_CONFIG } from "@/config/schedule.config";
+import { buildCalendarEventLinks } from "@/lib/calendar-links";
 
 export interface LiveSession {
   number: number;
@@ -22,62 +24,83 @@ export interface LiveScheduleCardProps {
   className?: string;
 }
 
-const DEFAULT_SESSIONS: LiveSession[] = [
+const SESSION_DETAILS: readonly {
+  readonly subtitle: string;
+  readonly focus: string;
+  readonly takeaways: string[];
+}[] = [
   {
-    number: 1,
-    title: "JORNADA 1 — RECORDAR Y CONECTAR",
     subtitle: "Abre el espacio para conectar con tu alma y tus Guías.",
-    date: "Sábado 16 de enero de 2027",
-    time: "10:00 a 13:30 h (horario de México)",
-    focus: "Conocerás qué son los Registros Akáshicos, la autonomía espiritual y el vínculo consciente con tus Maestros y Guías.",
+    focus:
+      "Conocerás qué son los Registros Akáshicos, la autonomía espiritual y el vínculo consciente con tus Maestros y Guías.",
     takeaways: [
       "Comprender qué son los Registros Akáshicos y cómo acceder a ellos.",
       "Conocer el rol de los Maestros y Guías espirituales en tu camino.",
       "Meditaciones guiadas y consagración de tu espacio sagrado y altar.",
     ],
-    googleCalendarUrl:
-      "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Iniciaci%C3%B3n+Ak%C3%A1shica+%E2%80%94+Jornada+1%3A+Recordar+y+Conectar&dates=20270116T160000Z/20270116T193000Z&details=Primer+encuentro+en+vivo+por+Zoom.+Acceso+y+enlace+centralizados+en+Circle.&location=Circle+%2F+Zoom",
-    iCalDataUri:
-      "data:text/calendar;charset=utf8,BEGIN:VCALENDAR%0AVERSION:2.0%0APRODID:-//Iniciacion Akashica//Tamara Ciriza//ES%0ABEGIN:VEVENT%0AUID:iniciacion-jornada-1-20270116@tamaraciriza.com%0ADTSTAMP:20261123T000000Z%0ADTSTART:20270116T160000Z%0ADTEND:20270116T193000Z%0ASUMMARY:Iniciación Akáshica — Jornada 1: Recordar y Conectar%0ADESCRIPTION:Primer encuentro sincrónico vía Zoom. Enlace disponible en Circle.%0ALOCATION:Circle / Zoom%0ASTATUS:CONFIRMED%0AEND:VEVENT%0AEND:VCALENDAR",
   },
   {
-    number: 2,
-    title: "JORNADA 2 — ESCUCHAR Y CALIBRAR",
     subtitle: "Aprende a reconocer cómo recibes la información.",
-    date: "Sábado 23 de enero de 2027",
-    time: "10:00 a 13:30 h (horario de México)",
-    focus: "Aprenderás el método de apertura y cierre, sintonización de tu canal y diferenciación entre intuición y ego.",
+    focus:
+      "Aprenderás el método de apertura y cierre, sintonización de tu canal y diferenciación entre intuición y ego.",
     takeaways: [
       "Oración sagrada de apertura, cierre y sintonización con el mantra ANAHIÚ.",
       "Reconocimiento de tus canales de percepción y escritura automática.",
       "Práctica de canalización guiada y tu primera lectura personal.",
     ],
-    googleCalendarUrl:
-      "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Iniciaci%C3%B3n+Ak%C3%A1shica+%E2%80%94+Jornada+2%3A+Escuchar+y+Calibrar&dates=20270123T160000Z/20270123T193000Z&details=Segundo+encuentro+en+vivo+por+Zoom.+Acceso+y+enlace+centralizados+en+Circle.&location=Circle+%2F+Zoom",
-    iCalDataUri:
-      "data:text/calendar;charset=utf8,BEGIN:VCALENDAR%0AVERSION:2.0%0APRODID:-//Iniciacion Akashica//Tamara Ciriza//ES%0ABEGIN:VEVENT%0AUID:iniciacion-jornada-2-20270123@tamaraciriza.com%0ADTSTAMP:20261123T000000Z%0ADTSTART:20270123T160000Z%0ADTEND:20270123T193000Z%0ASUMMARY:Iniciación Akáshica — Jornada 2: Escuchar y Calibrar%0ADESCRIPTION:Segundo encuentro sincrónico vía Zoom. Enlace disponible en Circle.%0ALOCATION:Circle / Zoom%0ASTATUS:CONFIRMED%0AEND:VEVENT%0AEND:VCALENDAR",
   },
   {
-    number: 3,
-    title: "JORNADA 3 — INTEGRAR Y SOSTENER",
     subtitle: "Transforma lo aprendido en una práctica propia.",
-    date: "Sábado 30 de enero de 2027",
-    time: "10:00 a 13:30 h (horario de México)",
-    focus: "Profundizarás en formular preguntas profundas, interpretar revelaciones y diseñar tu mapa de práctica cotidiana.",
+    focus:
+      "Profundizarás en formular preguntas profundas, interpretar revelaciones y diseñar tu mapa de práctica cotidiana.",
     takeaways: [
       "Formulación de preguntas profundas y decodificación de mensajes.",
       "Práctica de lectura personal completa e integración de avances.",
       "Diseño de tu rutina espiritual y Mapa de Práctica Espiritual propio.",
     ],
-    googleCalendarUrl:
-      "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Iniciaci%C3%B3n+Ak%C3%A1shica+%E2%80%94+Jornada+3%3A+Integrar+y+Sostener&dates=20270130T160000Z/20270130T193000Z&details=Tercer+encuentro+en+vivo+por+Zoom.+Acceso+y+enlace+centralizados+en+Circle.&location=Circle+%2F+Zoom",
-    iCalDataUri:
-      "data:text/calendar;charset=utf8,BEGIN:VCALENDAR%0AVERSION:2.0%0APRODID:-//Iniciacion Akashica//Tamara Ciriza//ES%0ABEGIN:VEVENT%0AUID:iniciacion-jornada-3-20270130@tamaraciriza.com%0ADTSTAMP:20261123T000000Z%0ADTSTART:20270130T160000Z%0ADTEND:20270130T193000Z%0ASUMMARY:Iniciación Akáshica — Jornada 3: Integrar y Sostener%0ADESCRIPTION:Tercer encuentro sincrónico vía Zoom. Enlace disponible en Circle.%0ALOCATION:Circle / Zoom%0ASTATUS:CONFIRMED%0AEND:VEVENT%0AEND:VCALENDAR",
   },
 ];
 
-// iCal ICS Data URI con los 3 eventos en vivo de enero 2027 (10:00 a 13:30 h México = 16:00 a 19:30 UTC)
-const BULK_ICS_DATA_URI = `data:text/calendar;charset=utf8,BEGIN:VCALENDAR%0AVERSION:2.0%0APRODID:-//Iniciacion Akashica//Tamara Ciriza//ES%0ACALSCALE:GREGORIAN%0AMETHOD:PUBLISH%0ABEGIN:VEVENT%0AUID:iniciacion-2027-01-16@tamaraciriza.com%0ADTSTAMP:20261123T000000Z%0ADTSTART:20270116T160000Z%0ADTEND:20270116T193000Z%0ASUMMARY:Iniciación Akáshica — Jornada 1: Recordar y Conectar%0ADESCRIPTION:Primer encuentro sincrónico vía Zoom (10:00 a 13:30 h México). Enlace en Circle.%0ALOCATION:Circle / Zoom%0ASTATUS:CONFIRMED%0AEND:VEVENT%0ABEGIN:VEVENT%0AUID:iniciacion-2027-01-23@tamaraciriza.com%0ADTSTAMP:20261123T000000Z%0ADTSTART:20270123T160000Z%0ADTEND:20270123T193000Z%0ASUMMARY:Iniciación Akáshica — Jornada 2: Escuchar y Calibrar%0ADESCRIPTION:Segundo encuentro sincrónico vía Zoom (10:00 a 13:30 h México). Enlace en Circle.%0ALOCATION:Circle / Zoom%0ASTATUS:CONFIRMED%0AEND:VEVENT%0ABEGIN:VEVENT%0AUID:iniciacion-2027-01-30@tamaraciriza.com%0ADTSTAMP:20261123T000000Z%0ADTSTART:20270130T160000Z%0ADTEND:20270130T193000Z%0ASUMMARY:Iniciación Akáshica — Jornada 3: Integrar y Sostener%0ADESCRIPTION:Tercer encuentro sincrónico vía Zoom (10:00 a 13:30 h México). Enlace en Circle.%0ALOCATION:Circle / Zoom%0ASTATUS:CONFIRMED%0AEND:VEVENT%0AEND:VCALENDAR`;
+const DEFAULT_SESSIONS: LiveSession[] = SCHEDULE_CONFIG.initiation.sessions.map(
+  (session, idx) => {
+    const details = SESSION_DETAILS[idx] ?? SESSION_DETAILS[0];
+    const links = buildCalendarEventLinks({
+      id: session.id,
+      badge: `Jornada ${idx + 1}`,
+      title: `Iniciación Akáshica — ${session.title}`,
+      description: session.calendarDescription,
+      dateLabel: session.dateLabel,
+      timeLabel: session.timeLabel,
+      location: "Circle / Zoom",
+      startUtcCompact: session.startUtcCompact,
+      endUtcCompact: session.endUtcCompact,
+      startUtcIso: session.startUtcIso,
+      endUtcIso: session.endUtcIso,
+      downloadFilename: session.downloadFilename,
+    });
+    return {
+      number: idx + 1,
+      title: session.title.toUpperCase(),
+      subtitle: details.subtitle,
+      date: session.dateLabel,
+      time: session.timeLabel,
+      focus: details.focus,
+      takeaways: details.takeaways,
+      googleCalendarUrl: links.googleCalendarUrl,
+      iCalDataUri: links.iCalUrl,
+    };
+  }
+);
+
+// iCal ICS Data URI generado dinámicamente desde SCHEDULE_CONFIG
+const BULK_ICS_EVENTS = SCHEDULE_CONFIG.initiation.sessions
+  .map(
+    (s) =>
+      `BEGIN:VEVENT%0AUID:${s.id}@akashicrecordscommunity.com%0ADTSTAMP:20261223T000000Z%0ADTSTART:${s.startUtcCompact}%0ADTEND:${s.endUtcCompact}%0ASUMMARY:${encodeURIComponent(`Iniciación Akáshica — ${s.title}`)}%0ADESCRIPTION:${encodeURIComponent(`${s.calendarDescription} (${s.timeLabel})`)}%0ALOCATION:Circle / Zoom%0ASTATUS:CONFIRMED%0AEND:VEVENT`
+  )
+  .join("%0A");
+
+const BULK_ICS_DATA_URI = `data:text/calendar;charset=utf8,BEGIN:VCALENDAR%0AVERSION:2.0%0APRODID:-//Iniciacion Akashica//Tamara Ciriza//ES%0ACALSCALE:GREGORIAN%0AMETHOD:PUBLISH%0A${BULK_ICS_EVENTS}%0AEND:VCALENDAR`;
 
 export default function LiveScheduleCard({
   title = "Un camino de aprendizaje en tres encuentros",

@@ -1,5 +1,6 @@
 import React from "react";
 import { siteConfig } from "@/config/site.config";
+import { SCHEDULE_CONFIG } from "@/config/schedule.config";
 import { Mail, MessageSquare, Calendar } from "lucide-react";
 import HeaderConfirmation from "../common/HeaderConfirmation";
 import ActionSteps, { ActionStep } from "../common/ActionSteps";
@@ -19,15 +20,17 @@ export default function LiveProductThankYou({
   orderNumber,
   className = "",
 }: LiveProductThankYouProps) {
+  const { initiation, circleUrl } = SCHEDULE_CONFIG;
+
   // Pasos de acción con jerarquía limpia, sin duplicidad de botones en Paso 3
   const iniciacionSteps: ActionStep[] = [
     {
       number: "01",
       title: "PASO 1: Revisa tu correo electrónico",
-      description: "Te acabamos de enviar dos correos importantes:",
+      description: "Te acabamos de enviar tus correos de confirmación:",
       bullets: [
-        "El comprobante de pago de Hotmart con tu número de transacción.",
-        "Un correo de bienvenida de Tamara Ciriza con los detalles de tu registro. Ten en cuenta que el acceso a Circle y a los materiales se habilitará a partir del 11 de enero de 2027.",
+        "El comprobante de pago con los detalles de tu inscripción.",
+        "Un correo de bienvenida de Tamara Ciriza con tu acceso directo a nuestra comunidad en Circle y al grupo de WhatsApp.",
         "(Si no lo ves en tu bandeja principal en los próximos 5 minutos, revisa tu carpeta de Spam, Promociones o Correo no deseado).",
       ],
       icon: <Mail className="w-5 h-5 text-gold-700" />,
@@ -36,21 +39,20 @@ export default function LiveProductThankYou({
       number: "02",
       title: "PASO 2: Ingresa a nuestro espacio exclusivo en Circle",
       description:
-        "Todo el material, enlaces de Zoom y la biblioteca de audios vivirán centralizados en nuestra plataforma privada en Circle, cuyo acceso se habilitará a partir del 11 de enero de 2027:",
-      actionText: "ENTRAR A CIRCLE Y ACTIVAR MI ACCESO",
-      actionHref: "https://circle.so", // URL de la comunidad en Circle
+        "Todo el material, los enlaces de Zoom y la biblioteca de audios viven centralizados en nuestra plataforma privada en Circle. Ya puedes ingresar hoy mismo con tu correo de compra:",
+      actionText: "ENTRAR A CIRCLE AHORA",
+      actionHref: circleUrl,
       actionVariant: "primary",
       icon: <MessageSquare className="w-5 h-5 text-gold-700" />,
     },
     {
       number: "03",
       title: "PASO 3: Agenda tus tres jornadas de encuentro",
-      description:
-        "Reserva desde hoy las fechas y horarios de los 3 encuentros por Zoom (10:00 a 13:30 h, horario de México). Cada encuentro dura 3 horas y 30 minutos, completando 10 horas y 30 minutos de formación en vivo. Justo debajo tienes el cronograma detallado con el temario completo de cada jornada y los accesos para añadir cada clase a tu Google Calendar o Apple Calendar con un solo clic.",
+      description: `Reserva desde hoy las fechas y horarios de los 3 encuentros por Zoom (${initiation.scheduleLabel}). Cada encuentro dura 3 horas y 30 minutos, completando 10 horas y 30 minutos de formación en vivo. Justo debajo tienes el cronograma detallado y los accesos para añadir cada clase a tu Google Calendar o Apple Calendar con un solo clic.`,
       bullets: [
-        "Sábado 16 de enero: Jornada 1 — Recordar y Conectar (10:00 a 13:30 h, horario de México)",
-        "Sábado 23 de enero: Jornada 2 — Escuchar y Calibrar (10:00 a 13:30 h, horario de México)",
-        "Sábado 30 de enero: Jornada 3 — Integrar y Sostener (10:00 a 13:30 h, horario de México)",
+        ...initiation.sessions.map(
+          (s) => `${s.dateLabel}: ${s.title} (${s.timeLabel})`
+        ),
         "(Si por alguna razón no puedes estar en vivo, todas las clases quedan grabadas y disponibles en Circle dentro de las 24 horas siguientes).",
       ],
       icon: <Calendar className="w-5 h-5 text-gold-700" />,
@@ -89,7 +91,7 @@ export default function LiveProductThankYou({
           {/* Sección de 3 Pasos con Stepper Progresivo (Paso 3 limpio) */}
           <ActionSteps
             title="Sigue estos 3 pasos para completar tu ingreso"
-            subtitle="Cada acción te acerca a tu espacio sagrado antes de iniciar el 16 de enero."
+            subtitle={`Cada acción te acerca a tu espacio sagrado antes de iniciar el ${initiation.firstSessionDateShort}.`}
             steps={iniciacionSteps}
             layout="stacked"
             showProgressHeader={true}
@@ -134,7 +136,7 @@ export default function LiveProductThankYou({
         <div className="max-w-[800px] mx-auto px-4 sm:px-6 space-y-12">
           {/* Recursos preparatorios inmediatos */}
           <InstantResourcesGrid
-            title="¿Qué puedes ir explorando mientras llega enero?"
+            title="¿Qué puedes ir explorando hoy en tu espacio?"
             subtitle="Dentro de Circle ya tienes disponibles tus primeros materiales preparatorios:"
             className="px-0 py-4"
           />
@@ -146,12 +148,8 @@ export default function LiveProductThankYou({
             <span className="w-12 h-px bg-gradient-to-l from-transparent to-gold-400/50" />
           </div>
 
-          {/* Callout destacado de Crédito a Favor */}
-          <RolloverCreditNotice
-            creditAmount="$150 USD"
-            deadlineDate="31 de enero de 2027"
-            className="px-0 py-4"
-          />
+          {/* Callout destacado de continuidad consultiva */}
+          <RolloverCreditNotice className="px-0 py-4" />
 
           {/* Centro de Asistencia y Pie de Página */}
           <SupportFooter

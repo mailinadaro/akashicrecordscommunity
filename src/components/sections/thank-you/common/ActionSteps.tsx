@@ -155,7 +155,7 @@ export default function ActionSteps({
                       <ArrowRight className="w-4 h-4 text-gold-400" aria-hidden="true" />
                     </a>
                     <span className="text-[11px] font-body text-plum-500 mt-2">
-                      ✦ Activación de tu espacio privado de estudio en Circle a partir del 11 de enero de 2027
+                      ✦ Acceso inmediato a tu espacio privado en Circle con el correo de compra
                     </span>
                   </div>
                 ) : (

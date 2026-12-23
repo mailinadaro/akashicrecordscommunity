@@ -1,70 +1,83 @@
-# Pack de Emails Post-compra y Guía de Paywalls en Circle · Preventa 2027
+# Pack de Emails Post-compra y Guía de Paywalls en Circle · Edición 2027
 
-Este documento reúne los **3 correos post-compra listos para copiar y pegar** dentro de cada Paywall en Circle (`Payments → Paywalls → [Paywall] → Post-purchase → Thank you email`), la **tabla exacta de configuración de los 3 Paywalls**, y el **protocolo de apertura del 1 de enero de 2027**.
+Este documento reúne los **3 correos post-compra listos para copiar y pegar**, los **bullets de "Qué incluye"** actualizados y los **ajustes de countdown** dentro de cada Paywall activo en Circle (`Payments → Paywalls → [Paywall]`).
+
+> **Regla operativa vigente:**
+> - **Acceso inmediato a Circle** al comprar (`https://escuela.akashicrecordscommunity.com`). Sin sala de espera ni fecha de apertura futura.
+> - **Membresía Alma Presente:** inicio oficial de la programación mensual el **lunes 1 de febrero de 2027**.
+> - **Iniciación Akáshica en Vivo:** **sábados 20 y 27 de febrero y 6 de marzo de 2027**, de **10:00 a 13:30 h (horario de México)**.
+> - **Bono Plan Anual:** mantiene la Iniciación en Vivo **100% bonificada** sin fecha límite vencida.
+> - **Beneficio post-Iniciación:** copy consultivo de **atención preferencial** si deciden sumarse al Plan Anual (sin mencionar monto fijo ni fecha límite).
 
 ---
 
 ## 1. Tabla Maestra de Configuración de Paywalls en Circle
 
-Completa estos valores en el panel web de Circle para cada uno de los 3 paywalls en borrador antes de publicarlos:
-
 | Campo en Circle Paywall | Membresía Anual (`ID 192669`) | Membresía Trimestral (`ID 192693`) | Iniciación Akáshica (`ID 192692`) |
 | :--- | :--- | :--- | :--- |
 | **Access → Access Groups** | `Membresía Alma Presente` (`181218`) **+** `Iniciación Akáshica` (`181221`) | `Membresía Alma Presente` (`181218`) | `Iniciación Akáshica` (`181221`) |
-| **Member Tag (Workflow/Automación)** | `Membresía Anual` | `Membresía Trimestral` | `Iniciación Akáshica 2027` |
 | **Post-purchase → Custom Redirect URL** | `https://web.akashicrecordscommunity.com/thank-you/alma-presente/anual` | `https://web.akashicrecordscommunity.com/thank-you/alma-presente/trimestral` | `https://web.akashicrecordscommunity.com/thank-you/iniciacion` |
-| **Checkout URL pública (conectada en la web)** | `https://akashic-records-community.circle.so/checkout/alma-presente` | `https://akashic-records-community.circle.so/checkout/membresia-trimestral` | `https://akashic-records-community.circle.so/checkout/iniciacion-akashica` |
-| **Post-purchase → Thank you email** | Email 1 (más abajo) · Botón: `Accede a la plataforma` | Email 2 (más abajo) · Botón: `Accede a la plataforma` | Email 3 (más abajo) · Botón: `Accede a la plataforma` |
-| **Revisión de precio antes de publicar** | Verificar `$324 USD` vs `$340 USD` (hoy en `/alma-presente` figura `$324 USD`) | `$99 USD / cada 3 meses` (coincide) | `$150 USD pago único` (coincide) |
-
-> **Nota sobre seguridad en diciembre:** los 2 Access Groups (`181218` y `181221`) están vinculados únicamente a sus respectivas salas privadas de bienvenida (`Bienvenida · Alma Presente` y `Bienvenida · Iniciación Akáshica`), mientras todos los espacios de contenidos en construcción permanecen secretos. Quien compre el Plan Anual verá ambas salas de bienvenida; quien compre Trimestral solo la de Alma Presente; quien compre Iniciación solo la de Iniciación.
+| **Checkout URL pública** | `https://escuela.akashicrecordscommunity.com/checkout/alma-presente` | `https://escuela.akashicrecordscommunity.com/checkout/membresia-trimestral` | `https://escuela.akashicrecordscommunity.com/checkout/iniciacion-akashica` |
+| **Countdown en checkout** | **DESACTIVAR** (tenía fecha vencida `2026-12-20`) | Ya desactivado (`enabled: false`) | **DESACTIVAR** (o mover a `2027-02-20T05:59:00Z` si se usa) |
+| **Post-purchase → Thank you email** | Email 1 (abajo) · Botón: `Accede a la Plataforma` | Email 2 (abajo) · Botón: `Accede a la Plataforma` | Email 3 (abajo) · Botón: `Accede a la Plataforma` |
 
 ---
 
-## 2. Email 1 — Membresía Alma Presente · Plan Anual
+## 2. Paywall `192669` — Membresía Alma Presente · Plan Anual
 
-**Dónde pegarlo:** Circle → Paywalls → **Membresía Anual (`192669`)** → pestaña **Post-purchase** → **Thank you email**.
+### A. Countdown (Customize → Countdown)
+- **Desactivar** (`enabled: false`), ya que tenía configurada la fecha vencida `2026-12-20`.
 
-**Asunto sugerido:**
-`¡Bienvenido a tu Plan Anual de Alma Presente! Tus accesos de WhatsApp y fecha de apertura`
+### B. Bullets de "Qué incluye" (Customize → Benefits)
+Reemplazar únicamente los últimos 2 bullets (los 3 primeros y el 5.º ya son evergreen):
+- **Bullet 4 — Título:** `Bonus: Iniciación Akáshica en Vivo`
+  **Descripción:** `Incluida sin costo adicional con tu Plan Anual: 3 jornadas en vivo por Zoom (20 y 27 de febrero y 6 de marzo, 10:00 a 13:30 h MX), manual El ABC Akáshico, bitácora de 21 días, meditaciones y Masterclass Era de Acuario.`
+- **Bullet 6 — Título:** `Acceso inmediato a Circle y WhatsApp`
+  **Descripción:** `Al confirmar tu inscripción ingresas de inmediato a nuestra plataforma privada en Circle (web y app móvil) y a las comunidades de WhatsApp. La programación mensual oficial comienza el 1 de febrero de 2027.`
 
-**Cuerpo del correo (copiar y pegar):**
+### C. Email Post-compra (`Post-purchase → Thank you email`)
+
+**Asunto:**
+`¡Bienvenido a tu Plan Anual de Alma Presente! Tu acceso a Circle ya está activo`
+
+**Cuerpo (copiar y pegar):**
 
 ```text
-Hola,
+Hola, {first_name},
 
-¡Qué alegría recibirte! Tu inscripción al Plan Anual de Alma Presente ya está 100% confirmada, incluyendo tu participación bonificada en la Iniciación Akáshica en Vivo de enero.
+¡Qué alegría recibirte! Tu inscripción al Plan Anual de Alma Presente ya está 100% confirmada, incluyendo tu participación bonificada en la Iniciación Akáshica en Vivo.
 
-El acceso completo a nuestra plataforma exclusiva de comunidad y contenidos (Circle) se habilitará el 1 de enero de 2027. Ese día podrás ingresar automáticamente con este mismo correo electrónico (no necesitas realizar ningún pago adicional ni crear otra cuenta).
+Ya tienes acceso inmediato a nuestra plataforma exclusiva de comunidad y contenidos (Circle) con este mismo correo electrónico (puedes ingresar desde computadora o desde la app móvil "Circle Communities").
 
 ---
 
-PASO 1 (HOY): ÚNETE A NUESTRAS DOS COMUNIDADES DE WHATSAPP
+PASO 1 (HOY): INGRESA A CIRCLE Y ÚNETE A WHATSAPP
 
-1. Comunidad principal de Membresía Alma Presente (tu casa durante todo el año):
+1. Ingresa a nuestra plataforma exclusiva en Circle:
+https://escuela.akashicrecordscommunity.com
+
+2. Comunidad principal de Membresía Alma Presente (tu casa durante todo el año):
 https://chat.whatsapp.com/GarAoYBy9sD5CtlyKZP4ib
-Mientras llega el 1 de enero, aquí iremos compartiendo ejercicios previos para ir calentando motores para la membresía, además del aviso directo el día que habilitemos la plataforma exclusiva.
 
-2. Grupo exclusivo de tu Iniciación Akáshica en Vivo (bonus incluido en tu Plan Anual):
+3. Grupo exclusivo de tu Iniciación Akáshica en Vivo (bonus incluido en tu Plan Anual):
 https://chat.whatsapp.com/Fzvzkpt4rGJLbLmzsZ239x
-En este grupo iremos calentando motores con ejercicios previos para tu iniciación y recibirás los enlaces de Zoom y consignas de tus tres jornadas en vivo de enero.
+En este grupo recibirás recordatorios, preparación previa y los enlaces de Zoom de tus tres jornadas en vivo.
 
 ---
 
-TUS FECHAS CLAVE DE ENERO 2027
+TUS FECHAS CLAVE 2027
 
-• 1 de enero de 2027: Habilitación oficial de tus áreas de Membresía e Iniciación en Circle, nuestra plataforma exclusiva (acceso desde computadora o app móvil con el mismo correo de tu compra).
-• 4 de enero de 2027: Inicio oficial de la programación mensual de Alma Presente (Update Akáshico privado, meditaciones semanales los jueves, workbook mensual y Círculo de Integración).
-• 16, 23 y 30 de enero de 2027 (10:00 a 13:00 h, horario de México): Tus tres jornadas en vivo por Zoom de la Iniciación Akáshica con Tamara Ciriza. Todas quedan grabadas en nuestra plataforma exclusiva (Circle).
+• Desde hoy: Acceso inmediato a tus áreas de Membresía e Iniciación en Circle (web y app móvil) y al curso grabado de Iniciación para explorar a tu ritmo.
+• Lunes 1 de febrero de 2027: Inicio oficial de la programación mensual de Alma Presente (Update Akáshico privado, meditaciones semanales los jueves a las 08:00 h MX, workbook mensual y Círculo de Integración).
+• Sábados 20 y 27 de febrero y 6 de marzo de 2027 (10:00 a 13:30 h, horario de México): Tus tres jornadas en vivo por Zoom de la Iniciación Akáshica con Tamara Ciriza. Todas quedan grabadas en Circle.
 
 ---
 
-PARA NO PERDERTE NADA Y PREPARAR TU ACCESO
+PARA NO PERDERTE NADA
 
-• Descarga desde hoy la app "Circle Communities" en Google Play Store (Android) o App Store (iPhone): allí tendrás alojados todos los contenidos, grabaciones y recursos de la comunidad a partir del 1 de enero.
-• Si haces clic en el botón "Accede a la plataforma" de este correo, por ahora verás tu sala de bienvenida; el 1 de enero se habilitarán automáticamente todas tus áreas completas con este mismo correo electrónico.
+• Descarga la app "Circle Communities" en Google Play Store (Android) o App Store (iPhone) y activa las notificaciones.
 • Guarda nuestro remitente oficial en tus contactos: hola@akashicrecordscommunity.com
-• Si tienes cualquier consulta o necesitas actualizar tu correo de acceso, escríbenos a hola@akashicrecordscommunity.com y nuestro equipo te ayudará a la brevedad.
+• Si tienes cualquier consulta o necesitas ayuda con tu acceso, escríbenos a hola@akashicrecordscommunity.com y nuestro equipo te ayudará a la brevedad.
 
 Gracias por regalarte un año entero de presencia, escucha y acompañamiento. Nos espera un 2027 muy especial en comunidad.
 
@@ -74,44 +87,50 @@ Tamara Ciriza y el equipo de Akashic Records Community
 
 ---
 
-## 3. Email 2 — Membresía Alma Presente · Plan Trimestral
+## 3. Paywall `192693` — Membresía Alma Presente · Plan Trimestral
 
-**Dónde pegarlo:** Circle → Paywalls → **Membresía Trimestral (`192693`)** → pestaña **Post-purchase** → **Thank you email**.
+### A. Bullets de "Qué incluye" (Customize → Benefits)
+Reemplazar únicamente el último bullet (los 4 primeros ya son evergreen):
+- **Bullet 5 — Título:** `Acceso inmediato a Circle y comunidad WhatsApp`
+  **Descripción:** `Apenas confirmas tu compra ingresas de inmediato a nuestra plataforma privada en Circle (web y app móvil) y a la comunidad de WhatsApp. La programación mensual oficial comienza el 1 de febrero de 2027.`
 
-**Asunto sugerido:**
-`¡Bienvenido a Alma Presente! Súmate a WhatsApp mientras habilitamos nuestra plataforma el 1 de enero`
+### B. Email Post-compra (`Post-purchase → Thank you email`)
 
-**Cuerpo del correo (copiar y pegar):**
+**Asunto:**
+`¡Bienvenido a Alma Presente! Tu acceso a Circle ya está activo`
+
+**Cuerpo (copiar y pegar):**
 
 ```text
-Hola,
+Hola, {first_name},
 
 ¡Bienvenido a Alma Presente! Tu inscripción a la Membresía Trimestral ya está 100% confirmada.
 
-El acceso completo a nuestra plataforma exclusiva de comunidad y contenidos (Circle) se habilitará el 1 de enero de 2027. Ese día podrás ingresar automáticamente con este mismo correo electrónico (no necesitas realizar ningún pago adicional ni crear otra cuenta).
+Ya tienes acceso inmediato a nuestra plataforma exclusiva de comunidad y contenidos (Circle) con este mismo correo electrónico, incluyendo el curso grabado de Iniciación a los Registros Akáshicos para recorrer a tu ritmo.
 
 ---
 
-PASO 1 (HOY): ÚNETE A LA COMUNIDAD DE WHATSAPP
+PASO 1 (HOY): INGRESA A CIRCLE Y ÚNETE A WHATSAPP
 
-Mientras llega el 1 de enero, súmate hoy mismo a nuestra comunidad privada de WhatsApp de Alma Presente:
+1. Plataforma exclusiva en Circle:
+https://escuela.akashicrecordscommunity.com
+
+2. Comunidad privada de WhatsApp de Alma Presente:
 https://chat.whatsapp.com/GarAoYBy9sD5CtlyKZP4ib
-
-En este grupo iremos compartiendo ejercicios previos para ir calentando motores para la membresía, además de enviarte el aviso directo en cuanto habilitemos nuestra plataforma exclusiva.
-
----
-
-TUS FECHAS CLAVE DE ENERO 2027
-
-• 1 de enero de 2027: Habilitación de tu acceso completo en nuestra plataforma exclusiva (Circle, desde web y app móvil), incluyendo el curso grabado de Iniciación a los Registros Akáshicos para recorrer a tu ritmo.
-• 4 de enero de 2027: Inicio oficial de la programación mensual de Alma Presente (Update Akáshico privado en vivo, meditaciones semanales todos los jueves, workbook descargable y Círculo de Integración).
+En este grupo compartimos avisos de cada encuentro, recordatorios y preparación previa.
 
 ---
 
-PARA NO PERDERTE NADA Y PREPARAR TU ACCESO
+TUS FECHAS CLAVE 2027
 
-• Descarga desde hoy la app "Circle Communities" en Google Play Store (Android) o App Store (iPhone): allí tendrás alojados todos los contenidos, grabaciones y recursos de la comunidad a partir del 1 de enero.
-• Si haces clic en el botón "Accede a la plataforma" de este correo, por ahora verás tu sala de bienvenida; el 1 de enero se habilitarán automáticamente todas tus áreas completas con este mismo correo electrónico.
+• Desde hoy: Acceso inmediato a tu espacio en Circle (web y app móvil) y al curso grabado de Iniciación a los Registros Akáshicos.
+• Lunes 1 de febrero de 2027: Inicio oficial de la programación mensual de Alma Presente (Update Akáshico privado en vivo, meditaciones semanales los jueves a las 08:00 h MX, workbook descargable y Círculo de Integración).
+
+---
+
+PARA NO PERDERTE NADA
+
+• Descarga la app "Circle Communities" en Google Play Store (Android) o App Store (iPhone) y activa las notificaciones.
 • Guarda nuestro remitente oficial en tus contactos: hola@akashicrecordscommunity.com
 • Si tienes alguna duda o necesitas asistencia técnica, escríbenos directamente a hola@akashicrecordscommunity.com.
 
@@ -123,50 +142,62 @@ Tamara Ciriza y el equipo de Akashic Records Community
 
 ---
 
-## 4. Email 3 — Iniciación Akáshica en Vivo
+## 4. Paywall `192692` — Iniciación Akáshica en Vivo
 
-**Dónde pegarlo:** Circle → Paywalls → **Iniciación Akáshica (`192692`)** → pestaña **Post-purchase** → **Thank you email**.
+### A. Countdown (Customize → Countdown)
+- **Desactivar** (`enabled: false`), o actualizar `finish_at` a `2027-02-20T05:59:00Z` si se decide mantener cuenta regresiva de cierre.
 
-**Asunto sugerido:**
-`¡Tu lugar en la Iniciación Akáshica está confirmado! Acceso a WhatsApp y apertura 1 de enero`
+### B. Bullets de "Qué incluye" (Customize → Benefits)
+Actualizar los bullets 1, 4 y 5:
+- **Bullet 1 — Título:** `3 jornadas en vivo por Zoom (febrero – marzo 2027)`
+  **Descripción:** `Sábados 20 y 27 de febrero y 6 de marzo de 10:00 a 13:30 h (horario de México). 10 horas y 30 minutos de formación guiada paso a paso para abrir, leer y cerrar tus propios Registros Akáshicos.`
+- **Bullet 4 — Título:** `Masterclass Era de Acuario y grabaciones`
+  **Descripción:** `Incluye acceso a la Masterclass Era de Acuario y a todas las grabaciones de las 3 jornadas en vivo (disponibles durante 3 meses en nuestra plataforma exclusiva).`
+- **Bullet 5 — Título:** `Acceso inmediato a Circle y grupo de WhatsApp`
+  **Descripción:** `Apenas confirmas tu inscripción accedes de inmediato a nuestra plataforma exclusiva en Circle y al grupo privado de WhatsApp de Iniciación con los recordatorios y enlaces de Zoom.`
 
-**Cuerpo del correo (copiar y pegar):**
+### C. Email Post-compra (`Post-purchase → Thank you email`)
+
+**Asunto:**
+`¡Tu lugar en la Iniciación Akáshica está confirmado! Acceso inmediato a Circle y WhatsApp`
+
+**Cuerpo (copiar y pegar):**
 
 ```text
-Hola,
+Hola, {first_name},
 
-¡Bienvenido a tu Iniciación Akáshica! Tu inscripción a las tres jornadas en vivo de enero 2027 ya está 100% confirmada.
+¡Bienvenido a tu Iniciación Akáshica! Tu inscripción a las tres jornadas en vivo de febrero y marzo 2027 ya está 100% confirmada.
 
-El acceso completo a nuestra plataforma exclusiva de formación y comunidad (Circle, donde encontrarás el manual digital El ABC Akáshico, meditaciones preparatorias, bitácora y grabaciones) se habilitará el 1 de enero de 2027. Ese día podrás ingresar automáticamente con este mismo correo electrónico.
+Ya tienes acceso inmediato a nuestra plataforma exclusiva de formación y comunidad en Circle (donde encontrarás el espacio de bienvenida, el manual digital El ABC Akáshico, meditaciones preparatorias, bitácora y grabaciones) con este mismo correo electrónico.
 
 ---
 
-PASO 1 (HOY): ÚNETE AL GRUPO DE WHATSAPP DE INICIACIÓN
+PASO 1 (HOY): INGRESA A CIRCLE Y ÚNETE AL GRUPO DE WHATSAPP
 
-Mientras llega el 1 de enero, ingresa ahora mismo al grupo privado de WhatsApp de tu Iniciación Akáshica:
+1. Plataforma exclusiva en Circle:
+https://escuela.akashicrecordscommunity.com
+
+2. Grupo privado de WhatsApp de tu Iniciación Akáshica:
 https://chat.whatsapp.com/Fzvzkpt4rGJLbLmzsZ239x
-
-En este grupo iremos compartiendo ejercicios previos para ir calentando motores para la iniciación, el aviso de apertura de nuestra plataforma exclusiva y los recordatorios con los enlaces de Zoom para cada encuentro.
-
----
-
-AGENDA TUS FECHAS CLAVE DE ENERO 2027
-
-• 1 de enero de 2027: Habilitación de tu espacio en nuestra plataforma exclusiva (Circle, web y app móvil) con todos los materiales preparatorios.
-• Sábado 16 de enero de 2027 (10:00 a 13:30 h, México): Jornada 1 · Recordar y Conectar (en vivo por Zoom).
-• Sábado 23 de enero de 2027 (10:00 a 13:30 h, México): Jornada 2 · Escuchar y Calibrar (en vivo por Zoom).
-• Sábado 30 de enero de 2027 (10:00 a 13:30 h, México): Jornada 3 · Integrar y Sostener (en vivo por Zoom).
-
-Si por alguna razón no puedes asistir en vivo a alguna jornada, todas las clases quedan grabadas y disponibles en nuestra plataforma exclusiva (Circle) dentro de las 24 horas siguientes.
+En este grupo compartimos ejercicios previos de preparación y los recordatorios con los enlaces de Zoom para cada encuentro.
 
 ---
 
-PARA NO PERDERTE NADA Y PREPARAR TU ACCESO
+AGENDA TUS FECHAS CLAVE (10:00 A 13:30 H · HORARIO DE MÉXICO)
 
-• Descarga desde hoy la app "Circle Communities" en Google Play Store (Android) o App Store (iPhone): allí tendrás alojados tu manual, meditaciones, grabaciones y todos los materiales de la iniciación a partir del 1 de enero.
-• Si haces clic en el botón "Accede a la plataforma" de este correo, por ahora verás tu sala de bienvenida; el 1 de enero se habilitarán automáticamente todos los materiales con este mismo correo electrónico.
-• Agrega hola@akashicrecordscommunity.com a tus contactos seguros para recibir el aviso del 1 de enero sin demoras.
-• Recuerda que cuentas con un crédito a favor de $150 USD si decides continuar en el Pase Anual de Alma Presente antes del 31 de enero de 2027.
+• Sábado 20 de febrero de 2027: Jornada 1 · Recordar y Conectar (en vivo por Zoom).
+• Sábado 27 de febrero de 2027: Jornada 2 · Escuchar y Calibrar (en vivo por Zoom).
+• Sábado 6 de marzo de 2027: Jornada 3 · Integrar y Sostener (en vivo por Zoom).
+
+Si por alguna razón no puedes asistir en vivo a alguna jornada, todas las clases quedan grabadas y disponibles en Circle dentro de las 24 horas siguientes.
+
+---
+
+PARA NO PERDERTE NADA
+
+• Descarga la app "Circle Communities" en Google Play Store (Android) o App Store (iPhone) y activa las notificaciones.
+• Agrega hola@akashicrecordscommunity.com a tus contactos seguros.
+• Si al finalizar tu proceso sientes el deseo de seguir acompañado/a durante todo el año en el Plan Anual de Alma Presente, contarás con una atención preferencial por ser alumno/a de la Iniciación (escríbenos por correo o WhatsApp cuando quieras conocer el beneficio vigente).
 • Si tienes cualquier consulta sobre tu inscripción o correo de acceso, escríbenos a hola@akashicrecordscommunity.com.
 
 Será un honor acompañarte paso a paso en este camino de regreso a tu alma.
@@ -174,16 +205,3 @@ Será un honor acompañarte paso a paso en este camino de regreso a tu alma.
 Con cariño,
 Tamara Ciriza y el equipo de Akashic Records Community
 ```
-
----
-
-## 5. Protocolo de Apertura — 1 de enero de 2027 (2 minutos en Circle)
-
-Cuando las áreas de miembros estén listas el **1 de enero de 2027**:
-
-1. **Publicar cursos en borrador** dentro de Circle (`Contenidos - Membresía Alma Presente`, `Curso Grabado "Aprende a Leer tus Registros Akáshicos"` y `Contenidos - Iniciación Akáshica`).
-2. **Conectar los espacios definitivos a cada Access Group (en 1 clic):**
-   - **Access Group `Membresía Alma Presente` (`181218`):** asignar el Space Group `Membresía Alma Presente` (todos los Trimestrales y Anuales reciben acceso automático).
-   - **Access Group `Iniciación Akáshica` (`181221`):** asignar el Space Group `Iniciación Akáshica` (todos los de Iniciación y Anuales reciben acceso automático; los Trimestrales quedan fuera).
-3. **Ocultar o archivar** el Space Group temporal `Bienvenida · Preventa 2027` y reactivar el *Weekly Digest* si lo deseas.
-4. **Enviar el mensaje de apertura** en ambos grupos de WhatsApp y por email anunciando que ya pueden iniciar sesión en `https://akashic-records-community.circle.so` con el mismo correo con el que compraron.

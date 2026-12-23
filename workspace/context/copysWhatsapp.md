@@ -307,19 +307,19 @@ Para quienes estuvieron en vivo, fue profundamente movilizante sentir la resonan
 
 Si no pudiste estar en directo o deseas revivir la sintonización con tranquilidad, ya dejamos subida la grabación completa:
 
-🎥 Ver grabación de «Entre Ciclos» (Disponible por 48 horas):
-👉 [ENLACE_A_LA_GRABACION_ENTRE_CICLOS]
+🎥 Ver grabación completa de «Entre Ciclos» + Workbook 2026–2027:
+👉 https://web.akashicrecordscommunity.com/entre-dos-ciclos
 
 🌿 El camino para continuar en 2027:
 
-Como compartimos sobre el final del encuentro, hoy abrimos formalmente la preventa exclusiva para dos espacios muy especiales de cara al próximo año:
+Como compartimos sobre el final del encuentro, ya están abiertas las inscripciones para dos espacios muy especiales de cara al 2027 (con acceso inmediato a nuestra plataforma en Circle):
 
 1️⃣ Iniciación Akáshica: El Camino de Regreso a tu Alma ($150 USD):
-Formación vivencial de 3 semanas (sábados 16, 23 y 30 de enero de 2027) para aprender a abrir, leer y cerrar tus propios Registros Akáshicos con discernimiento, manuales, bitácora y acompañamiento directo.
-(Incluye Crédito a Favor del 100% hacia el Plan Anual hasta el 31 de enero).
+Formación vivencial de 3 semanas (sábados 20 y 27 de febrero y 6 de marzo de 2027, de 10:00 a 13:30 h México) para aprender a abrir, leer y cerrar tus propios Registros Akáshicos con discernimiento, manuales, bitácora y acompañamiento directo.
+(Quienes realizan la Iniciación cuentan con una atención preferencial si luego deciden sumarse al Plan Anual).
 
-2️⃣ Pase Anual Círculo Akáshico ($324 USD / año - Opción Más Elegida):
-Tu año 2027 entero de sostenimiento asegurado (12 updates akáshicos y astrológicos, 48 meditaciones semanales de los jueves, workbooks y círculos terapéuticos) con la Iniciación en Vivo de Enero 100% BONIFICADA de regalo.
+2️⃣ Pase Anual Alma Presente ($324 USD / año - Opción Más Elegida):
+Tu año 2027 entero de sostenimiento asegurado (programación mensual oficial desde el 1 de febrero: 12 updates akáshicos y astrológicos, meditaciones semanales de los jueves, workbooks y círculos terapéuticos) con la Iniciación en Vivo 100% BONIFICADA de regalo.
 
 📌 Conoce todos los detalles y asegura tu lugar en condiciones de preventa acá:
 👉 [ENLACE_LANDING_INICIACION_Y_MEMBRESIA]
@@ -338,4 +338,4 @@ Situación	Guion de Respuesta Sugerido
 Duda sobre grabación previa al evento	«Hola [Nombre] ✨ Sí, la sesión quedará grabada y la compartiremos exclusivamente dentro del grupo privado durante el fin de semana. De todas formas, te sugiero registrarte en la página para que tu acceso a la grabación quede asegurado. Te dejo el enlace: [ENLACE_DE_REGISTRO_ENTRE_CICLOS] ¡Un abrazo!»
 Confirmación de grupo correcto	«Hola [Nombre], ¡qué alegría que te sumes! Si ya estás dentro del grupo 'Entre Ciclos — Evento Exclusivo', estás en el lugar indicado. Por acá mismo compartiremos el enlace de acceso 15 minutos antes de arrancar el viernes. ¡Nos vemos adentro!»
 Fallas técnicas o problemas de conexión en vivo	«Hola [Nombre], prueba cerrando la aplicación y volviendo a hacer clic en este enlace: [ENLACE_DIRECTO_A_LA_SALA_VIRTUAL]. Si persiste, intenta ingresar desde una ventana de incógnito en tu navegador o reiniciar tu conexión de internet. La sala tiene capacidad disponible.»
-Consultas sobre medios de pago post-evento	«Hola [Nombre] 🌿 Qué alegría tu interés por profundizar. La Iniciación en Vivo de enero tiene una inversión de preventa de $150 USD (puedes financiarlo en cuotas con tarjeta). Y si buscas el acompañamiento de todo el año, el Plan Anual cuesta $324 USD e incluye la iniciación de enero 100% bonificada de regalo. Puedes ver las dos opciones detalladas aquí: [ENLACE_LANDING_INICIACION_Y_MEMBRESIA] ¿Te gustaría que te ayude a revisar las formas de pago habilitadas para tu país?»
+Consultas sobre medios de pago post-evento	«Hola [Nombre] 🌿 Qué alegría tu interés por profundizar. La Iniciación en Vivo (sábados 20 y 27 de febrero y 6 de marzo, 10:00 a 13:30 h MX) tiene una inversión de $150 USD. Y si buscas el acompañamiento de todo el año, el Plan Anual de Alma Presente cuesta $324 USD e incluye la Iniciación en Vivo 100% bonificada de regalo + acceso inmediato a Circle (programación mensual desde el 1 de febrero). Puedes ver las dos opciones detalladas aquí: https://web.akashicrecordscommunity.com/alma-presente y https://web.akashicrecordscommunity.com/iniciacion ¿Te gustaría que te ayude a elegir la mejor opción para ti?»
