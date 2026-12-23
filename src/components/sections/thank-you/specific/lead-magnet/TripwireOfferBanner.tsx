@@ -31,7 +31,7 @@ export default function TripwireOfferBanner({
       <div className="relative rounded-3xl bg-gradient-to-br from-[#fdfbf7] via-surface-page to-[#faf8f5] border-2 border-gold-500/50 p-6 sm:p-9 shadow-lg shadow-gold-900/10">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex-1 text-center md:text-left">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500 text-plum-950 text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.2em] font-bold mb-3 shadow-xs">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-action-gold text-text-on-gold text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.2em] font-bold mb-3 shadow-xs">
               <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{badge}</span>
             </div>
@@ -65,7 +65,7 @@ export default function TripwireOfferBanner({
               href={ctaHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-plum-950 font-sans text-xs font-bold uppercase tracking-[0.16em] transition-all duration-300 shadow-md shadow-gold-500/25 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-surface-action-gold hover:bg-surface-action-gold-hover text-text-on-gold font-sans text-xs font-bold uppercase tracking-[0.16em] transition-all duration-300 shadow-md shadow-gold-700/25 cursor-pointer"
             >
               <span>{ctaText}</span>
               <ArrowRight className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />

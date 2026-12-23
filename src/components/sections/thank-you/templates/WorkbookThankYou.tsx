@@ -187,7 +187,7 @@ export default function WorkbookThankYou({
                     <a
                       href={currentEdition.filePath}
                       download={currentEdition.downloadFileName}
-                      className="w-full h-12 sm:h-[52px] group inline-flex items-center justify-center gap-2 rounded-xl bg-gold-500 hover:bg-[#d7963f] px-6 font-body text-xs sm:text-sm font-bold uppercase tracking-[0.11em] text-plum-950 shadow-[0_10px_24px_rgba(148,101,51,0.22)] transition-all duration-200 active:scale-[0.98] whitespace-nowrap"
+                      className="w-full h-12 sm:h-[52px] group inline-flex items-center justify-center gap-2 rounded-xl bg-surface-action-gold hover:bg-surface-action-gold-hover px-6 font-body text-xs sm:text-sm font-bold uppercase tracking-[0.11em] text-text-on-gold shadow-[0_10px_24px_rgba(148,101,51,0.22)] transition-all duration-200 active:scale-[0.98] whitespace-nowrap"
                     >
                       <Download
                         className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-y-0.5"

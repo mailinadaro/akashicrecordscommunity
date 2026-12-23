@@ -47,7 +47,7 @@ export default function LmsAccessCard({
               href={loginUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-plum-950 font-sans text-xs font-bold uppercase tracking-[0.16em] transition-all duration-300 shadow-md shadow-gold-500/20 cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-surface-action-gold hover:bg-surface-action-gold-hover text-text-on-gold font-sans text-xs font-bold uppercase tracking-[0.16em] transition-all duration-300 shadow-md shadow-gold-700/20 cursor-pointer"
             >
               <span>INICIAR SESIÓN EN EL CAMPUS</span>
               <ExternalLink className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />

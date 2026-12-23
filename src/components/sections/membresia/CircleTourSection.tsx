@@ -15,8 +15,22 @@ export default function CircleTourSection() {
       className="relative w-full bg-surface-lavender text-text-primary border-b border-border-default overflow-x-clip"
     >
       <CircleTourScrollWrapper>
+        {/* Grabado sutil de la ballena de Akashic suavizando la sección */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute top-6 right-4 sm:top-10 sm:right-8 lg:top-12 lg:left-6 lg:right-auto w-36 sm:w-48 lg:w-56 opacity-[0.32] contrast-125 brightness-90 z-0"
+        >
+          <Image
+            src="/grabados antiguos/grabadoballena1.png"
+            alt=""
+            width={420}
+            height={420}
+            className="w-full h-auto object-contain"
+          />
+        </div>
+
         {/* Pista de scroll en desktop para recorrer las 5 pantallas manteniendo el escenario fijo en 100dvh */}
-        <div data-circle-runway className="relative w-full lg:h-[250vh]">
+        <div data-circle-runway className="relative z-10 w-full lg:h-[250vh]">
           {/* Escenario único de exactamente 100dvh en desktop */}
           <div
             data-circle-viewport
@@ -58,7 +72,7 @@ export default function CircleTourSection() {
                       >
                         <span
                           aria-hidden="true"
-                          className="block absolute left-0 top-1 bottom-1 w-[2.5px] rounded-full bg-gold-500"
+                          className="block absolute left-0 top-1 bottom-1 w-[2.5px] rounded-full bg-surface-action-gold"
                         />
 
                         <div>

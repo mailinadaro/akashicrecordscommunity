@@ -13,11 +13,11 @@ const buttonVariants = cva(
         primary:
           "bg-surface-action text-text-on-action hover:bg-surface-action-hover hover:text-text-primary shadow-md",
         gold:
-          "bg-surface-action-gold text-text-on-gold border border-gold-400 hover:bg-surface-action-gold-hover hover:text-text-on-gold hover:border-gold-300 shadow-xl font-semibold tracking-widest uppercase",
+          "bg-surface-action-gold text-text-on-gold border border-gold-700 hover:bg-surface-action-gold-hover hover:text-text-on-gold hover:border-[#7a5127] shadow-xl font-semibold tracking-widest uppercase",
         "outline-gold":
-          "bg-plum-950/80 backdrop-blur-md border-2 border-gold-400 text-gold-200 hover:bg-surface-action-gold hover:text-text-on-gold hover:border-surface-action-gold shadow-xl font-semibold tracking-widest uppercase",
+          "bg-plum-950/70 backdrop-blur-md border border-white/70 text-white hover:bg-surface-action-gold hover:text-text-on-gold hover:border-surface-action-gold shadow-xl font-semibold tracking-widest uppercase",
         glass:
-          "bg-plum-950/50 backdrop-blur-md border border-gold-400/40 text-gold-200 hover:bg-surface-action-gold hover:text-text-on-gold hover:border-surface-action-gold shadow-xl tracking-widest uppercase",
+          "bg-plum-950/55 backdrop-blur-md border border-white/40 text-white hover:bg-surface-action-gold hover:text-text-on-gold hover:border-surface-action-gold shadow-xl tracking-widest uppercase",
         outline:
           "border border-border-default bg-transparent text-text-primary hover:bg-surface-secondary hover:text-text-primary",
         secondary:

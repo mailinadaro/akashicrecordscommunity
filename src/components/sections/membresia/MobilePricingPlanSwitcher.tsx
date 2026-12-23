@@ -59,14 +59,14 @@ export default function MobilePricingPlanSwitcher({
             onClick={() => setSelectedPlan("annual")}
             className={`min-h-[56px] px-3 py-2.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-center transition-all duration-200 cursor-pointer ${
               selectedPlan === "annual"
-                ? "bg-plum-950 text-white shadow-sm ring-1 ring-gold-500/50"
+                ? "bg-plum-950 text-white shadow-sm ring-1 ring-gold-700/50"
                 : "bg-transparent text-plum-600 hover:bg-surface-secondary"
             }`}
           >
             <span className="inline-flex items-center gap-1 font-sans text-[11px] uppercase tracking-[0.12em] font-bold leading-tight">
               <Sparkles
                 className={`w-3 h-3 shrink-0 ${
-                  selectedPlan === "annual" ? "text-gold-400" : "text-gold-700"
+                  selectedPlan === "annual" ? "text-white" : "text-gold-700"
                 }`}
                 aria-hidden="true"
               />
@@ -74,7 +74,7 @@ export default function MobilePricingPlanSwitcher({
             </span>
             <span
               className={`font-body text-xs font-semibold leading-tight ${
-                selectedPlan === "annual" ? "text-gold-200" : "text-plum-950"
+                selectedPlan === "annual" ? "text-[#F5EFE6]" : "text-plum-950"
               }`}
             >
               {annualPrice}
@@ -91,7 +91,7 @@ export default function MobilePricingPlanSwitcher({
             onClick={() => setSelectedPlan("quarterly")}
             className={`min-h-[56px] px-3 py-2.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-center transition-all duration-200 cursor-pointer ${
               selectedPlan === "quarterly"
-                ? "bg-plum-950 text-white shadow-sm ring-1 ring-gold-500/50"
+                ? "bg-plum-950 text-white shadow-sm ring-1 ring-gold-700/50"
                 : "bg-transparent text-plum-600 hover:bg-surface-secondary"
             }`}
           >
@@ -100,7 +100,7 @@ export default function MobilePricingPlanSwitcher({
             </span>
             <span
               className={`font-body text-xs font-semibold leading-tight ${
-                selectedPlan === "quarterly" ? "text-gold-200" : "text-plum-950"
+                selectedPlan === "quarterly" ? "text-[#F5EFE6]" : "text-plum-950"
               }`}
             >
               {quarterlyPrice}

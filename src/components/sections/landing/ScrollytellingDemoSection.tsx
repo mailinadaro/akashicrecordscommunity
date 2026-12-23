@@ -137,7 +137,7 @@ export default function ScrollytellingDemoSection({
                   href={iniciacionConfig.checkout.standaloneUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2.5 px-8 sm:px-10 py-4 rounded-full bg-gold-500 hover:bg-gold-400 text-plum-950 font-sans text-xs sm:text-sm font-bold uppercase tracking-[0.18em] shadow-xl shadow-gold-950/50 hover:shadow-2xl hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2.5 px-8 sm:px-10 py-4 rounded-full bg-surface-action-gold hover:bg-surface-action-gold-hover text-text-on-gold font-sans text-xs sm:text-sm font-bold uppercase tracking-[0.18em] shadow-xl shadow-gold-950/50 hover:shadow-2xl hover:scale-[1.03] active:scale-[0.98] transition-all duration-300 cursor-pointer"
                 >
                   <span>QUIERO INICIAR MI CAMINO</span>
                   <ArrowRight className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />

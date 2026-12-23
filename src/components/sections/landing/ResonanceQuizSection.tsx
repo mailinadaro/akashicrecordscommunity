@@ -177,7 +177,7 @@ export default function ResonanceQuizSection() {
                   <div
                     className={`w-6 h-6 rounded-none flex items-center justify-center border shrink-0 mt-1 transition-all duration-200 ${
                       isChecked
-                        ? "bg-gold-500 border-gold-600 text-plum-950 scale-105"
+                        ? "bg-surface-action-gold border-surface-action-gold text-text-on-gold scale-105"
                         : "border-gold-400/40 bg-white group-hover:border-gold-500"
                     }`}
                   >

@@ -71,7 +71,7 @@ export default function CommunityOrBridgeAction({
               href={ctaHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-plum-950 font-sans text-xs font-bold uppercase tracking-[0.16em] shadow-md shadow-gold-500/20 hover:scale-[1.01] active:scale-[0.99] transition-all duration-300 text-center cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-surface-action-gold hover:bg-surface-action-gold-hover text-text-on-gold font-sans text-xs font-bold uppercase tracking-[0.16em] shadow-md shadow-gold-700/20 hover:scale-[1.01] active:scale-[0.99] transition-all duration-300 text-center cursor-pointer"
             >
               <span>{ctaText}</span>
               <ArrowRight className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />

@@ -19,6 +19,7 @@ export interface FinalCTAProps {
   secondaryButtonLabel?: string;
   secondaryButtonHref?: string;
   bgImage?: string;
+  textTone?: "gold" | "clean-white";
   className?: string;
 }
 
@@ -33,8 +34,10 @@ export default function FinalCTA({
   secondaryButtonLabel = "Consultar por WhatsApp",
   secondaryButtonHref = siteConfig.contact.whatsapp,
   bgImage = "/comunidad/0H6A9602.jpg",
+  textTone = "gold",
   className = "",
 }: FinalCTAProps) {
+  const isCleanWhite = textTone === "clean-white";
   const isPrimaryInternal = buttonHref.startsWith("#") || buttonHref.startsWith("/");
   const isSecondaryInternal =
     secondaryButtonHref.startsWith("#") || secondaryButtonHref.startsWith("/");
@@ -57,14 +60,20 @@ export default function FinalCTA({
       {tagline && (
         <span
           data-cta-reveal
-          className="type-label tracking-[0.16em] sm:tracking-[0.24em] text-gold-300 mb-6 inline-block max-w-full text-center bg-plum-950/70 px-4 sm:px-5 py-2 border border-gold-400/40 rounded-full backdrop-blur-xs shadow-md select-none"
+          className={`type-label tracking-[0.16em] sm:tracking-[0.24em] mb-6 inline-block max-w-full text-center px-4 sm:px-5 py-2 rounded-full backdrop-blur-xs shadow-md select-none ${
+            isCleanWhite
+              ? "text-white bg-plum-950/65 border border-white/35"
+              : "text-gold-300 bg-plum-950/70 border border-gold-400/40"
+          }`}
         >
           {tagline}
         </span>
       )}
       <h2
         data-cta-reveal
-        className="type-h2 lg:text-5xl text-gold-200 drop-shadow-md max-w-3xl"
+        className={`type-h2 lg:text-5xl drop-shadow-md max-w-3xl ${
+          isCleanWhite ? "text-white" : "text-gold-200"
+        }`}
       >
         {title}
       </h2>
@@ -72,7 +81,9 @@ export default function FinalCTA({
       {paragraphs && paragraphs.length > 0 ? (
         <div
           data-cta-reveal
-          className="mt-6 max-w-[52ch] space-y-4 type-lead text-gold-200/90 drop-shadow-sm"
+          className={`mt-6 max-w-[52ch] space-y-4 type-lead drop-shadow-sm ${
+            isCleanWhite ? "text-[#F5EFE6]" : "text-gold-200/90"
+          }`}
         >
           {paragraphs.map((paragraph) => (
             <p key={paragraph}>
@@ -83,7 +94,9 @@ export default function FinalCTA({
       ) : subtitle ? (
         <p
           data-cta-reveal
-          className="mt-6 max-w-[52ch] type-lead text-gold-200/85 drop-shadow-sm"
+          className={`mt-6 max-w-[52ch] type-lead drop-shadow-sm ${
+            isCleanWhite ? "text-[#F5EFE6]" : "text-gold-200/85"
+          }`}
         >
           <RichText text={subtitle} strongClassName="font-semibold text-white" />
         </p>

@@ -106,7 +106,7 @@ export default function TransformationSection({
                   className="absolute inset-0 bg-gradient-to-t from-plum-950/75 via-plum-950/20 to-transparent"
                 />
                 <div className="absolute bottom-3.5 left-5 sm:left-7 right-5 flex items-center">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-500 text-plum-950 px-3.5 py-1 text-[11px] font-sans uppercase tracking-[0.16em] font-bold shadow-xs">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-action-gold text-text-on-gold px-3.5 py-1 text-[11px] font-sans uppercase tracking-[0.16em] font-bold shadow-xs">
                     <Sparkles className="w-3 h-3 stroke-[2.5]" aria-hidden="true" />
                     <span>Después</span>
                   </span>

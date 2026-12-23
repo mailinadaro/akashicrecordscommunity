@@ -4,6 +4,7 @@ import {
   Check,
   Lock,
   Sparkles,
+  Gift,
   Calendar,
   Users,
   Info,
@@ -32,7 +33,7 @@ export default function MembershipPricingSection({
   const quarterlyCard = (
     <article
       data-investment-card="standard"
-      className="relative flex flex-col justify-between rounded-3xl bg-surface-page border border-border-default p-6 sm:p-8 lg:p-9 transition-all duration-300 hover:shadow-lg hover:border-gold-500/40"
+      className="relative flex flex-col justify-between rounded-3xl bg-surface-page border border-border-default p-6 sm:p-8 lg:p-9 transition-all duration-300 hover:shadow-lg hover:border-gold-700/45"
     >
               <div>
                 {/* Header rápido del plan */}
@@ -124,7 +125,7 @@ export default function MembershipPricingSection({
                         <ul className="space-y-2.5 pl-0.5">
                           {block.items.map((item) => (
                             <li key={item} className="flex items-start gap-2.5">
-                              <span className="w-4 h-4 rounded-full bg-gold-500/15 text-gold-700 flex items-center justify-center shrink-0 mt-0.5">
+                              <span className="w-4 h-4 rounded-full bg-gold-700/15 text-gold-700 flex items-center justify-center shrink-0 mt-0.5">
                                 <Check
                                   className="w-2.5 h-2.5 stroke-[2.5]"
                                   aria-hidden="true"
@@ -184,17 +185,17 @@ export default function MembershipPricingSection({
   const annualCard = (
     <article
       data-investment-card="hero"
-      className="relative flex flex-col justify-between rounded-3xl bg-gradient-to-b from-surface-secondary via-surface-page to-surface-secondary border-2 border-gold-500 p-6 sm:p-8 lg:p-9 shadow-xl shadow-gold-700/10 z-20 transition-all duration-300 hover:shadow-2xl"
+      className="relative flex flex-col justify-between rounded-3xl bg-gradient-to-b from-surface-secondary via-surface-page to-surface-secondary border-2 border-gold-700 p-6 sm:p-8 lg:p-9 shadow-xl shadow-gold-700/12 z-20 transition-all duration-300 hover:shadow-2xl"
     >
-              {/* Badge superior honesto de campaña */}
+              {/* Badge superior honesto de campaña en Bronce Cálido + Blanco */}
               {annual.floatingBadge && (
                 <div
                   data-investment-badge
                   className="mb-4 flex justify-center lg:mb-0 lg:absolute lg:-top-3.5 lg:inset-x-6 z-30"
                 >
-                  <span className="inline-flex items-center justify-center gap-1.5 max-w-full px-3.5 sm:px-4 py-1.5 rounded-full text-[11px] font-sans uppercase tracking-[0.1em] sm:tracking-[0.16em] font-bold bg-gold-500 text-plum-950 shadow-md text-center leading-snug lg:whitespace-nowrap">
+                  <span className="inline-flex items-center justify-center gap-1.5 max-w-full px-3.5 sm:px-4 py-1.5 rounded-full text-[11px] font-sans uppercase tracking-[0.1em] sm:tracking-[0.16em] font-bold bg-surface-action-gold text-text-on-gold shadow-md text-center leading-snug lg:whitespace-nowrap">
                     <Sparkles
-                      className="w-3 h-3 text-plum-950 shrink-0"
+                      className="w-3 h-3 text-text-on-gold shrink-0"
                       aria-hidden="true"
                     />
                     <span>{annual.floatingBadge}</span>
@@ -208,7 +209,7 @@ export default function MembershipPricingSection({
                   <span className="font-sans text-[11px] uppercase tracking-[0.2em] font-bold text-plum-950">
                     {annual.label}
                   </span>
-                  <span className="inline-block px-3 py-1 rounded-full text-[11px] font-sans uppercase tracking-[0.16em] font-bold bg-gold-500/15 text-gold-700 border border-gold-400/40">
+                  <span className="inline-block px-3 py-1 rounded-full text-[11px] font-sans uppercase tracking-[0.16em] font-bold bg-gold-700/12 text-gold-700 border border-gold-700/30">
                     {annual.durationBadge}
                   </span>
                 </div>
@@ -243,12 +244,12 @@ export default function MembershipPricingSection({
                       </span>
                     </div>
 
-                    <span className="inline-flex items-center px-3 py-1 rounded-full bg-gold-500/15 border border-gold-400/40 text-plum-950 font-sans text-xs font-semibold">
+                    <span className="inline-flex items-center px-3 py-1 rounded-full bg-gold-700/12 border border-gold-700/30 text-plum-950 font-sans text-xs font-semibold">
                       {annual.monthlyEquivalent}
                     </span>
                   </div>
 
-                  <p className="mt-4 px-3.5 py-2.5 rounded-xl bg-gold-500/10 border border-gold-400/35 font-body text-xs sm:text-[13px] text-plum-950 font-medium leading-snug">
+                  <p className="mt-4 px-3.5 py-2.5 rounded-xl bg-gold-700/10 border border-gold-700/25 font-body text-xs sm:text-[13px] text-plum-950 font-medium leading-snug">
                     {annual.quickSummary}
                   </p>
 
@@ -263,20 +264,20 @@ export default function MembershipPricingSection({
                 {spotlight && (
                   <div
                     data-investment-block
-                    className="mb-6 rounded-2xl bg-plum-950 text-gold-200 border border-gold-400/40 p-5 sm:p-6 shadow-lg shadow-plum-950/15"
+                    className="mb-6 rounded-2xl bg-plum-950 text-[#F5EFE6] border border-gold-700/50 p-5 sm:p-6 shadow-lg shadow-plum-950/15"
                   >
                     <div className="flex items-center justify-between gap-2 flex-wrap mb-3">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/20 border border-gold-400/40 text-gold-300 font-sans text-[11px] uppercase tracking-[0.18em] font-bold">
-                        <Sparkles
-                          className="w-3 h-3 text-gold-400"
+                      <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-action-gold border border-white/25 text-text-on-gold font-sans text-[11px] uppercase tracking-[0.16em] font-bold shadow-xs">
+                        <Gift
+                          className="w-3.5 h-3.5 text-text-on-gold shrink-0"
                           aria-hidden="true"
                         />
                         <span>{spotlight.eyebrow}</span>
                       </span>
 
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-sans text-gold-200 font-semibold">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-sans text-white font-semibold">
                         <Calendar
-                          className="w-3.5 h-3.5 text-gold-400 shrink-0"
+                          className="w-3.5 h-3.5 text-[#F5EFE6] shrink-0"
                           aria-hidden="true"
                         />
                         <span>{spotlight.datesLabel}</span>
@@ -287,42 +288,42 @@ export default function MembershipPricingSection({
                       {spotlight.title}
                     </h4>
 
-                    <p className="font-body text-xs sm:text-[13px] text-gold-200/90 font-light leading-relaxed mb-4">
+                    <p className="font-body text-xs sm:text-[13.5px] text-[#F5EFE6] font-normal leading-relaxed mb-4">
                       <RichText
                         text={spotlight.description}
                         strongClassName="font-semibold text-white"
                       />
                     </p>
 
-                    {/* Fotografía única editorial de Tamara en vivo */}
-                    <figure className="relative aspect-[16/10] sm:aspect-[16/9] rounded-xl overflow-hidden border border-gold-400/30 mb-4">
+                    {/* Arte editorial de Regalo + Libro Mágico de Registros Akáshicos */}
+                    <figure className="relative aspect-[16/9] rounded-xl overflow-hidden border border-white/20 mb-4 bg-plum-950">
                       <Image
                         src={spotlight.photo.src}
                         alt={spotlight.photo.alt}
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 600px"
-                        className="object-cover object-[50%_42%]"
+                        className="object-cover object-center"
                       />
                       <div
-                        className="absolute inset-0 bg-gradient-to-t from-plum-950/80 via-plum-950/10 to-transparent"
+                        className="absolute inset-0 bg-gradient-to-t from-plum-950/85 via-transparent to-transparent"
                         aria-hidden="true"
                       />
-                      <figcaption className="absolute bottom-2.5 left-3 right-3 font-sans text-[11px] uppercase tracking-[0.14em] text-gold-200 font-semibold">
+                      <figcaption className="absolute bottom-2.5 left-3 right-3 font-sans text-[11px] uppercase tracking-[0.14em] text-white font-semibold drop-shadow-xs">
                         {spotlight.photo.caption}
                       </figcaption>
                     </figure>
 
-                    {/* Checklist compacto en 2 columnas */}
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 mb-4">
+                    {/* Checklist compacto en 2 columnas con lectura blanca/marfil de alto contraste */}
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 mb-4">
                       {spotlight.items.map((item) => (
                         <li key={item} className="flex items-start gap-2">
-                          <span className="w-4 h-4 rounded-full bg-gold-500 text-plum-950 flex items-center justify-center shrink-0 mt-0.5">
+                          <span className="w-4 h-4 rounded-full bg-surface-action-gold text-text-on-gold flex items-center justify-center shrink-0 mt-0.5">
                             <Check
                               className="w-2.5 h-2.5 stroke-[2.75]"
                               aria-hidden="true"
                             />
                           </span>
-                          <span className="font-body text-xs text-gold-200/95 font-light leading-snug">
+                          <span className="font-body text-xs sm:text-[13px] text-[#F5EFE6] font-normal leading-snug">
                             <RichText
                               text={item}
                               strongClassName="font-semibold text-white"
@@ -333,7 +334,7 @@ export default function MembershipPricingSection({
                     </ul>
 
                     {/* Disclaimer explícito de beneficio temporal de campaña */}
-                    <p className="pt-3 border-t border-gold-400/20 font-body italic text-[11px] text-gold-200/80 font-light leading-relaxed">
+                    <p className="pt-3 border-t border-white/20 font-body italic text-xs text-[#F5EFE6]/90 font-normal leading-relaxed">
                       {spotlight.disclaimer}
                     </p>
                   </div>
@@ -372,7 +373,7 @@ export default function MembershipPricingSection({
                         <ul className="space-y-2.5 pl-0.5">
                           {block.items.map((item) => (
                             <li key={item} className="flex items-start gap-2.5">
-                              <span className="w-4 h-4 rounded-full bg-gold-500 text-plum-950 flex items-center justify-center shrink-0 mt-0.5">
+                              <span className="w-4 h-4 rounded-full bg-surface-action-gold text-text-on-gold flex items-center justify-center shrink-0 mt-0.5">
                                 <Check
                                   className="w-2.5 h-2.5 stroke-[2.5]"
                                   aria-hidden="true"
@@ -393,7 +394,7 @@ export default function MembershipPricingSection({
                 </div>
 
                 {/* Nota de cierre del Plan Anual */}
-                <div className="mb-6 p-4 rounded-2xl bg-gold-500/12 border border-gold-400/40 text-xs sm:text-[13px] font-body text-plum-600 font-light leading-relaxed">
+                <div className="mb-6 p-4 rounded-2xl bg-gold-700/10 border border-gold-700/25 text-xs sm:text-[13px] font-body text-plum-600 font-light leading-relaxed">
                   <RichText
                     text={annual.closingNote}
                     strongClassName="font-semibold text-plum-950"
@@ -401,13 +402,13 @@ export default function MembershipPricingSection({
                 </div>
               </div>
 
-              {/* CTA Anual */}
-              <div className="mt-auto pt-6 border-t border-gold-400/35 flex flex-col gap-3 text-center">
+              {/* CTA Anual en Bronce Cálido + Blanco */}
+              <div className="mt-auto pt-6 border-t border-gold-700/25 flex flex-col gap-3 text-center">
                 <a
                   href={annualHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-4 px-5 rounded-full bg-gold-500 hover:bg-gold-400 text-plum-950 font-sans text-xs font-bold uppercase tracking-[0.1em] sm:tracking-[0.14em] transition-all duration-300 text-center cursor-pointer shadow-md hover:shadow-lg hover:scale-[1.01] active:scale-[0.98] whitespace-normal lg:whitespace-nowrap"
+                  className="w-full py-4 px-5 rounded-full bg-surface-action-gold hover:bg-surface-action-gold-hover text-text-on-gold font-sans text-xs font-bold uppercase tracking-[0.1em] sm:tracking-[0.14em] transition-all duration-300 text-center cursor-pointer shadow-md hover:shadow-lg hover:scale-[1.01] active:scale-[0.98] whitespace-normal lg:whitespace-nowrap"
                 >
                   {annual.ctaLabel}
                 </a>
@@ -430,6 +431,32 @@ export default function MembershipPricingSection({
       className="relative w-full bg-surface-secondary text-text-primary py-20 sm:py-24 lg:py-28 overflow-x-clip border-t border-border-default"
     >
       <InvestmentKinematicWrapper>
+        {/* Grabados antiguos en los espacios laterales en blanco (Ballena izquierda + Sol derecha) */}
+        <div
+          aria-hidden="true"
+          className="hidden md:block pointer-events-none select-none absolute top-14 -left-10 lg:left-2 xl:left-6 w-44 lg:w-56 xl:w-64 opacity-[0.34] contrast-125 brightness-90 z-0"
+        >
+          <Image
+            src="/grabados antiguos/grabadoballena1.png"
+            alt=""
+            width={440}
+            height={440}
+            className="w-full h-auto object-contain"
+          />
+        </div>
+        <div
+          aria-hidden="true"
+          className="hidden md:block pointer-events-none select-none absolute top-10 -right-12 lg:right-0 xl:right-6 w-44 lg:w-56 xl:w-64 opacity-[0.34] contrast-125 brightness-90 z-0"
+        >
+          <Image
+            src="/grabados antiguos/grabadosol.png"
+            alt=""
+            width={440}
+            height={440}
+            className="w-full h-auto object-contain"
+          />
+        </div>
+
         <div className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Encabezado editorial */}
           <div

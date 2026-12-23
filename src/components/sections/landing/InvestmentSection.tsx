@@ -204,7 +204,7 @@ export default function InvestmentSection({
         data-investment-badge
         className="mb-4 flex justify-center lg:mb-0 lg:absolute lg:-top-3.5 lg:inset-x-6 z-30"
       >
-        <span className="inline-flex items-center justify-center gap-1.5 max-w-full px-4 py-1.5 rounded-full type-label text-plum-950 bg-gold-500 shadow-md text-center lg:whitespace-nowrap">
+        <span className="inline-flex items-center justify-center gap-1.5 max-w-full px-4 py-1.5 rounded-full type-label text-text-on-gold bg-surface-action-gold shadow-md text-center lg:whitespace-nowrap">
           <Sparkles className="w-3 h-3 text-plum-950 shrink-0" aria-hidden="true" />
           <span>Mejor inversión</span>
         </span>
@@ -269,7 +269,7 @@ export default function InvestmentSection({
                     </div>
                     <ul className="space-y-2.5 pl-0.5">
                       <li className="flex items-start gap-2.5">
-                        <span className="w-4 h-4 rounded-full bg-gold-500 text-plum-950 flex items-center justify-center shrink-0 mt-1">
+                        <span className="w-4 h-4 rounded-full bg-surface-action-gold text-text-on-gold flex items-center justify-center shrink-0 mt-1">
                           <Check className="w-2.5 h-2.5 stroke-[2.5]" aria-hidden="true" />
                         </span>
                         <span className="type-body text-plum-950/90">
@@ -277,7 +277,7 @@ export default function InvestmentSection({
                         </span>
                       </li>
                       <li className="flex items-start gap-2.5">
-                        <span className="w-4 h-4 rounded-full bg-gold-500 text-plum-950 flex items-center justify-center shrink-0 mt-1">
+                        <span className="w-4 h-4 rounded-full bg-surface-action-gold text-text-on-gold flex items-center justify-center shrink-0 mt-1">
                           <Check className="w-2.5 h-2.5 stroke-[2.5]" aria-hidden="true" />
                         </span>
                         <span className="type-body text-plum-950/90">
@@ -296,7 +296,7 @@ export default function InvestmentSection({
                     </div>
                     <ul className="space-y-2.5 pl-0.5">
                       <li className="flex items-start gap-2.5">
-                        <span className="w-4 h-4 rounded-full bg-gold-500 text-plum-950 flex items-center justify-center shrink-0 mt-1">
+                        <span className="w-4 h-4 rounded-full bg-surface-action-gold text-text-on-gold flex items-center justify-center shrink-0 mt-1">
                           <Check className="w-2.5 h-2.5 stroke-[2.5]" aria-hidden="true" />
                         </span>
                         <span className="type-body text-plum-600">
@@ -304,7 +304,7 @@ export default function InvestmentSection({
                         </span>
                       </li>
                       <li className="flex items-start gap-2.5">
-                        <span className="w-4 h-4 rounded-full bg-gold-500 text-plum-950 flex items-center justify-center shrink-0 mt-1">
+                        <span className="w-4 h-4 rounded-full bg-surface-action-gold text-text-on-gold flex items-center justify-center shrink-0 mt-1">
                           <Check className="w-2.5 h-2.5 stroke-[2.5]" aria-hidden="true" />
                         </span>
                         <span className="type-body text-plum-600">
@@ -312,7 +312,7 @@ export default function InvestmentSection({
                         </span>
                       </li>
                       <li className="flex items-start gap-2.5">
-                        <span className="w-4 h-4 rounded-full bg-gold-500 text-plum-950 flex items-center justify-center shrink-0 mt-1">
+                        <span className="w-4 h-4 rounded-full bg-surface-action-gold text-text-on-gold flex items-center justify-center shrink-0 mt-1">
                           <Check className="w-2.5 h-2.5 stroke-[2.5]" aria-hidden="true" />
                         </span>
                         <span className="type-body text-plum-600">
@@ -320,7 +320,7 @@ export default function InvestmentSection({
                         </span>
                       </li>
                       <li className="flex items-start gap-2.5">
-                        <span className="w-4 h-4 rounded-full bg-gold-500 text-plum-950 flex items-center justify-center shrink-0 mt-1">
+                        <span className="w-4 h-4 rounded-full bg-surface-action-gold text-text-on-gold flex items-center justify-center shrink-0 mt-1">
                           <Check className="w-2.5 h-2.5 stroke-[2.5]" aria-hidden="true" />
                         </span>
                         <span className="type-body text-plum-600">
@@ -339,7 +339,7 @@ export default function InvestmentSection({
                     </div>
                     <ul className="space-y-2.5 pl-0.5">
                       <li className="flex items-start gap-2.5">
-                        <span className="w-4 h-4 rounded-full bg-gold-500 text-plum-950 flex items-center justify-center shrink-0 mt-1">
+                        <span className="w-4 h-4 rounded-full bg-surface-action-gold text-text-on-gold flex items-center justify-center shrink-0 mt-1">
                           <Check className="w-2.5 h-2.5 stroke-[2.5]" aria-hidden="true" />
                         </span>
                         <span className="type-body text-plum-600">
@@ -347,7 +347,7 @@ export default function InvestmentSection({
                         </span>
                       </li>
                       <li className="flex items-start gap-2.5">
-                        <span className="w-4 h-4 rounded-full bg-gold-500 text-plum-950 flex items-center justify-center shrink-0 mt-1">
+                        <span className="w-4 h-4 rounded-full bg-surface-action-gold text-text-on-gold flex items-center justify-center shrink-0 mt-1">
                           <Check className="w-2.5 h-2.5 stroke-[2.5]" aria-hidden="true" />
                         </span>
                         <span className="type-body text-plum-600">
@@ -376,7 +376,7 @@ export default function InvestmentSection({
                   href={ctaHrefCard2}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-4 px-5 rounded-full bg-gold-500 hover:bg-gold-400 text-plum-950 font-sans text-xs font-bold uppercase tracking-[0.12em] transition-all duration-300 text-center cursor-pointer shadow-md hover:shadow-lg hover:scale-[1.01] active:scale-[0.98] whitespace-normal"
+                  className="w-full py-4 px-5 rounded-full bg-surface-action-gold hover:bg-surface-action-gold-hover text-text-on-gold font-sans text-xs font-bold uppercase tracking-[0.12em] transition-all duration-300 text-center cursor-pointer shadow-md hover:shadow-lg hover:scale-[1.01] active:scale-[0.98] whitespace-normal"
                 >
                   QUIERO EL PASE ANUAL CON LA INICIACIÓN DE REGALO
                 </a>

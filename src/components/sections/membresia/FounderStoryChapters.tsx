@@ -48,7 +48,7 @@ export default function FounderStoryChapters({
               <span>{chapter.label}</span>
               <span
                 aria-hidden="true"
-                className={`absolute left-0 right-0 -bottom-px h-[2px] rounded-full bg-gold-500 transition-transform duration-300 origin-left ${
+                className={`absolute left-0 right-0 -bottom-px h-[2px] rounded-full bg-surface-action-gold transition-transform duration-300 origin-left ${
                   isActive ? "scale-x-100" : "scale-x-0"
                 }`}
               />

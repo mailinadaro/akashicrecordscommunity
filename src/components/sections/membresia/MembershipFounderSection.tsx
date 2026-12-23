@@ -47,30 +47,29 @@ export default function MembershipFounderSection() {
     <section
       id="tamara"
       aria-labelledby="tamara-heading"
-      className="relative w-full bg-surface-tertiary/75 text-text-primary border-t border-b border-border-default overflow-x-clip py-20 sm:py-24 lg:py-16"
+      className="relative w-full bg-surface-tertiary/75 text-text-primary border-t border-b border-border-default overflow-x-clip pt-16 pb-0 sm:pt-20 sm:pb-0 lg:py-0"
     >
       <FounderScrollWrapper>
         {/* Pista de scroll en desktop para los 3 actos excluyentes manteniendo retrato + columna fijos */}
         <div data-founder-runway className="relative w-full lg:h-[260vh]">
-          <div className="lg:sticky lg:top-0 lg:min-h-[100dvh] lg:flex lg:items-center lg:py-20 xl:py-24">
+          <div className="lg:sticky lg:top-0 lg:min-h-[100dvh] lg:flex lg:items-end lg:pt-14 lg:pb-0">
             <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-16 items-center">
-                {/* Columna 1: Retrato editorial sticky de Tamara */}
-                <div className="lg:col-span-5 flex items-center justify-center">
-                  <div className="relative w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[440px] aspect-[4/5] lg:h-[min(68dvh,540px)] lg:w-auto rounded-3xl overflow-hidden shadow-2xl shadow-plum-950/15 border border-border-default/70 bg-surface-secondary">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 xl:gap-14 items-end">
+                {/* Columna 1: Retrato PNG transparente frameless a todo el alto de la sección */}
+                <div className="lg:col-span-5 flex items-end justify-center self-end">
+                  <div className="relative w-full max-w-[380px] sm:max-w-[460px] lg:max-w-none aspect-[3/4] lg:aspect-auto lg:h-[88dvh] xl:h-[92dvh] max-h-[820px]">
                     <Image
                       src={image}
                       alt={imageAlt}
                       fill
-                      sizes="(max-width: 1024px) 380px, 440px"
-                      style={{ objectPosition: "center 20%" }}
-                      className="object-cover"
+                      sizes="(max-width: 1024px) 460px, 560px"
+                      className="object-contain object-bottom drop-shadow-[0_18px_36px_rgba(51,30,69,0.12)]"
                     />
                   </div>
                 </div>
 
                 {/* Columna 2: Titular + 3 actos secuenciales (solo 1 visible por vez) */}
-                <div className="lg:col-span-7 min-w-0 flex flex-col justify-center">
+                <div className="lg:col-span-7 min-w-0 flex flex-col justify-center self-center lg:pb-20 xl:pb-24">
                   <h2
                     id="tamara-heading"
                     className="type-h2 text-plum-950 mb-7 sm:mb-8 lg:mb-10"

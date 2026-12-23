@@ -49,7 +49,7 @@ export default function PreEventSurvey({
 
         {isSubmitted ? (
           <div className="p-5 rounded-2xl bg-gold-500/10 border border-gold-400/30 text-center">
-            <div className="w-8 h-8 rounded-full bg-gold-500 text-plum-950 flex items-center justify-center mx-auto mb-2">
+            <div className="w-8 h-8 rounded-full bg-surface-action-gold text-text-on-gold flex items-center justify-center mx-auto mb-2">
               <Check className="w-4 h-4 stroke-[2.5]" />
             </div>
             <p className="font-sans text-xs font-semibold uppercase tracking-wider text-plum-950">

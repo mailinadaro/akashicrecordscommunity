@@ -151,7 +151,7 @@ export default function LiveScheduleCard({
               {/* Header de Jornada */}
               <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-gold-500/15">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-gold-500 text-plum-950 font-sans text-xs font-bold flex items-center justify-center shrink-0 shadow-md">
+                  <div className="w-9 h-9 rounded-full bg-surface-action-gold text-text-on-gold font-sans text-xs font-bold flex items-center justify-center shrink-0 shadow-md">
                     {session.number}
                   </div>
                   <div>
@@ -245,7 +245,7 @@ export default function LiveScheduleCard({
               <a
                 href={BULK_ICS_DATA_URI}
                 download="Iniciacion-Akashica-3-Jornadas-2027.ics"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-plum-950 font-sans text-xs font-bold uppercase tracking-wider transition-all shadow-md cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface-action-gold hover:bg-surface-action-gold-hover text-text-on-gold font-sans text-xs font-bold uppercase tracking-wider transition-all shadow-md cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5 text-plum-950" aria-hidden="true" />
                 <span>Descargar los 3 Encuentros (.ICS)</span>

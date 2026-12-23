@@ -19,7 +19,7 @@ export default function MemberBadgeCelebration({
   return (
     <div className={`w-full max-w-4xl mx-auto py-6 px-4 ${className}`}>
       <div className="rounded-3xl bg-gradient-to-b from-[#fdfbf7] via-surface-page to-[#faf8f5] border-2 border-gold-500/50 p-6 sm:p-8 text-center shadow-md shadow-gold-900/10">
-        <div className="w-16 h-16 rounded-full bg-gold-500 text-plum-950 flex items-center justify-center mx-auto mb-4 shadow-lg shadow-gold-500/30">
+        <div className="w-16 h-16 rounded-full bg-surface-action-gold text-text-on-gold flex items-center justify-center mx-auto mb-4 shadow-lg shadow-gold-700/30">
           <Award className="w-8 h-8 stroke-[2]" />
         </div>
 

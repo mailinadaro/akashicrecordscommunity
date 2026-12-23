@@ -172,7 +172,7 @@ export default function InitiationDeliverablesSection({
                         >
                           <span
                             aria-hidden="true"
-                            className="block absolute left-0 top-1 bottom-1 w-[2.5px] rounded-full bg-gold-500"
+                            className="block absolute left-0 top-1 bottom-1 w-[2.5px] rounded-full bg-surface-action-gold"
                           />
 
                           <div>

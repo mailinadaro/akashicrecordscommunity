@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Calendar, Sparkles } from "lucide-react";
+import { ArrowUpRight, Calendar, Gift } from "lucide-react";
 import MembershipRevealWrapper from "@/components/animations/MembershipRevealWrapper";
 import { INITIATION_SPOTLIGHT } from "@/data/almaPresenteData";
 
@@ -22,7 +22,7 @@ export default function InitiationSpotlightSection() {
     <section
       id="iniciacion-experiencia"
       aria-labelledby="initiation-spotlight-heading"
-      className="relative w-full bg-plum-950 text-gold-200 min-h-[100dvh] lg:min-h-[680px] flex items-center overflow-hidden"
+      className="relative w-full bg-plum-950 text-[#F5EFE6] min-h-[100dvh] lg:min-h-[680px] flex items-center overflow-hidden"
     >
       {/* Fotografía full-bleed de Tamara (encuadrada a la izquierda en desktop) */}
       <Image
@@ -33,18 +33,22 @@ export default function InitiationSpotlightSection() {
         className="object-cover object-[24%_center] lg:object-left"
       />
 
-      {/* Velos direccionales: dejan despejada a Tamara a la izquierda y elevan contraste a la derecha */}
+      {/* Velos direccionales + halo cálido sutil para legibilidad impecable */}
       <div
         aria-hidden="true"
-        className="lg:hidden absolute inset-0 bg-gradient-to-t from-plum-950/95 via-plum-950/72 to-plum-950/40 pointer-events-none"
+        className="lg:hidden absolute inset-0 bg-gradient-to-t from-plum-950/96 via-plum-950/78 to-plum-950/45 pointer-events-none"
       />
       <div
         aria-hidden="true"
-        className="hidden lg:block absolute inset-0 bg-gradient-to-l from-plum-950/96 via-plum-950/82 to-plum-950/15 pointer-events-none"
+        className="hidden lg:block absolute inset-0 bg-gradient-to-l from-plum-950/96 via-plum-950/86 to-plum-950/20 pointer-events-none"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-plum-950/40 via-transparent to-plum-950/60 pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-b from-plum-950/45 via-transparent to-plum-950/65 pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute right-[-8%] top-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full bg-gold-700/20 blur-3xl pointer-events-none"
       />
 
       <MembershipRevealWrapper className="relative z-10 w-full">
@@ -55,9 +59,9 @@ export default function InitiationSpotlightSection() {
               data-membership-reveal
               className="lg:col-start-6 lg:col-span-7 flex flex-col items-start gap-5 sm:gap-6 max-w-2xl"
             >
-              {/* 1. Pill dorada de bonus de lanzamiento */}
-              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500 text-plum-950 font-sans text-[10.5px] sm:text-[11px] uppercase tracking-[0.14em] font-bold shadow-lg shadow-black/25">
-                <Sparkles className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              {/* 1. Destacado llamativo de Regalo / Bonus en Bronce Cálido + Blanco */}
+              <span className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-surface-action-gold text-text-on-gold border border-white/30 font-sans text-xs sm:text-[13px] uppercase tracking-[0.14em] font-bold shadow-xl shadow-black/35">
+                <Gift className="w-4 h-4 shrink-0 stroke-[2.25]" aria-hidden="true" />
                 <span>{bonusBadge}</span>
               </span>
 
@@ -69,28 +73,28 @@ export default function InitiationSpotlightSection() {
                 {heading}
               </h2>
 
-              {/* 3. Fecha de edición en una línea sobria */}
-              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 pt-1">
-                <span className="inline-flex w-fit items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-gold-400/40 font-sans text-xs uppercase tracking-[0.16em] font-bold text-gold-300">
+              {/* 3. Fecha de edición en alto contraste blanco/marfil */}
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-3 pt-1">
+                <span className="inline-flex w-fit items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/12 backdrop-blur-sm border border-white/35 font-sans text-xs uppercase tracking-[0.16em] font-bold text-white">
                   <Calendar className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>{editionLabel}</span>
                 </span>
-                <span className="font-body text-sm sm:text-base text-gold-100/95 font-light">
+                <span className="font-body text-sm sm:text-base text-[#F5EFE6] font-normal">
                   {datesLine}
                 </span>
               </div>
 
-              {/* 4. CTA directo a /iniciacion + micro-aclaración */}
-              <div className="pt-2 flex flex-col items-start gap-3 w-full sm:w-auto">
+              {/* 4. CTA directo a /iniciacion en Bronce Cálido + Blanco + micro-aclaración legible */}
+              <div className="pt-2 flex flex-col items-start gap-3.5 w-full sm:w-auto">
                 <Link
                   href={ctaHref}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-gold-500 hover:bg-gold-400 text-plum-950 font-sans text-xs sm:text-[13px] font-bold uppercase tracking-[0.14em] transition-all duration-300 shadow-xl shadow-black/30 hover:scale-[1.02] active:scale-[0.98] sm:whitespace-nowrap"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-surface-action-gold hover:bg-surface-action-gold-hover text-text-on-gold border border-white/25 font-sans text-xs sm:text-[13px] font-bold uppercase tracking-[0.14em] transition-all duration-300 shadow-xl shadow-black/35 hover:scale-[1.02] active:scale-[0.98] sm:whitespace-nowrap"
                 >
                   <span>{ctaLabel}</span>
                   <ArrowUpRight className="w-4 h-4 stroke-[2.5] shrink-0" aria-hidden="true" />
                 </Link>
 
-                <p className="font-body text-xs text-gold-200/80 font-light leading-relaxed max-w-[46ch]">
+                <p className="font-body text-xs sm:text-sm text-[#F5EFE6]/95 font-normal leading-relaxed max-w-[48ch]">
                   {footnote}
                 </p>
               </div>

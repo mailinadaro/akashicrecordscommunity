@@ -50,7 +50,7 @@ export default function MembershipFitFilter() {
                   className="absolute inset-0 bg-gradient-to-t from-plum-950/75 via-plum-950/20 to-transparent"
                 />
                 <div className="absolute bottom-3.5 left-5 sm:left-7 right-5 flex items-center">
-                  <span className="inline-flex items-center gap-2 rounded-full bg-gold-500 text-plum-950 px-3.5 py-1 text-[11px] font-sans uppercase tracking-[0.16em] font-bold shadow-xs">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-surface-action-gold text-text-on-gold px-3.5 py-1 text-[11px] font-sans uppercase tracking-[0.16em] font-bold shadow-xs">
                     <Check className="w-3 h-3 stroke-[2.75]" aria-hidden="true" />
                     <span>{FIT_FILTER.yesImage.label}</span>
                   </span>
@@ -65,7 +65,7 @@ export default function MembershipFitFilter() {
                 <ul className="space-y-4">
                   {FIT_FILTER.yesItems.map((item) => (
                     <li key={item.title} className="flex items-start gap-3">
-                      <span className="w-5 h-5 rounded-full bg-gold-500 text-plum-950 flex items-center justify-center shrink-0 mt-0.5">
+                      <span className="w-5 h-5 rounded-full bg-surface-action-gold text-text-on-gold flex items-center justify-center shrink-0 mt-0.5">
                         <Check className="w-3 h-3 stroke-[2.5]" aria-hidden="true" />
                       </span>
                       <div className="flex flex-col gap-0.5 max-w-[46ch]">

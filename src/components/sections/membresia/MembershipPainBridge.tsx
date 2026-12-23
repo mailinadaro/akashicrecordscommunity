@@ -67,7 +67,7 @@ export default function MembershipPainBridge() {
                 <div className="flex items-center justify-center -my-3.5 sm:my-0 relative z-10">
                   <span
                     aria-hidden="true"
-                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gold-500 text-plum-950 shadow-sm ring-4 ring-surface-secondary sm:ring-0 flex items-center justify-center shrink-0"
+                    className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-surface-action-gold text-text-on-gold shadow-sm ring-4 ring-surface-secondary sm:ring-0 flex items-center justify-center shrink-0"
                   >
                     <ArrowDown className="w-4 h-4 stroke-[2.5] sm:hidden" />
                     <ArrowRight className="hidden sm:block w-4 h-4 stroke-[2.5]" />
@@ -95,7 +95,7 @@ export default function MembershipPainBridge() {
                   {/* Copy protagonista */}
                   <div className="p-4 pt-5 sm:p-5 lg:p-6 flex flex-col justify-center gap-1.5 flex-1 min-w-0">
                     <span className="inline-flex items-center gap-1.5 text-[11px] font-sans uppercase tracking-[0.14em] font-bold text-gold-700">
-                      <Sparkles className="w-3 h-3 text-gold-500 shrink-0" aria-hidden="true" />
+                      <Sparkles className="w-3 h-3 text-gold-700 shrink-0" aria-hidden="true" />
                       <span>Después · Alma Presente</span>
                     </span>
 
@@ -120,7 +120,7 @@ export default function MembershipPainBridge() {
             data-pain-closing
             className="mt-10 sm:mt-12 text-center flex flex-col items-center"
           >
-            <div aria-hidden="true" className="w-12 h-[1.5px] bg-gold-500 mb-4" />
+            <div aria-hidden="true" className="w-12 h-[1.5px] bg-gold-700 mb-4" />
             <p className="font-display italic text-xl sm:text-2xl text-plum-950 font-normal leading-snug max-w-[48ch]">
               <RichText
                 text={PAIN_DREAM_INTRO.footnote}

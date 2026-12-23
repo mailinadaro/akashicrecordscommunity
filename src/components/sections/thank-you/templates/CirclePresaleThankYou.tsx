@@ -531,7 +531,7 @@ export default function CirclePresaleThankYou({
                 href={content.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full min-h-[52px] group inline-flex items-center justify-center gap-2 rounded-xl bg-gold-500 hover:bg-[#d7963f] px-5 sm:px-6 py-3 font-body text-xs sm:text-sm font-bold uppercase tracking-[0.1em] text-plum-950 shadow-[0_10px_24px_rgba(148,101,51,0.24)] transition-all duration-200 active:scale-[0.98] text-center"
+                className="w-full min-h-[52px] group inline-flex items-center justify-center gap-2 rounded-xl bg-surface-action-gold hover:bg-surface-action-gold-hover px-5 sm:px-6 py-3 font-body text-xs sm:text-sm font-bold uppercase tracking-[0.1em] text-text-on-gold shadow-[0_10px_24px_rgba(148,101,51,0.24)] transition-all duration-200 active:scale-[0.98] text-center"
               >
                 <span>{content.whatsappCtaLabel}</span>
                 <ArrowUpRight

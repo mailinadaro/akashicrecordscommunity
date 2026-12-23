@@ -70,17 +70,17 @@
 
   /* Actions */
   --color-surface-action: var(--color-plum-950);
-  --color-surface-action-hover: var(--color-gold-500);
+  --color-surface-action-hover: var(--color-gold-700);
   --color-text-on-action: #ffffff;
 
-  /* Action Gold (Brand Primary Conversion) */
-  --color-surface-action-gold: var(--color-gold-500);
-  --color-surface-action-gold-hover: var(--color-gold-400);
-  --color-text-on-gold: var(--color-plum-950);
+  /* Action Bronze (Brand Primary Conversion — Warm Bronze + White) */
+  --color-surface-action-gold: var(--color-gold-700);
+  --color-surface-action-gold-hover: #7a5127;
+  --color-text-on-gold: #ffffff;
 
   /* Borders */
   --color-border-default: rgba(148, 101, 51, 0.22);
-  --color-border-focus: var(--color-gold-500);
+  --color-border-focus: var(--color-gold-700);
 
   /* Icons */
   --color-icon-primary: var(--color-plum-950);

@@ -49,6 +49,8 @@ export interface MonthlyMomentItem {
   readonly title: string;
   readonly tagline: string;
   readonly description: string;
+  readonly imageSrc: string;
+  readonly imageAlt: string;
 }
 
 export interface CircleScreenItem {
@@ -176,15 +178,16 @@ export interface MembershipFaqItem {
 export const ALMA_PRESENTE_HERO = {
   datesBadge: "Comunidad de acompañamiento personal y espiritual",
   titleLine1: "ALMA PRESENTE",
-  titleLogoSrc: "/membresia/AlmaPresentelogo-trimmed.png",
+  titleLogoSrc: "/membresia/AlmaPresentelogo-plum.png",
   titleLogoAlt: "Alma Presente",
-  titleLogoWidth: 568,
-  titleLogoHeight: 274,
+  titleLogoWidth: 520,
+  titleLogoHeight: 218,
   titleLine2: "Conecta con tu alma y crea una vida más alineada con quien eres",
   subtitlePrimary:
     "Cada mes te acompañaremos con meditaciones en vivo, terapia grupal y herramientas espirituales para escuchar tu sabiduría y lograr que tu vida resuene con quien realmente eres.",
   ctaLabel: "QUIERO SER PARTE DE ALMA PRESENTE",
   ctaHref: "#planes",
+  backgroundImage: "/membresia/hero-alma-presente-luz.jpg",
   videoSrc: "/membresia/portadaMembresia.mp4",
 } as const;
 
@@ -335,6 +338,8 @@ export const MONTHLY_RHYTHM = {
       tagline: "Comprende la energía del momento y conecta con lo que estás viviendo.",
       description:
         "Encuentro en vivo con Tamara para explorar los movimientos astrológicos, la energía disponible y la canalización Akáshica del período, junto con una práctica guiada para orientar tus procesos.",
+      imageSrc: "/preparacion/zoom-santuario-mesa.jpg",
+      imageAlt: "Espacio cálido con computadora, cuaderno y vela listo para el Update Akáshico en vivo",
     },
     {
       numeral: "02",
@@ -346,6 +351,8 @@ export const MONTHLY_RHYTHM = {
       tagline: "Lleva la experiencia del mes a tu vida cotidiana.",
       description:
         "Cuaderno descargable que recibes después del Update con ejercicios, preguntas y prácticas concretas para profundizar lo trabajado y llegar al círculo con tu propia experiencia ya transitada.",
+      imageSrc: "/preparacion/workbook-hojas-mockup.jpg",
+      imageAlt: "Páginas editoriales del Workbook mensual con ejercicios y guía de práctica",
     },
     {
       numeral: "03",
@@ -357,6 +364,8 @@ export const MONTHLY_RHYTHM = {
       tagline: "Un momento para volver a ti, semana a semana.",
       description:
         "Cada jueves tienes una cita breve en vivo para aquietar la mente, conectar con tu cuerpo, recuperar tu centro y sostener tu práctica espiritual durante todo el mes.",
+      imageSrc: "/membresia/MEDITACION/0H6A4110.jpg",
+      imageAlt: "Tamara guiando una meditación en vivo en un espacio cálido con vela y cuencos",
     },
     {
       numeral: "04",
@@ -368,6 +377,8 @@ export const MONTHLY_RHYTHM = {
       tagline: "Un espacio cuidado para vivir tus procesos acompañada.",
       description:
         "Encuentro grupal en vivo para poner en palabras lo que se movilizó, reconocer patrones y explorar emociones en comunidad mediante Gestalt, meditación y dinámicas vivenciales.",
+      imageSrc: "/membresia/MEDITACION/0H6A5828.jpg",
+      imageAlt: "Encuentro grupal del Círculo de Integración en comunidad",
     },
   ] as readonly MonthlyMomentItem[],
   libraryExtras: {
@@ -567,8 +578,8 @@ export const MEMBERSHIP_MANIFESTO: ManifestoBandData = {
 
 export const TAMARA_MEMBERSHIP_BIO = {
   heading: "Hola, soy Tamara Ciriza",
-  image: "/tamara/tamara9.jpg",
-  imageAlt: "Tamara Ciriza, astróloga y fundadora de Akashic Records Community",
+  image: "/tamara/tamara2-frameless.png",
+  imageAlt: "Tamara Ciriza con rueda astrológica y grabado de pluma, astróloga y fundadora de Akashic Records Community",
   signatureName: "Tamara Ciriza",
   signatureClosing: "Nos vemos en Alma Presente",
   chapters: [
@@ -669,16 +680,16 @@ export function buildPricingData(
         : "Toda la experiencia mensual + comunidad + curso grabado durante 12 meses.",
       campaignSpotlight: isLiveCampaign
         ? {
-            eyebrow: "Beneficio exclusivo del Plan Anual",
+            eyebrow: "Regalo incluido · Plan Anual",
             title: "Iniciación Akáshica en Vivo: incluida sin costo adicional",
             description:
               "Una experiencia especial de tres encuentros en vivo con Tamara para iniciar tu canal de Registros Akáshicos o profundizar y recalibrar tu conexión si ya tienes iniciación previa.",
             datesLabel: `Fechas: ${liveInitiation.datesLabel}`,
             scheduleLabel: `${liveInitiation.scheduleLabel} · Zoom`,
             photo: {
-              src: "/tamara/tamara10.jpg",
-              alt: "Tamara Ciriza guiando un encuentro en vivo de Iniciación Akáshica",
-              caption: "Encuentros en vivo con Tamara",
+              src: "/membresia/iniciacion-akashica-magica.jpg",
+              alt: "Tamara Ciriza junto al libro iluminado de Registros Akáshicos bajo un cielo nocturno de constelaciones",
+              caption: "Regalo incluido · Iniciación Akáshica en Vivo con Tamara",
             },
             items: [
               `3 encuentros en vivo por Zoom, de ${liveInitiation.scheduleLabel}.`,
@@ -859,5 +870,5 @@ export const FINAL_CTA_DATA = {
   buttonLabel: "QUIERO UNIRME A ALMA PRESENTE",
   buttonHref: "#planes",
   secondaryButtonLabel: "Consultar por WhatsApp",
-  bgImage: "/comunidad/0H6A9602.jpg",
+  bgImage: "/comunidad/MiniaturasParaYOUTUBE.jpg",
 } as const;

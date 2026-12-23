@@ -25,7 +25,7 @@ export default function NextStepUpsell({
     <div className={`w-full max-w-4xl mx-auto py-6 px-4 ${className}`}>
       <div className="rounded-3xl bg-gradient-to-r from-gold-500/15 via-gold-500/10 to-gold-500/5 border-2 border-gold-400/40 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xs">
         <div className="flex-1 text-center md:text-left">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500 text-plum-950 text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.2em] font-bold mb-3 shadow-2xs">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-action-gold text-text-on-gold text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.2em] font-bold mb-3 shadow-2xs">
             <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
             <span>{badge}</span>
           </div>
@@ -48,7 +48,7 @@ export default function NextStepUpsell({
             href={ctaHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-plum-950 font-sans text-xs font-bold uppercase tracking-[0.16em] transition-all duration-300 shadow-md shadow-gold-500/25 cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-surface-action-gold hover:bg-surface-action-gold-hover text-text-on-gold font-sans text-xs font-bold uppercase tracking-[0.16em] transition-all duration-300 shadow-md shadow-gold-700/25 cursor-pointer"
           >
             <span>{ctaText}</span>
             <ArrowRight className="w-4 h-4 stroke-[2.5]" aria-hidden="true" />

@@ -217,7 +217,7 @@ export default function ItinerariesListing({
                                   <Button
                                     variant="glass"
                                     size="default"
-                                    className="group/cta w-full sm:w-auto px-7 py-3.5 h-auto text-xs font-bold tracking-[0.14em] uppercase bg-gold-500 hover:bg-gold-400 text-plum-950 border border-gold-400/60 transition-all duration-300 shadow-2xl gap-2 cursor-pointer rounded-full justify-center whitespace-nowrap"
+                                    className="group/cta w-full sm:w-auto px-7 py-3.5 h-auto text-xs font-bold tracking-[0.14em] uppercase bg-surface-action-gold hover:bg-surface-action-gold-hover text-text-on-gold border border-gold-400/60 transition-all duration-300 shadow-2xl gap-2 cursor-pointer rounded-full justify-center whitespace-nowrap"
                                   >
                                     <span>Inscribirme a la Iniciación</span>
                                     <ArrowRight

@@ -31,22 +31,22 @@ export default function MembershipManifestoBand() {
         >
           <div
             aria-hidden="true"
-            className="w-14 h-[1.5px] bg-gold-500 mb-7 sm:mb-8"
+            className="w-14 h-[1.5px] bg-white/70 mb-7 sm:mb-8"
           />
 
           <blockquote className="font-display italic text-2xl sm:text-3xl lg:text-[2.5rem] text-white font-normal leading-[1.3] tracking-tight max-w-[34ch] drop-shadow-sm">
             <RichText
               text={MEMBERSHIP_MANIFESTO.statement}
-              strongClassName="font-semibold text-gold-200"
+              strongClassName="font-semibold text-white"
             />
           </blockquote>
 
           <div
             aria-hidden="true"
-            className="w-14 h-[1.5px] bg-gold-500/70 mt-7 sm:mt-8 mb-4"
+            className="w-14 h-[1.5px] bg-white/55 mt-7 sm:mt-8 mb-4"
           />
 
-          <span className="type-label text-gold-300">
+          <span className="type-label text-[#F5EFE6]">
             {MEMBERSHIP_MANIFESTO.signature}
           </span>
         </div>

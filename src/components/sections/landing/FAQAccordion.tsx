@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import Image from "next/image";
 import { Mail, ArrowUpRight, MessageCircle } from "lucide-react";
 import { Accordion } from "@base-ui/react/accordion";
 import { cn } from "@/lib/utils";
@@ -26,6 +27,8 @@ export interface FAQAccordionProps {
   whatsappHref?: string;
   items?: FAQItem[];
   defaultOpenId?: string;
+  leftEngravingSrc?: string;
+  rightEngravingSrc?: string;
   className?: string;
 }
 
@@ -162,6 +165,8 @@ export default function FAQAccordion({
   whatsappHref = siteConfig.contact.whatsapp,
   items = DEFAULT_FAQS,
   defaultOpenId = "faq-1",
+  leftEngravingSrc,
+  rightEngravingSrc,
   className,
 }: FAQAccordionProps) {
   const groups = useMemo(() => {
@@ -267,11 +272,39 @@ export default function FAQAccordion({
         id={id}
         aria-labelledby={`${id}-heading`}
         className={cn(
-          "w-full bg-surface-page py-20 sm:py-24 lg:py-28 border-t border-border-default overflow-x-clip",
+          "relative w-full bg-surface-page py-20 sm:py-24 lg:py-28 border-t border-border-default overflow-x-clip",
           className
         )}
       >
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-10 lg:px-12">
+      {leftEngravingSrc && (
+        <div
+          aria-hidden="true"
+          className="hidden md:block pointer-events-none select-none absolute top-14 -left-10 lg:left-2 xl:left-6 w-40 lg:w-52 opacity-[0.30] contrast-125 brightness-90 z-0"
+        >
+          <Image
+            src={leftEngravingSrc}
+            alt=""
+            width={400}
+            height={400}
+            className="w-full h-auto object-contain"
+          />
+        </div>
+      )}
+      {rightEngravingSrc && (
+        <div
+          aria-hidden="true"
+          className="hidden md:block pointer-events-none select-none absolute bottom-12 -right-8 lg:right-2 xl:right-6 w-44 lg:w-56 opacity-[0.30] contrast-125 brightness-90 z-0"
+        >
+          <Image
+            src={rightEngravingSrc}
+            alt=""
+            width={420}
+            height={420}
+            className="w-full h-auto object-contain"
+          />
+        </div>
+      )}
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-10 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-16 items-start">
           {/* Columna Izquierda: Encabezado + Tarjeta de Soporte (en desktop sticky; en mobile la tarjeta baja debajo del acordeón) */}
           <div className="lg:col-span-5 flex flex-col justify-start lg:sticky lg:top-28 lg:self-start">
@@ -306,8 +339,8 @@ export default function FAQAccordion({
                 <div key={group.category || `group-${gIndex}`} className="flex flex-col gap-2.5">
                   {group.category && (
                     <div data-faq-group className="flex items-center gap-3 pt-2 pb-0.5 max-w-full">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gold-500/10 border border-gold-400/25 text-gold-700 text-[11px] font-sans font-semibold tracking-wider uppercase max-w-full [text-wrap:balance]">
-                        <span className="w-1.5 h-1.5 rounded-full bg-gold-500 shrink-0" />
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gold-700/10 border border-gold-700/25 text-gold-700 text-[11px] font-sans font-semibold tracking-wider uppercase max-w-full [text-wrap:balance]">
+                        <span className="w-1.5 h-1.5 rounded-full bg-gold-700 shrink-0" />
                         <span className="leading-snug">{group.category}</span>
                       </span>
                       <div className="hidden sm:block h-px bg-border-default/50 flex-1" />

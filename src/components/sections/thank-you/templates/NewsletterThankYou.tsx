@@ -413,7 +413,7 @@ export default function NewsletterThankYou({
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 href={closingBridge.ctaHref}
-                className="group inline-flex items-center justify-center gap-2.5 h-12 sm:h-[52px] rounded-xl bg-gold-500 hover:bg-gold-400 px-7 sm:px-8 font-body text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-plum-950 shadow-lg shadow-black/30 transition-all duration-200 active:scale-[0.98] whitespace-nowrap"
+                className="group inline-flex items-center justify-center gap-2.5 h-12 sm:h-[52px] rounded-xl bg-surface-action-gold hover:bg-surface-action-gold-hover px-7 sm:px-8 font-body text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-text-on-gold shadow-lg shadow-black/30 transition-all duration-200 active:scale-[0.98] whitespace-nowrap"
               >
                 <span>{closingBridge.ctaLabel}</span>
                 <ArrowRight

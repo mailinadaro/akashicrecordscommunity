@@ -268,7 +268,7 @@ export default function KitNewsletterForm({
           <button
             type="submit"
             disabled={isBusy}
-            className="w-full h-12 sm:h-[52px] group inline-flex items-center justify-center gap-2 rounded-xl bg-gold-500 hover:bg-gold-400 px-6 font-body text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-plum-950 shadow-lg shadow-black/30 transition-all duration-200 active:scale-[0.98] disabled:opacity-60 cursor-pointer whitespace-nowrap"
+            className="w-full h-12 sm:h-[52px] group inline-flex items-center justify-center gap-2 rounded-xl bg-surface-action-gold hover:bg-surface-action-gold-hover px-6 font-body text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-text-on-gold shadow-lg shadow-black/30 transition-all duration-200 active:scale-[0.98] disabled:opacity-60 cursor-pointer whitespace-nowrap"
           >
             <span>
               {isRedirecting

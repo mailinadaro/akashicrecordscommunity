@@ -171,7 +171,7 @@ export default function VideoTestimonials({
             {eyebrow && (
               <span
                 className={`type-label mb-3 block ${
-                  isDark ? "text-gold-300" : "text-gold-700"
+                  isDark ? "text-[#F5EFE6]" : "text-gold-700"
                 }`}
               >
                 {eyebrow}
@@ -190,7 +190,7 @@ export default function VideoTestimonials({
             {subtitle && (
               <p
                 className={`type-lead max-w-[54ch] mx-auto ${
-                  isDark ? "text-plum-200" : "text-plum-600"
+                  isDark ? "text-[#F5EFE6]/90" : "text-plum-600"
                 }`}
               >
                 {subtitle}
@@ -208,7 +208,7 @@ export default function VideoTestimonials({
               data-testimonial-nav
               onClick={() => handleScroll("left")}
               aria-label="Testimonio anterior"
-              className="hidden sm:flex absolute -left-3 lg:-left-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gold-500 hover:bg-gold-400 text-plum-950 items-center justify-center shadow-lg shadow-gold-900/15 cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-gold-500"
+              className="hidden sm:flex absolute -left-3 lg:-left-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-surface-action-gold hover:bg-surface-action-gold-hover text-text-on-gold border border-white/20 items-center justify-center shadow-lg shadow-black/25 cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-gold-700"
             >
               <ChevronLeft className="w-6 h-6 stroke-[2.5]" aria-hidden="true" />
             </button>
@@ -219,7 +219,7 @@ export default function VideoTestimonials({
               data-testimonial-nav
               onClick={() => handleScroll("right")}
               aria-label="Siguiente testimonio"
-              className="hidden sm:flex absolute -right-3 lg:-right-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gold-500 hover:bg-gold-400 text-plum-950 items-center justify-center shadow-lg shadow-gold-900/15 cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-gold-500"
+              className="hidden sm:flex absolute -right-3 lg:-right-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-surface-action-gold hover:bg-surface-action-gold-hover text-text-on-gold border border-white/20 items-center justify-center shadow-lg shadow-black/25 cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-gold-700"
             >
               <ChevronRight className="w-6 h-6 stroke-[2.5]" aria-hidden="true" />
             </button>
@@ -294,7 +294,7 @@ export default function VideoTestimonials({
                       </p>
                     )}
                     <div className="flex items-center justify-between">
-                      <span className="font-sans text-[11px] uppercase tracking-wider text-gold-300 font-semibold drop-shadow-xs">
+                      <span className="font-sans text-[11px] uppercase tracking-wider text-[#F5EFE6] font-semibold drop-shadow-xs">
                         {item.name}
                       </span>
                     </div>
@@ -332,7 +332,7 @@ export default function VideoTestimonials({
                       isPlaying ? "opacity-0 hover:opacity-100" : "opacity-100"
                     }`}
                   >
-                    <div className="w-14 h-9 sm:w-16 sm:h-10 rounded-xl bg-white/95 text-plum-950 flex items-center justify-center shadow-lg shadow-black/30 group-hover:scale-110 group-hover:bg-gold-500 transition-all duration-300 backdrop-blur-xs">
+                    <div className="w-14 h-9 sm:w-16 sm:h-10 rounded-xl bg-white/95 text-plum-950 flex items-center justify-center shadow-lg shadow-black/30 group-hover:scale-110 group-hover:bg-surface-action-gold group-hover:text-text-on-gold transition-all duration-300 backdrop-blur-xs">
                       {isPlaying ? (
                         <Pause className="w-5 h-5 fill-current" aria-hidden="true" />
                       ) : (
@@ -371,9 +371,9 @@ export default function VideoTestimonials({
                       key={item.id}
                       className={`h-2 rounded-full transition-all duration-300 ${
                         idx === activeIndex
-                          ? "w-6 bg-gold-500"
+                          ? "w-6 bg-surface-action-gold"
                           : isDark
-                            ? "w-2 bg-gold-300/35"
+                            ? "w-2 bg-white/35"
                             : "w-2 bg-plum-600/30"
                       }`}
                     />
@@ -393,11 +393,7 @@ export default function VideoTestimonials({
                 onClick={() => handleScroll("right")}
                 disabled={activeIndex >= items.length - 1}
                 aria-label="Siguiente testimonio"
-                className={`w-11 h-11 rounded-full flex items-center justify-center border transition-all cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed ${
-                  isDark
-                    ? "bg-gold-500 border-gold-500 text-plum-950 active:scale-95"
-                    : "bg-gold-500 border-gold-500 text-plum-950 active:scale-95"
-                }`}
+                className="w-11 h-11 rounded-full flex items-center justify-center border bg-surface-action-gold border-surface-action-gold text-text-on-gold transition-all cursor-pointer active:scale-95 disabled:opacity-35 disabled:cursor-not-allowed"
               >
                 <ChevronRight className="w-5 h-5 stroke-[2.25]" aria-hidden="true" />
               </button>

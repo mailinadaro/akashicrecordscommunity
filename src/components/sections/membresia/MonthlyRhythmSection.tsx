@@ -75,7 +75,7 @@ export default function MonthlyRhythmSection() {
     <section
       id="ritmo-mensual"
       aria-labelledby="monthly-rhythm-heading"
-      className="relative w-full bg-plum-950 text-gold-200 overflow-x-clip"
+      className="relative w-full bg-plum-950 text-[#F5EFE6] overflow-x-clip"
     >
       {/* Lienzo de fondo sticky: mantiene el video de galaxia nítido y sin estirarse durante todo el scroll */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
@@ -116,7 +116,7 @@ export default function MonthlyRhythmSection() {
             >
               {heading}
             </h2>
-            <p className="type-lead text-gold-200/90 max-w-[56ch] mx-auto">
+            <p className="type-lead text-[#F5EFE6] max-w-[56ch] mx-auto">
               <RichText
                 text={subtitle}
                 strongClassName="font-semibold text-white"
@@ -124,14 +124,14 @@ export default function MonthlyRhythmSection() {
             </p>
 
             {/* Recorrido del proceso en 4 verbos */}
-            <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-4 py-2 rounded-full bg-plum-950/75 border border-gold-400/30 backdrop-blur-xs">
+            <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 px-4 py-2 rounded-full bg-plum-950/80 border border-white/25 backdrop-blur-xs">
               {arcSteps.map((step, index) => (
                 <React.Fragment key={step}>
-                  <span className="type-label text-gold-200 tracking-[0.14em]">
+                  <span className="type-label text-white tracking-[0.14em]">
                     {step}
                   </span>
                   {index < arcSteps.length - 1 && (
-                    <ArrowRight className="w-3 h-3 text-gold-400 shrink-0" aria-hidden="true" />
+                    <ArrowRight className="w-3 h-3 text-white/70 shrink-0" aria-hidden="true" />
                   )}
                 </React.Fragment>
               ))}
@@ -222,7 +222,7 @@ export default function MonthlyRhythmSection() {
                       01 / 04
                     </span>
 
-                    <span className="mt-1 font-sans text-[9px] uppercase tracking-[0.14em] text-gold-300/85 whitespace-nowrap">
+                    <span className="mt-1 font-sans text-[10px] uppercase tracking-[0.14em] text-[#F5EFE6] whitespace-nowrap">
                       Ciclo mensual
                     </span>
                   </div>
@@ -241,11 +241,11 @@ export default function MonthlyRhythmSection() {
                       <div
                         data-orbit-node
                         data-active={idx === 0 ? "true" : "false"}
-                        className="group relative flex items-center justify-center w-12 h-12 rounded-full font-sans text-xs font-bold tracking-wider transition-all duration-500 bg-plum-950/90 text-gold-200 border border-gold-400/40 data-[active=true]:bg-gold-500 data-[active=true]:text-plum-950 data-[active=true]:border-gold-400 data-[active=true]:scale-110 data-[active=true]:shadow-[0_0_28px_rgba(218,168,92,0.7)] data-[active=true]:ring-4 data-[active=true]:ring-gold-400/25"
+                        className="group relative flex items-center justify-center w-12 h-12 rounded-full font-sans text-xs font-bold tracking-wider transition-all duration-500 bg-plum-950/90 text-[#F5EFE6] border border-white/30 data-[active=true]:bg-surface-action-gold data-[active=true]:text-text-on-gold data-[active=true]:border-white/50 data-[active=true]:scale-110 data-[active=true]:shadow-[0_0_28px_rgba(148,101,51,0.7)] data-[active=true]:ring-4 data-[active=true]:ring-white/20"
                       >
                         <span>{moment.numeral}</span>
                         <span
-                          className={`absolute whitespace-nowrap font-sans text-[11px] uppercase tracking-[0.14em] transition-colors duration-300 text-gold-200/75 font-medium group-data-[active=true]:text-white group-data-[active=true]:font-bold ${pos.labelClass}`}
+                          className={`absolute whitespace-nowrap font-sans text-[11px] uppercase tracking-[0.14em] transition-colors duration-300 text-[#F5EFE6]/85 font-medium group-data-[active=true]:text-white group-data-[active=true]:font-bold ${pos.labelClass}`}
                         >
                           {moment.shortLabel}
                         </span>
@@ -263,17 +263,27 @@ export default function MonthlyRhythmSection() {
                   key={moment.numeral}
                   data-orbit-card
                   data-active={idx === 0 ? "true" : "false"}
-                  className="rounded-3xl bg-surface-secondary text-plum-950 border border-gold-400/55 p-6 sm:p-8 lg:p-10 shadow-[0_24px_60px_-18px_rgba(16,5,28,0.65)] transition-all duration-500 lg:opacity-40 lg:scale-[0.985] lg:data-[active=true]:opacity-100 lg:data-[active=true]:scale-100 lg:data-[active=true]:border-gold-500"
+                  className="rounded-3xl bg-surface-secondary text-plum-950 border border-gold-700/35 p-6 sm:p-8 lg:p-10 shadow-[0_24px_60px_-18px_rgba(16,5,28,0.65)] transition-all duration-500 lg:opacity-40 lg:scale-[0.985] lg:data-[active=true]:opacity-100 lg:data-[active=true]:scale-100 lg:data-[active=true]:border-gold-700"
                 >
+                  <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden mb-5 border border-gold-700/20 bg-surface-tertiary">
+                    <Image
+                      src={moment.imageSrc}
+                      alt={moment.imageAlt}
+                      fill
+                      sizes="(max-width: 1024px) 92vw, 560px"
+                      className="object-cover object-center"
+                    />
+                  </div>
+
                   <div className="flex items-center justify-between gap-3 flex-wrap mb-5">
                     <div className="inline-flex items-center gap-2.5">
-                      <span className="w-10 h-10 rounded-full bg-plum-950 text-gold-300 flex items-center justify-center shrink-0">
+                      <span className="w-10 h-10 rounded-full bg-plum-950 text-white flex items-center justify-center shrink-0">
                         <MomentIcon
                           name={moment.iconName}
                           className="w-4 h-4 stroke-[1.75]"
                         />
                       </span>
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/15 border border-gold-400/40 text-plum-950 font-sans text-[11px] uppercase tracking-[0.16em] font-bold">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-700/12 border border-gold-700/30 text-plum-950 font-sans text-[11px] uppercase tracking-[0.16em] font-bold">
                         <span>{moment.numeral}</span>
                         <span aria-hidden="true">·</span>
                         <span>{moment.phaseTag}</span>
@@ -305,9 +315,9 @@ export default function MonthlyRhythmSection() {
           </div>
 
           {/* 2b. Beneficios extra de la biblioteca viva (Masterclasses + Descuentos con terapeutas) */}
-          <div className="mt-14 sm:mt-16 lg:mt-20 rounded-3xl bg-plum-950/80 backdrop-blur-md border border-gold-400/35 p-6 sm:p-8 lg:p-10">
+          <div className="mt-14 sm:mt-16 lg:mt-20 rounded-3xl bg-plum-950/85 backdrop-blur-md border border-white/20 p-6 sm:p-8 lg:p-10">
             <div className="flex items-center justify-center gap-2 text-center mb-6">
-              <Sparkles className="w-4 h-4 text-gold-300 shrink-0" aria-hidden="true" />
+              <Sparkles className="w-4 h-4 text-[#F5EFE6] shrink-0" aria-hidden="true" />
               <h3 className="font-display italic text-xl sm:text-2xl text-white font-normal">
                 {libraryExtras.heading}
               </h3>
@@ -317,7 +327,7 @@ export default function MonthlyRhythmSection() {
               {libraryExtras.items.map((extra) => (
                 <article
                   key={extra.title}
-                  className="rounded-2xl bg-surface-secondary text-plum-950 border border-gold-400/45 p-5 sm:p-6"
+                  className="rounded-2xl bg-surface-secondary text-plum-950 border border-gold-700/30 p-5 sm:p-6"
                 >
                   <h4 className="font-display text-xl sm:text-[1.4rem] text-plum-950 font-normal leading-snug mb-2">
                     {extra.title}
@@ -332,11 +342,11 @@ export default function MonthlyRhythmSection() {
 
           {/* 3. Frase editorial de cierre centrada */}
           <div className="mt-16 sm:mt-20 lg:mt-24 text-center flex flex-col items-center">
-            <div aria-hidden="true" className="w-12 h-[1.5px] bg-gold-500 mb-4" />
+            <div aria-hidden="true" className="w-12 h-[1.5px] bg-white/60 mb-4" />
             <p className="font-display italic text-xl sm:text-2xl text-white font-normal leading-snug max-w-[48ch]">
               <RichText
                 text={closingLine}
-                strongClassName="font-semibold text-gold-200"
+                strongClassName="font-semibold text-white"
               />
             </p>
           </div>

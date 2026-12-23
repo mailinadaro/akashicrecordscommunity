@@ -12,9 +12,15 @@ if (typeof window !== 'undefined') {
 interface HeroRevealWrapperProps {
   backgroundNode: React.ReactNode;
   contentNode: React.ReactNode;
+  theme?: "dark" | "light";
 }
 
-export default function HeroRevealWrapper({ backgroundNode, contentNode }: HeroRevealWrapperProps) {
+export default function HeroRevealWrapper({
+  backgroundNode,
+  contentNode,
+  theme = "dark",
+}: HeroRevealWrapperProps) {
+  const isLight = theme === "light";
   const containerRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
@@ -34,8 +40,8 @@ export default function HeroRevealWrapper({ backgroundNode, contentNode }: HeroR
     // 1. Animación de Entrada (Zoom in/out)
     if (bgElement) {
       tl.from(bgElement, {
-        scale: 1.3,
-        duration: 2.5,
+        scale: isLight ? 1.07 : 1.3,
+        duration: isLight ? 1.8 : 2.5,
       });
 
       // Efecto Parallax al hacer Scroll
@@ -77,15 +83,25 @@ export default function HeroRevealWrapper({ backgroundNode, contentNode }: HeroR
   }, { scope: containerRef });
 
   return (
-    <section 
+    <section
       ref={containerRef}
-      className="relative w-full min-h-[100dvh] flex items-center justify-center px-4 sm:px-6 md:px-12 py-12 overflow-hidden bg-black"
+      className={`relative w-full min-h-[100dvh] flex items-center justify-center px-4 sm:px-6 md:px-12 overflow-hidden ${
+        isLight
+          ? "py-16 sm:py-20 lg:py-24 bg-[#FAF9F7] border-b border-border-default"
+          : "py-12 bg-black"
+      }`}
     >
       <div className="hero-bg absolute inset-0 z-0 origin-center">
         {backgroundNode}
       </div>
 
-      <div className="hero-content relative z-10 max-w-5xl w-full text-white">
+      <div
+        className={`hero-content relative z-10 w-full ${
+          isLight
+            ? "max-w-7xl text-plum-950"
+            : "max-w-5xl text-white"
+        }`}
+      >
         {contentNode}
       </div>
     </section>

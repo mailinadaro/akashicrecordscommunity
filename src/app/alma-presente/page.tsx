@@ -58,9 +58,11 @@ export default function AlmaPresentePage() {
 
   return (
     <div className="w-full flex flex-col items-center justify-start">
-      {/* 1. Hero Full Window con video portadaMembresia.mp4 y logo Alma Presente */}
+      {/* 1. Hero Full Window luminoso con fondo translúcido de práctica online en casa y logo oscuro */}
       <HeroFullWindow
+        theme="light"
         datesBadge={ALMA_PRESENTE_HERO.datesBadge}
+        badgeStyle="editorial"
         titleLine1={ALMA_PRESENTE_HERO.titleLine1}
         titleLogoSrc={ALMA_PRESENTE_HERO.titleLogoSrc}
         titleLogoAlt={ALMA_PRESENTE_HERO.titleLogoAlt}
@@ -72,7 +74,8 @@ export default function AlmaPresentePage() {
         subtitleSecondary=""
         ctaLabel={ALMA_PRESENTE_HERO.ctaLabel}
         ctaHref={ALMA_PRESENTE_HERO.ctaHref}
-        videoSrc={ALMA_PRESENTE_HERO.videoSrc}
+        videoSrc=""
+        backgroundImage={ALMA_PRESENTE_HERO.backgroundImage}
         priority={true}
       />
 
@@ -129,6 +132,8 @@ export default function AlmaPresentePage() {
         whatsappHref={almaPresenteConfig.whatsappUrl}
         items={formattedFaqs}
         defaultOpenId="ap-faq-1"
+        leftEngravingSrc="/grabados antiguos/MiniaturasParaYOUTUBE (8).png"
+        rightEngravingSrc="/grabados antiguos/vector mano y pluma.png"
       />
 
       {/* 11. Cierre Final */}
@@ -142,6 +147,7 @@ export default function AlmaPresentePage() {
         secondaryButtonLabel={FINAL_CTA_DATA.secondaryButtonLabel}
         secondaryButtonHref={almaPresenteConfig.whatsappUrl}
         bgImage={FINAL_CTA_DATA.bgImage}
+        textTone="clean-white"
       />
     </div>
   );
