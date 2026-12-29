@@ -10,15 +10,15 @@ import {
   Download,
   ExternalLink,
   Mail,
+  MessageCircle,
   Sparkles,
 } from "lucide-react";
-import { siteConfig } from "@/config/site.config";
+import { buildWhatsAppUrl, siteConfig } from "@/config/site.config";
 import { SCHEDULE_CONFIG } from "@/config/schedule.config";
 import { almaPresenteConfig } from "@/config/pages/alma-presente.config";
 import { iniciacionConfig } from "@/config/pages/iniciacion.config";
 import type { CalendarEventLinks } from "@/lib/calendar-links";
 import SupportFooter from "@/components/sections/thank-you/common/SupportFooter";
-import PostPurchaseWhatsappCard from "@/components/sections/thank-you/common/PostPurchaseWhatsappCard";
 
 export type CirclePresaleVariant =
   | "anual"
@@ -59,6 +59,8 @@ interface VariantContent {
   readonly whatsappDescription: string;
   readonly whatsappCtaLabel: string;
   readonly whatsappUrl: string;
+  readonly onboardingBannerWhatsappUrl: string;
+  readonly supportWhatsappUrl: string;
   readonly heroImageSrc: string;
   readonly heroImageAlt: string;
   readonly heroImagePosition: string;
@@ -149,6 +151,12 @@ function getVariantContent(variant: CirclePresaleVariant): VariantContent {
         "En este grupo compartimos avisos clave, ejercicios de bienvenida y recordatorios para caminar acompañados durante todo el año.",
       whatsappCtaLabel: "UNIRME A LA COMUNIDAD DE WHATSAPP",
       whatsappUrl: apOnboarding.whatsappCommunityUrl,
+      onboardingBannerWhatsappUrl: buildWhatsAppUrl(
+        "¡Hola! Ya estoy dentro del Plan Anual de Alma Presente 💜 Quiero activar mi bienvenida personalizada."
+      ),
+      supportWhatsappUrl: buildWhatsAppUrl(
+        "Hola, acabo de inscribirme al Plan Anual de Alma Presente y necesito ayuda con mi acceso o tengo una consulta."
+      ),
       heroImageSrc: "/tamara/tamara9.jpg",
       heroImageAlt: "Tamara Ciriza, fundadora de Alma Presente y Akashic Records Community",
       heroImagePosition: "50% 18%",
@@ -203,10 +211,10 @@ function getVariantContent(variant: CirclePresaleVariant): VariantContent {
       checklistItems: baseChecklist,
       calendarHeading: "Agenda tus fechas clave",
       calendarIntro:
-        "Bloquea desde hoy el inicio oficial de la programación mensual de Alma Presente y la primera jornada en vivo de tu Iniciación.",
+        "Bloquea desde hoy el inicio oficial de la programación mensual de Alma Presente y tus tres jornadas en vivo de Iniciación.",
       calendarEvents: [
         apOnboarding.calendarEvents.officialStart,
-        apOnboarding.calendarEvents.annualInitiationDay1,
+        ...iniOnboarding.calendarEvents,
       ],
       closingQuote:
         "Gracias por regalarte un año entero de presencia, escucha y acompañamiento. Nos espera un 2027 profundo y muy luminoso en comunidad.",
@@ -226,6 +234,12 @@ function getVariantContent(variant: CirclePresaleVariant): VariantContent {
         "En este grupo compartimos avisos clave, ejercicios de bienvenida y los recordatorios de cada encuentro mensual y semanal.",
       whatsappCtaLabel: "UNIRME A LA COMUNIDAD DE WHATSAPP",
       whatsappUrl: apOnboarding.whatsappCommunityUrl,
+      onboardingBannerWhatsappUrl: buildWhatsAppUrl(
+        "¡Hola! Ya estoy dentro del Plan Trimestral de Alma Presente 💜 Quiero activar mi bienvenida personalizada."
+      ),
+      supportWhatsappUrl: buildWhatsAppUrl(
+        "Hola, acabo de inscribirme al Plan Trimestral de Alma Presente y necesito ayuda con mi acceso o tengo una consulta."
+      ),
       heroImageSrc: "/tamara/tamara9.jpg",
       heroImageAlt: "Tamara Ciriza, fundadora de Alma Presente y Akashic Records Community",
       heroImagePosition: "50% 18%",
@@ -287,6 +301,12 @@ function getVariantContent(variant: CirclePresaleVariant): VariantContent {
         "En este grupo compartimos avisos de preparación, ejercicios previos y los enlaces directos de Zoom para cada una de las tres jornadas en vivo.",
       whatsappCtaLabel: "UNIRME AL GRUPO DE WHATSAPP",
       whatsappUrl: iniOnboarding.whatsappCommunityUrl,
+      onboardingBannerWhatsappUrl: buildWhatsAppUrl(
+        "¡Hola! Ya estoy dentro de la Iniciación Akáshica en Vivo 💜 Quiero activar mi bienvenida personalizada."
+      ),
+      supportWhatsappUrl: buildWhatsAppUrl(
+        "Hola, acabo de inscribirme a la Iniciación Akáshica en Vivo y necesito ayuda con mi acceso o tengo una consulta."
+      ),
       heroImageSrc: "/tamara/tamara10.jpg",
       heroImageAlt: "Tamara Ciriza guiando un encuentro de Iniciación Akáshica",
       heroImagePosition: "50% 22%",
@@ -356,6 +376,12 @@ function getVariantContent(variant: CirclePresaleVariant): VariantContent {
       "En este grupo compartimos avisos clave, ejercicios de bienvenida y los recordatorios de cada encuentro en vivo.",
     whatsappCtaLabel: "UNIRME A LA COMUNIDAD DE WHATSAPP",
     whatsappUrl: apOnboarding.whatsappCommunityUrl,
+    onboardingBannerWhatsappUrl: buildWhatsAppUrl(
+      "¡Hola! Ya estoy dentro de Alma Presente 💜 Quiero activar mi bienvenida personalizada."
+    ),
+    supportWhatsappUrl: buildWhatsAppUrl(
+      "Hola, acabo de inscribirme a Alma Presente y necesito ayuda con mi acceso o tengo una consulta."
+    ),
     heroImageSrc: "/tamara/tamara9.jpg",
     heroImageAlt: "Tamara Ciriza, fundadora de Alma Presente y Akashic Records Community",
     heroImagePosition: "50% 18%",
@@ -422,6 +448,36 @@ export default function CirclePresaleThankYou({
 
   return (
     <div className="relative w-full min-h-[100dvh] bg-surface-secondary text-plum-950 overflow-x-clip">
+      {/* Banner superior fino de alto contraste: bienvenida personalizada en 24h en 1 toque */}
+      <div className="relative z-20 w-full bg-plum-950 text-white border-b border-gold-400/35">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8 py-2.5 flex flex-col sm:flex-row items-center justify-center sm:justify-between gap-2.5 text-center sm:text-left">
+          <p className="font-body text-xs sm:text-[13px] font-normal text-white/95 leading-snug flex items-center justify-center sm:justify-start gap-2">
+            <Sparkles
+              className="w-3.5 h-3.5 text-gold-400 shrink-0 hidden sm:inline-block"
+              strokeWidth={2}
+              aria-hidden="true"
+            />
+            <span>
+              <strong className="font-semibold text-gold-300">
+                Activa tu bienvenida personalizada en 24 h:
+              </strong>{" "}
+              avísanos por WhatsApp que ya estás dentro.
+            </span>
+          </p>
+
+          <a
+            href={content.onboardingBannerWhatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-lg bg-surface-action-gold hover:bg-surface-action-gold-hover px-3.5 py-1.5 font-body text-[11px] sm:text-xs font-bold uppercase tracking-[0.08em] text-text-on-gold shadow-xs transition-all duration-200 active:scale-[0.98] whitespace-nowrap"
+          >
+            <MessageCircle className="w-3.5 h-3.5 shrink-0" strokeWidth={2.1} aria-hidden="true" />
+            <span>Avisar por WhatsApp</span>
+            <ArrowUpRight className="w-3.5 h-3.5 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+
       {/* Veladura ambiental cálida coherente con la paleta pergamino */}
       <div
         aria-hidden="true"
@@ -507,17 +563,40 @@ export default function CirclePresaleThankYou({
               </div>
             )}
 
-            {/* Tarjeta protagonista Paso 1 (captura WhatsApp 24h) + desbloqueo suave de comunidad */}
-            <PostPurchaseWhatsappCard
-              variant={variant}
-              whatsappTitle={content.whatsappTitle}
-              whatsappDescription={content.whatsappDescription}
-              whatsappCtaLabel={content.whatsappCtaLabel}
-              whatsappUrl={content.whatsappUrl}
-              initialName={cleanName}
-              initialEmail={cleanEmail}
-              orderNumber={cleanOrder}
-            />
+            {/* Tarjeta protagonista de acceso inmediato a WhatsApp */}
+            <div className="pp-hero-item w-full max-w-xl rounded-2xl border border-gold-400/45 bg-surface-page p-5 sm:p-6 shadow-[0_18px_46px_rgba(51,30,69,0.08)]">
+              <div className="flex items-start gap-3 mb-4">
+                <span className="w-10 h-10 rounded-full bg-gold-500/15 border border-gold-400/35 flex items-center justify-center shrink-0 mt-0.5">
+                  <MessageCircle
+                    className="w-5 h-5 text-gold-700"
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                  />
+                </span>
+                <div>
+                  <h2 className="font-body text-sm sm:text-base font-semibold text-plum-950 mb-1">
+                    {content.whatsappTitle}
+                  </h2>
+                  <p className="font-body text-xs sm:text-sm font-light text-plum-600 leading-relaxed">
+                    {content.whatsappDescription}
+                  </p>
+                </div>
+              </div>
+
+              <a
+                href={content.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full min-h-[52px] group inline-flex items-center justify-center gap-2 rounded-xl bg-surface-action-gold hover:bg-surface-action-gold-hover px-5 sm:px-6 py-3 font-body text-xs sm:text-sm font-bold uppercase tracking-[0.1em] text-text-on-gold shadow-[0_10px_24px_rgba(148,101,51,0.24)] transition-all duration-200 active:scale-[0.98] text-center"
+              >
+                <span>{content.whatsappCtaLabel}</span>
+                <ArrowUpRight
+                  className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  strokeWidth={2.2}
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
           </div>
 
           {/* Columna visual derecha: Fotografía real de Tamara + Ficha oficial de apertura */}
@@ -887,11 +966,12 @@ export default function CirclePresaleThankYou({
           </div>
         </section>
 
-        {/* Pie de soporte dedicado */}
+        {/* Pie de soporte dedicado (WhatsApp oficial de Akashic) */}
         <SupportFooter
-          title="¿Tienes algún inconveniente con tu compra o necesitas cambiar tu correo?"
-          subtitle={`Escríbenos directamente a ${siteConfig.contact.email} indicando el correo con el que realizaste tu compra y nuestro equipo te ayudará a resolverlo a la brevedad.`}
-          email={siteConfig.contact.email}
+          title="¿Tienes algún inconveniente con tu compra o necesitas ayuda con tus accesos?"
+          subtitle="Escríbenos directamente a nuestro WhatsApp oficial y nuestro equipo te ayudará a resolverlo a la brevedad."
+          whatsappUrl={content.supportWhatsappUrl}
+          whatsappCtaLabel="Escribirnos por WhatsApp"
           showCopyright={false}
           className="mt-14"
         />

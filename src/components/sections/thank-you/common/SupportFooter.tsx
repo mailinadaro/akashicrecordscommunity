@@ -6,6 +6,7 @@ export interface SupportFooterProps {
   title?: string;
   subtitle?: string;
   whatsappUrl?: string;
+  whatsappCtaLabel?: string;
   email?: string;
   supportHours?: string;
   showCopyright?: boolean;
@@ -16,6 +17,7 @@ export default function SupportFooter({
   title = "¿Tienes algún inconveniente con tu acceso o no encuentras tu correo?",
   subtitle = "Estamos aquí para acompañarte en cada momento. Si tienes cualquier inconveniente técnico o duda, escríbenos directamente y nuestro equipo te ayudará a resolverlo a la brevedad.",
   whatsappUrl,
+  whatsappCtaLabel = "Escribir por WhatsApp",
   email = siteConfig.contact.email,
   supportHours = "Lunes a Viernes de 9:00 a 18:00 h (México) · Respuesta promedio en menos de 2 horas",
   showCopyright = true,
@@ -39,15 +41,27 @@ export default function SupportFooter({
           {subtitle}
         </p>
 
-        {/* Botón de contacto directo por email, centrado y fluido */}
+        {/* Botón de contacto directo (WhatsApp oficial si se provee, si no email) */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
-          <a
-            href={`mailto:${email}`}
-            className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-surface-page border border-border-default hover:border-gold-400/80 text-plum-950 font-sans text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all duration-300 shadow-xs hover:shadow-md hover:bg-surface-secondary/70"
-          >
-            <Mail className="w-4 h-4 text-gold-700" aria-hidden="true" />
-            <span>Escribir a {email}</span>
-          </a>
+          {whatsappUrl ? (
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-surface-action-gold hover:bg-surface-action-gold-hover text-text-on-gold font-sans text-xs sm:text-sm font-bold uppercase tracking-[0.09em] transition-all duration-300 shadow-[0_10px_24px_rgba(148,101,51,0.22)] active:scale-[0.98]"
+            >
+              <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>{whatsappCtaLabel}</span>
+            </a>
+          ) : (
+            <a
+              href={`mailto:${email}`}
+              className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-surface-page border border-border-default hover:border-gold-400/80 text-plum-950 font-sans text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all duration-300 shadow-xs hover:shadow-md hover:bg-surface-secondary/70"
+            >
+              <Mail className="w-4 h-4 text-gold-700" aria-hidden="true" />
+              <span>Escribir a {email}</span>
+            </a>
+          )}
         </div>
 
         {/* Horarios de atención y aviso */}
