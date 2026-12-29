@@ -10,7 +10,6 @@ import {
   Download,
   ExternalLink,
   Mail,
-  MessageCircle,
   Sparkles,
 } from "lucide-react";
 import { siteConfig } from "@/config/site.config";
@@ -19,6 +18,7 @@ import { almaPresenteConfig } from "@/config/pages/alma-presente.config";
 import { iniciacionConfig } from "@/config/pages/iniciacion.config";
 import type { CalendarEventLinks } from "@/lib/calendar-links";
 import SupportFooter from "@/components/sections/thank-you/common/SupportFooter";
+import PostPurchaseWhatsappCard from "@/components/sections/thank-you/common/PostPurchaseWhatsappCard";
 
 export type CirclePresaleVariant =
   | "anual"
@@ -507,40 +507,17 @@ export default function CirclePresaleThankYou({
               </div>
             )}
 
-            {/* Tarjeta protagonista de acceso inmediato a WhatsApp */}
-            <div className="pp-hero-item w-full max-w-xl rounded-2xl border border-gold-400/45 bg-surface-page p-5 sm:p-6 shadow-[0_18px_46px_rgba(51,30,69,0.08)]">
-              <div className="flex items-start gap-3 mb-4">
-                <span className="w-10 h-10 rounded-full bg-gold-500/15 border border-gold-400/35 flex items-center justify-center shrink-0 mt-0.5">
-                  <MessageCircle
-                    className="w-5 h-5 text-gold-700"
-                    strokeWidth={1.8}
-                    aria-hidden="true"
-                  />
-                </span>
-                <div>
-                  <h2 className="font-body text-sm sm:text-base font-semibold text-plum-950 mb-1">
-                    {content.whatsappTitle}
-                  </h2>
-                  <p className="font-body text-xs sm:text-sm font-light text-plum-600 leading-relaxed">
-                    {content.whatsappDescription}
-                  </p>
-                </div>
-              </div>
-
-              <a
-                href={content.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full min-h-[52px] group inline-flex items-center justify-center gap-2 rounded-xl bg-surface-action-gold hover:bg-surface-action-gold-hover px-5 sm:px-6 py-3 font-body text-xs sm:text-sm font-bold uppercase tracking-[0.1em] text-text-on-gold shadow-[0_10px_24px_rgba(148,101,51,0.24)] transition-all duration-200 active:scale-[0.98] text-center"
-              >
-                <span>{content.whatsappCtaLabel}</span>
-                <ArrowUpRight
-                  className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  strokeWidth={2.2}
-                  aria-hidden="true"
-                />
-              </a>
-            </div>
+            {/* Tarjeta protagonista Paso 1 (captura WhatsApp 24h) + desbloqueo suave de comunidad */}
+            <PostPurchaseWhatsappCard
+              variant={variant}
+              whatsappTitle={content.whatsappTitle}
+              whatsappDescription={content.whatsappDescription}
+              whatsappCtaLabel={content.whatsappCtaLabel}
+              whatsappUrl={content.whatsappUrl}
+              initialName={cleanName}
+              initialEmail={cleanEmail}
+              orderNumber={cleanOrder}
+            />
           </div>
 
           {/* Columna visual derecha: Fotografía real de Tamara + Ficha oficial de apertura */}
